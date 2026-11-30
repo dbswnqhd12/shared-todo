@@ -9,8 +9,8 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icons/favicon-64.png?v=2">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
-<meta name="theme-color" content="#E8ECF2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E121A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="GWJ3 IB">
@@ -1210,6 +1210,115 @@ header.hd{padding-bottom:4px}
   .hd-tools-list{overflow-x:auto;scrollbar-width:none;max-width:100%}
   .hd-tool{padding:7px 12px;font-size:12.5px}
 }
+
+/* ===== UI UX Pro Max layer (2026-11) =====
+   제품 유형: 재고·물류 운영 도구 → 스타일: Flat Design + Minimalism & Swiss
+   · 색: 슬레이트 무채색 + 파란 주색 하나 + 상태색(빨강·주황·초록)은 그대로
+   · 면은 그림자 없이 1px 선으로 구분, 모서리는 카드 12px / 버튼·입력 8px
+   · 글자 대비 4.5:1 이상, 키보드 초점 링, 폰 터치 44px, 폰 입력칸 16px(확대 방지)
+   · 움직임은 150~200ms, 움직임 줄이기 설정이면 끔 */
+:root{
+  --bg:#F8FAFC; --paper:#FFFFFF; --ink:#0F172A; --muted:#475569; --line:#E2E8F0; --line-2:#CBD5E1;
+  --accent:#2563EB; --accent-soft:#DBEAFE; --focus:#2563EB; --on-accent:#FFFFFF;
+  --tone:#F1F5F9; --tone-2:#E2E8F0;
+  --r-card:12px; --r-ctl:8px; --dur:.18s; --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1120; --paper:#111A2E; --ink:#F1F5F9; --muted:#A3B1C6; --line:#1F2A40; --line-2:#334155;
+    --accent:#60A5FA; --accent-soft:#172554; --focus:#93C5FD; --on-accent:#0B1120; --tone:#18233A; --tone-2:#223049;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1120; --paper:#111A2E; --ink:#F1F5F9; --muted:#A3B1C6; --line:#1F2A40; --line-2:#334155;
+  --accent:#60A5FA; --accent-soft:#172554; --focus:#93C5FD; --on-accent:#0B1120; --tone:#18233A; --tone-2:#223049;
+}
+@media screen{
+  body{font-size:15px;line-height:1.55;text-rendering:optimizeLegibility}
+
+  /* 초점: 키보드로 움직일 때만 또렷한 링 (focus-states) */
+  :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--focus)!important;outline-offset:2px}
+  :where(button,a,label,summary,select,[role=button]){cursor:pointer}
+  :where(button,a,input,select,textarea,label){touch-action:manipulation}
+  button:disabled{cursor:not-allowed;opacity:.45}
+
+  /* 머리 */
+  .hd h1{font-weight:700;letter-spacing:-.03em}
+  .hd-btn,.hd-tool,header .ghost,header.hd .sync{border:1px solid var(--line)!important;background:var(--paper);border-radius:var(--r-ctl)}
+  .hd-btn:hover,.hd-tool:hover,.hd-btn[aria-expanded=true]{border-color:var(--accent)!important;background:var(--accent-soft);color:var(--accent)}
+  .hd-tools{border-right-color:var(--line)}
+  #acctMenu{box-shadow:none;border:1px solid var(--line);border-radius:var(--r-card)}
+  .hd-item{border-radius:6px}
+
+  /* 버튼: 주 버튼은 파란 채움 하나, 나머지는 선 버튼 (primary-action) */
+  button,.ghost,.btn,a.ghost,.ret-btn,.chip{transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform .1s var(--ease)}
+  .btn{border-radius:var(--r-ctl);padding:9px 18px;font-weight:600}
+  .btn:hover{background:color-mix(in srgb,var(--accent) 88%,#000)}
+  .ghost,a.ghost{border:1px solid var(--line-2)!important;background:var(--paper);border-radius:var(--r-ctl);padding:7px 14px}
+  .ghost:hover{background:var(--tone);border-color:var(--line-2)!important}
+  .ret-btn{border-radius:var(--r-ctl)}
+  .ret-btn:not(.solid):not(.ghost){border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+  .ret-btn.ghost{background:var(--paper);border:1px solid var(--line-2);color:var(--ink)}
+  .ret-btn.ghost:hover:not(:disabled){background:var(--tone)}
+  .ret-btn.solid:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 88%,#000)}
+  .ho-shot,.ret-ok,.ret-undo,.ov-done{border-radius:var(--r-ctl)}
+  .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-3px;margin-right:5px}
+  .ret-btn,.ov-fchip,.add-photo,.scan-chip{display:inline-flex;align-items:center;justify-content:center;gap:0}
+  .ev .cam .ic{width:10px;height:10px;margin:0 2px 0 0;vertical-align:-1px}
+  .td-add-l{display:flex;flex-direction:column;align-items:center;gap:4px}.td-add-l .ic{margin:0;width:20px;height:20px}
+  .scan-ic .ic{width:20px;height:20px;margin:0}
+  .bf-do .ic{width:13px;height:13px;margin-right:3px;vertical-align:-2px}
+
+  /* 화면 탭: 고른 탭은 파란 채움 */
+  .tabs,.seg{background:var(--paper);border:1px solid var(--line)!important;border-radius:10px;padding:4px;box-shadow:none}
+  .tabs button,.seg button{border-radius:6px;color:var(--muted);font-weight:500}
+  .tabs button:hover,.seg button:hover{background:var(--tone);color:var(--ink)}
+  .tabs button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);font-weight:600}
+  .btn,.ret-btn.solid{color:var(--on-accent)}
+  .ret-chip.on{background:var(--accent-soft);border-color:var(--accent)!important;color:var(--accent);font-weight:600}
+  .ret-chip.on b{color:var(--high)}
+
+  /* 면: 흰 카드 + 1px 선, 그림자 없음 (flat) */
+  .cal,.shift,form.add,ul.todos,.lock,.edit-lock,.ho-sec,.ret-sec,.ret-groups,.ret-view,.ret-all,.ret-map,
+  .ov-g,.ov-today,.ov-f,.ob-grp,.ob-items,.pp-card,.pp-scroll,.bf-g,.pr-tt,.pr-ct{background:var(--paper);border:1px solid var(--line)!important;border-radius:var(--r-card);box-shadow:none}
+  .ret-stat,.bf-st,.pr-kpi{background:var(--paper);border:1px solid var(--line)!important;border-radius:var(--r-card)}
+  .ret-stat.on{border-color:var(--accent)!important;background:var(--accent-soft)}
+  .ret-stat.late{border-color:color-mix(in srgb,var(--high) 40%,transparent)!important}
+
+  /* 달력 칸: 옅은 면, 오늘은 파란 선 */
+  .day{background:var(--tone);border-radius:var(--r-ctl);transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+  .day:hover{background:var(--tone-2)}
+
+  /* 입력칸: 선이 보이게 (control boundary) */
+  select,input[type=date],input[type=time],.lock input,.edit-lock input,.shift-add input,.ho-date,.ho-in,.ret-in,.bf-find,.ob-ed input,.ob-ed select,.add-photo{
+    background:var(--paper)!important;border:1px solid var(--line-2)!important;border-radius:var(--r-ctl)}
+  select:hover,input[type=date]:hover,input[type=time]:hover,.ret-in:hover,.bf-find:hover,.add-photo:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line-2))!important}
+  .ho-table .ho-num,.ho-table textarea{background:transparent!important;border:0!important}
+
+  /* 작은 칩/토글 */
+  .ho-chip,.ret-chip,.ov-fchip,.ov-tog,.ov-more,.ov-back,.ob-cp,.ob-chips button,.ob-acts button,.ov-pick button,.ret-seg3 button,.xe-btn,.cal-nav button,.ho-imp-file{
+    background:var(--paper);border:1px solid var(--line-2)!important;border-radius:var(--r-ctl)}
+  .cal-nav button:hover,.ret-chip:hover,.ov-fchip:hover,.ob-chips button:hover,.ov-tog:hover,.ov-more:hover{background:var(--tone)}
+
+  /* 제목: 크기·굵기로 위계 (visual-hierarchy) */
+  .cal-title,.dayhead h2{font-weight:700;letter-spacing:-.025em}
+  .section-label{font-weight:700;letter-spacing:-.015em}
+
+  .toast{border-radius:var(--r-ctl);box-shadow:none}
+  .sync{border-radius:var(--r-ctl)}
+}
+/* 폰: 터치 44px, 입력칸 16px(아이폰 확대 방지) */
+@media screen and (max-width:760px){
+  input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}
+  .btn,.ghost,.ret-btn:not(.sm),.hd-tool,.hd-btn,.cal-nav button,.tabs button{min-height:44px}
+  .ret-btn.sm,.ov-fchip,.ret-chip,.ob-chips button{min-height:36px}
+  .seg{border-radius:0;border-width:1px 0 0!important;background:var(--paper)}
+  .seg button[aria-pressed=true]{background:none!important;color:var(--accent)}
+  .seg button[aria-pressed=true] .seg-ic{background:var(--accent);color:var(--on-accent);stroke:var(--on-accent);border-radius:8px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
@@ -1356,7 +1465,7 @@ header.hd{padding-bottom:4px}
       <input type="date" id="newDue" aria-label="마감일">
       <input type="time" id="newTime" aria-label="시간 (선택)" title="시간 (선택)">
       <button type="button" class="add-photo" id="newNoteBtn" aria-expanded="false">＋ 설명</button>
-      <label class="add-photo" title="사진 붙이기"><input type="file" id="newImgs" accept="image/*" multiple hidden>📷 사진<b id="newImgsN"></b></label>
+      <label class="add-photo" title="사진 붙이기"><input type="file" id="newImgs" accept="image/*" multiple hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>사진<b id="newImgsN"></b></label>
       <button class="btn" type="submit">추가</button>
     </div>
     <textarea id="newNote" rows="3" maxlength="1000" placeholder="설명 (선택) · 자세한 내용, 장소, 준비물 등" aria-label="설명" hidden></textarea>
@@ -1763,7 +1872,7 @@ header.hd{padding-bottom:4px}
       dayTodos.slice(0, 3).forEach(t => {
         const ev = document.createElement('span');
         ev.className = 'ev ' + (prioLabel[t.prio] ? t.prio : 'mid') + (t.done ? ' done' : (iso < todayIso ? ' late' : ''));
-        if (t.imgs && t.imgs.length) ev.append(el('i', { class:'cam', text:'📷', 'aria-hidden':'true' }));
+        if (t.imgs && t.imgs.length) ev.append(el('i', { class:'cam', 'aria-hidden':'true' }, ic('cam')));
         if (t.time) ev.append(el('b', { class:'ev-t', text: t.time }));
         ev.append(t.text); cell.appendChild(ev);
       });
@@ -1925,7 +2034,7 @@ header.hd{padding-bottom:4px}
       for (let k = 0; k < up; k++) row.append(el('span', { class:'td-img busy', text:'올리는 중…' }));
       if (admin && imgs.length + up < TD_IMG_MAX && !String(t.id).startsWith('temp-')){
         const inp = el('input', { type:'file', accept:'image/*', multiple:true, hidden:true, 'data-ro-ok':'', onchange: e => { uploadTodoImgs(t.id, e.target.files); e.target.value = ''; } });
-        row.append(el('label', { class:'td-img add', title:'사진 붙이기' }, inp, el('span', { text: imgs.length ? '+ 사진' : '📷\n사진 추가', style:'white-space:pre-line' })));
+        row.append(el('label', { class:'td-img add', title:'사진 붙이기' }, inp, (imgs.length ? el('span', { text:'+ 사진' }) : el('span', { class:'td-add-l' }, ic('cam'), '사진 추가'))));
       }
       if (row.children.length) out.push(row);
     }
@@ -2159,6 +2268,21 @@ header.hd{padding-bottom:4px}
     }
     n.append(...kids.filter(Boolean));
     return n;
+  }
+  // 아이콘: 이모지 대신 같은 모양의 선 아이콘 (UI UX Pro Max: no-emoji-icons)
+  const IC = {
+    cam:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+    print:'<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+    file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+    attach:'<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+    pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    torch:'<path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z"/><line x1="6" y1="6" x2="18" y2="6"/>',
+  };
+  function ic(name){
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = IC[name] || ''; return s;
   }
 
   async function loadHandover(){
@@ -3079,7 +3203,7 @@ header.hd{padding-bottom:4px}
         istBar('대기 기간 (하차일부터)', istAge(wait.map(t => retOldDays(t)))),
         istBar('온도별 대기', [{ label:'냉장', n: wait.filter(t => t.temp === 'CH').length, c: IST_C[1] }, { label:'냉동', n: wait.filter(t => t.temp === 'FR').length, c: '#1B3F7A' }, { label:'상온', n: wait.filter(t => t.temp === 'AM').length, c: IST_C[2] }, { label:'미정', n: wait.filter(t => !['CH', 'FR', 'AM'].includes(t.temp)).length, c: 'var(--muted)' }])),
       el('div', { class:'ret-top-btns' },
-        el('button', { type:'button', class:'ret-btn' + (retUi.formOpen && retUi.mode === 'paste' ? ' solid' : ''), onclick: () => retUi.formOpen && retUi.mode === 'paste' ? retOpenForm(false) : retOpenForm(true, 'paste') }, '📋 여러 건 붙여넣기'),
+        el('button', { type:'button', class:'ret-btn' + (retUi.formOpen && retUi.mode === 'paste' ? ' solid' : ''), onclick: () => retUi.formOpen && retUi.mode === 'paste' ? retOpenForm(false) : retOpenForm(true, 'paste') }, ic('clip'), '여러 건 붙여넣기'),
         el('button', { type:'button', class:'ret-btn solid ret-add', onclick: () => retUi.formOpen && retUi.mode !== 'paste' ? retOpenForm(false) : retOpenForm(true, 'single') }, retUi.formOpen && retUi.mode !== 'paste' ? '입력 닫기' : '+ 회송 입력')));
   }
 
@@ -3487,7 +3611,7 @@ header.hd{padding-bottom:4px}
           byDateMode ? el('span', { class:'ret-gold' }, `업체 ${vN}곳`, old ? el('span', { class: old >= 7 ? 'late' : '', text: ` · ${old}일째` }) : null)
             : el('span', { class:'ret-gold' + (old >= 7 ? ' late' : ''), text: ageText }),
           el('button', { type:'button', class:'ret-btn ghost sm ret-gprint', title: byDateMode ? '이 날짜 회송 확인서 인쇄 — 업체마다 한 장 (체크한 건이 있으면 그 건만)' : '이 업체 회송 확인서 인쇄 (체크한 건이 있으면 그 건만)',
-            onclick: () => retPrint(selN ? g.items.filter(t => retUi.sel.has(t.id)) : g.items) }, '🖨', el('span', { class:'m-hide', text:' 확인서' })),
+            onclick: () => retPrint(selN ? g.items.filter(t => retUi.sel.has(t.id)) : g.items) }, ic('print'), el('span', { class:'m-hide', text:'확인서' })),
           g.items.some(t => t.status !== 'done') ? el('button', { type:'button', class:'ret-btn sm ret-gdone', title: byDateMode ? '이 날짜 대기 건 모두 완료' : '이 업체 대기 건 모두 완료',
             onclick: () => retSetStatus(g.items.filter(t => t.status !== 'done').map(t => t.id), 'done') }, '✓ ', el('span', { class:'m-hide', text: byDateMode ? '날짜 ' : '업체 ' }), '전체 완료') : null),
         open ? el('div', { class:'ret-items' + (byDateMode ? ' by-date' : '') }, ...g.items.flatMap(itemRow)) : null);
@@ -3503,7 +3627,7 @@ header.hd{padding-bottom:4px}
           el('button', { type:'button', class:'ret-btn solid', disabled: !sel.some(t => t.status !== 'done'), text:'✓ 선택한 건 완료', onclick: () => retSetStatus(sel.filter(t => t.status !== 'done').map(t => t.id), 'done') }),
           retUi.status !== 'wait' ? el('button', { type:'button', class:'ret-btn ghost', disabled: !sel.some(t => t.status === 'done'), text:'대기로 되돌리기', onclick: () => retSetStatus(sel.filter(t => t.status === 'done').map(t => t.id), 'wait') }) : null,
           el('button', { type:'button', class:'ret-btn ghost', text:'선택 해제', onclick: () => { retUi.sel.clear(); retRenderList(); } }),
-          el('button', { type:'button', class:'ret-btn solid', text:'🖨 확인서 인쇄', onclick: () => retPrint(sel) })))];
+          el('button', { type:'button', class:'ret-btn solid', onclick: () => retPrint(sel) }, ic('print'), '확인서 인쇄')))];
     }
     body.replaceChildren(
       el('div', { class:'ret-tools' },
@@ -3833,7 +3957,7 @@ header.hd{padding-bottom:4px}
     for (const t of [...list].sort((a, b) => (a.date || '').localeCompare(b.date || ''))){ const g = vkey(t.vendor); if (!groups.has(g)) groups.set(g, { name: t.vendor, ts: [] }); groups.get(g).ts.push(t); }
     const sumQ = list.reduce((s, t) => s + (+t.qty || 0), 0);
     const top = el('div', { class:'ov-vtop' }, seg, el('span', { class:'ret-help', text: list.length ? `업체 ${groups.size}곳 · ${retNum(sumQ)}개 · 오래된 순` : '' }),
-      k === 'ded' && list.length ? el('button', { type:'button', class:'ret-btn sm ghost ov-print', title:'차감매입 대기 목록 인쇄', onclick: () => ovPrintDed([...groups.values()], sumQ) }, '🖨 인쇄') : null);
+      k === 'ded' && list.length ? el('button', { type:'button', class:'ret-btn sm ghost ov-print', title:'차감매입 대기 목록 인쇄', onclick: () => ovPrintDed([...groups.values()], sumQ) }, ic('print'), '인쇄') : null);
     const head = ovStage(2, '과매입 처리 대기', wait.length, '✓ 완료를 누르면 ③ 처리 완료로 · ↩는 ① 처리 전으로');
     if (!list.length){ box.replaceChildren(head, top, el('p', { class:'ho-empty', text: ovItems ? `${k === 'etc' ? 'XY이동 · 재진열' : ovMethod(k)} 대기 건이 없어요.` : '불러오는 중…' })); return; }
     const gs = [...groups.values()].map(({ name: v, ts }) => el('div', { class:'ov-g' },
@@ -4016,9 +4140,9 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
   const ovFileSize = n => n >= 1048576 ? (Math.round(n / 104857.6) / 10) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB';
   function ovFileChip(t){
     const n = (t.files || []).length;
-    return el('button', { type:'button', class:'ov-fchip' + (n ? ' has' : ''), title: n ? `첨부 PDF ${n}개` : 'PDF 첨부하기', text: n ? `📄 PDF ${n}` : '📎 첨부',
+    return el('button', { type:'button', class:'ov-fchip' + (n ? ' has' : ''), title: n ? `첨부 PDF ${n}개` : 'PDF 첨부하기',
       onclick: e => { e.stopPropagation(); if (ovUi.inl?.id !== t.id) ovToggleInl(t); setTimeout(() => document.querySelector('.ov-files')?.scrollIntoView({ behavior:'smooth', block:'nearest' }), 60); },
-      ondblclick: e => e.stopPropagation() });
+      ondblclick: e => e.stopPropagation() }, ic(n ? 'file' : 'attach'), n ? `PDF ${n}` : '첨부');
   }
   function ovFilesBox(t){
     const files = Array.isArray(t.files) ? t.files : [];
@@ -4036,7 +4160,7 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
       el('button', { type:'button', class:'a', text:'열기', onclick: () => ovOpenFile(t, f) }),
       hoDel(`${f.n} 삭제`, () => ovDeleteFile(t, f))));
     return el('div', { class:'ov-files' },
-      el('h5', {}, '📄 첨부 PDF', el('span', { text: files.length ? ` · ${files.length}개 · 열기를 누르면 새 창에서 열려요` : ' · 아직 없어요' })),
+      el('h5', {}, ic('file'), '첨부 PDF', el('span', { text: files.length ? ` · ${files.length}개 · 열기를 누르면 새 창에서 열려요` : ' · 아직 없어요' })),
       ...rows, drop, inp);
   }
   async function ovUploadFiles(t, list){
@@ -4856,7 +4980,7 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     }));
     const L = by[cur];
     const tools = el('span', { class:'pp-tools' },
-      el('button', { type:'button', class:'ret-btn sm ghost', disabled: !L.length, title:'이 목록 인쇄', onclick: () => ppPrint(cur, L) }, '🖨 인쇄'),
+      el('button', { type:'button', class:'ret-btn sm ghost', disabled: !L.length, title:'이 목록 인쇄', onclick: () => ppPrint(cur, L) }, ic('print'), '인쇄'),
       el('button', { type:'button', class:'ret-btn sm ghost', disabled: !L.length, title:'이 목록을 엑셀로 받기', onclick: () => ppExport(cur, L) }, '⬇ 엑셀'));
     const sub = el('div', { class:'pp-sub' }, el('h4', {}, ppCatName(cur), el('span', { text: ` · ${L.length}건 · 유통기한 빠른 순` + (cur === 'egg' ? ' · 10구·15구 함께' : '') })), tools);
     let body;
@@ -5019,7 +5143,7 @@ td{padding:1.2mm;border-bottom:.2mm solid #ccc;vertical-align:middle}tr{break-in
   // 할 일 표시 + (관리자) 모을 곳 바꾸기 버튼
   function bfAct(t, key, loc, man){
     if (!t) return el('span');
-    const b = el('span', { class:'bf-do ' + t, text: t === 'tg' ? (man ? '📌 여기로 모으기' : '여기로 모으기') : '→ 옮기기', title: t === 'tg' ? (man ? '직접 정한 모을 곳' : '자동: 수량이 가장 많은 곳') : '' });
+    const b = el('span', { class:'bf-do ' + t, title: t === 'tg' ? (man ? '직접 정한 모을 곳' : '자동: 수량이 가장 많은 곳') : '' }, t === 'tg' && man ? ic('pin') : null, t === 'tg' ? '여기로 모으기' : '→ 옮기기');
     const btn = !isAdmin() ? null : t === 'mv'
       ? el('button', { type:'button', class:'bf-set', title:'이 로케이션을 모을 곳으로 정해요', onclick: e => { e.stopPropagation(); bfSetTg(key, loc); } }, '여기로 정하기')
       : man ? el('button', { type:'button', class:'bf-set', title:'자동(수량이 가장 많은 곳)으로 되돌려요', onclick: e => { e.stopPropagation(); bfSetTg(key, ''); } }, '자동으로') : null;
@@ -5071,7 +5195,7 @@ td{padding:1.2mm;border-bottom:.2mm solid #ccc;vertical-align:middle}tr{break-in
       mi, el('button', { type:'submit', class:'ret-btn' }, '찾기'));
     const showManual = t => { if (t) msg.textContent = t; manual.hidden = false; mi.focus(); };
     const torchBtn = el('button', { type:'button', class:'scan-chip', hidden: true, onclick: async () => {
-      try { torch = !torch; await stream.getVideoTracks()[0].applyConstraints({ advanced: [{ torch }] }); torchBtn.classList.toggle('on', torch); } catch { torchBtn.hidden = true; } } }, '🔦 손전등');
+      try { torch = !torch; await stream.getVideoTracks()[0].applyConstraints({ advanced: [{ torch }] }); torchBtn.classList.toggle('on', torch); } catch { torchBtn.hidden = true; } } }, ic('torch'), '손전등');
     const ov = el('div', { class:'scan-ov', role:'dialog', 'aria-label':'바코드 찍기' },
       video, el('div', { class:'scan-box' }),
       el('div', { class:'scan-top' }, el('b', { text:'바코드 찍기' }), el('button', { type:'button', class:'scan-x', onclick: () => close() }, '✕ 닫기')),
@@ -5262,7 +5386,7 @@ td{padding:1.2mm;border-bottom:.2mm solid #ccc;vertical-align:middle}tr{break-in
         el('button', { type:'button', class:'ret-btn sm ghost', onclick: () => { ui.pick = ''; renderBuffer(); } }, '✕ 고른 상품 해제')),
         ...rows.map(r => { const x = row(r, { noPick: true }); const k = fpKey(r.loc); if (k && lay.byK.has(k)){ x.classList.add('lnk'); x.onclick = () => { const g = $(`#buf g[data-k="${k}"]`); if (g) fpBayPop(k, g); }; } else x.classList.add('off'); return x; }));
     }
-    if (!info) info = el('p', { class:'ret-help fp-hint', text: '주황 점 칸에는 합칠 상품(같은 상품 · 같은 유통기한이 다른 곳에도)이 있어요. 칸을 누르거나 목록의 📍 위치를 누르면 모을 곳과 옮길 곳이 보여요.' });
+    if (!info) info = el('p', { class:'ret-help fp-hint', text: '주황 점 칸에는 합칠 상품(같은 상품 · 같은 유통기한이 다른 곳에도)이 있어요. 칸을 누르거나 목록의 위치 버튼을 누르면 모을 곳과 옮길 곳이 보여요.' });
     const out = el('div', { class:'fp' }, el('div', { class:'fp-top' }, chips, onlyTog, zoom), wrap, legend, info);
     // 고른 칸·상품이 보이게 스크롤
     requestAnimationFrame(() => { const w = maps.querySelector('.fp-wrap'), t = w && (w.querySelector('.sel') || w.querySelector('.hit')); if (t && ui.zoom > 0){ const a = w.getBoundingClientRect(), b = t.getBoundingClientRect(); w.scrollLeft += b.left - a.left - a.width / 2; } });
@@ -5340,15 +5464,15 @@ td{padding:1.2mm;border-bottom:.2mm solid #ccc;vertical-align:middle}tr{break-in
     const bar = el('div', { class:'bf-bar' },
       el('span', { class:'ov-tog', role:'group', 'aria-label':'보기' }, ...[['dup', '합칠 것만'], ['all', '전체']].map(([v, l]) => el('button', { type:'button', 'aria-pressed': bfUi.mode === v ? 'true' : 'false',
         onclick: () => { bfUi.mode = v; store.set('bf-mode', v); renderBuffer(); } }, l))),
-      el('div', { class:'bf-fw' }, search, el('button', { type:'button', class:'ret-btn sm bf-cam', title:'폰 카메라로 바코드 찍어서 찾기', onclick: bfScan }, '📷 찍기')),
-      el('button', { type:'button', class:'ret-btn sm ghost', disabled: !V.length, title:'보이는 목록 인쇄', onclick: () => bfPrint(V) }, '🖨 인쇄'),
+      el('div', { class:'bf-fw' }, search, el('button', { type:'button', class:'ret-btn sm bf-cam', title:'폰 카메라로 바코드 찍어서 찾기', onclick: bfScan }, ic('cam'), '찍기')),
+      el('button', { type:'button', class:'ret-btn sm ghost', disabled: !V.length, title:'보이는 목록 인쇄', onclick: () => bfPrint(V) }, ic('print'), '인쇄'),
       el('button', { type:'button', class:'ret-btn sm ghost', disabled: !V.length, title:'보이는 목록을 엑셀로 받기', onclick: () => bfExport(V) }, '⬇ 엑셀'));
     const card = g => { const nm = bfName(g.name), gk = g.key, d0 = ppDays(g.exp), on = bfUi.pick === gk, multi = g.locs > 1;
       return el('div', { class:'bf-g' + (multi ? ' dup' : '') + (on ? ' on' : '') },
       el('div', { class:'bf-gh' }, el('div', { class:'bf-gn' }, el('div', { class:'nm', title: g.name }, nm.tag ? el('span', { class:'bf-tag', text: nm.tag }) : null, nm.name),
         el('div', { class:'bc' }, g.bc || '바코드 없음', ' · 유통 ', el('b', { class:'bf-ex', text: g.exp ? ppMD(g.exp) : '없음' }), g.exp ? el('span', { class:'pp-dd' + ppLvl(d0), text: ppDD(d0) }) : null)),
         el('div', { class:'bf-cnt' }, el('b', { text: String(g.locs) }), '곳 · ', el('b', { text: retNum(g.q) }), '개',
-          multi && g.rows.some(r => fpLayout().byK.has(fpKey(r.loc))) ? el('button', { type:'button', class:'ret-btn sm bf-map' + (on ? ' on' : ''), title:'평면도에서 모을 곳 · 옮길 곳 보기', 'aria-pressed': on ? 'true' : 'false', onclick: () => fpPick(gk) }, on ? '📍 표시 중' : '📍 위치') : null)),
+          multi && g.rows.some(r => fpLayout().byK.has(fpKey(r.loc))) ? el('button', { type:'button', class:'ret-btn sm bf-map' + (on ? ' on' : ''), title:'평면도에서 모을 곳 · 옮길 곳 보기', 'aria-pressed': on ? 'true' : 'false', onclick: () => fpPick(gk) }, ic('pin'), on ? '표시 중' : '위치') : null)),
       el('div', { class:'bf-rows' }, el('div', { class:'bf-rh' }, el('span', { text:'로케이션' }), el('span', { class:'r', text:'수량' }), el('span', { text:'제조일자' }), el('span', { text:'할 일' }), el('span')),
         ...g.rows.map(r => { const t = multi ? (r.loc === g.tg ? 'tg' : 'mv') : ''; return el('div', { class:'bf-rw' + (t ? ' ' + t : '') }, el('span', { class:'loc', text: r.loc || '-' }), el('span', { class:'q' }, el('b', { text: retNum(r.q) }), '개'),
           el('span', { class:'mf', text: ppMD(r.mfg) }), bfAct(t, gk, r.loc, g.man), el('span')); }))); };
@@ -5356,7 +5480,7 @@ td{padding:1.2mm;border-bottom:.2mm solid #ccc;vertical-align:middle}tr{break-in
       : el('p', { class:'ret-help pp-none', text: bfUi.q ? '찾는 상품이 없어요.' : '같은 상품 · 같은 유통기한이 여러 곳에 나뉜 게 없어요. 합칠 게 없네요!' });
     const hitG = bfUi.scan && bfUi.hit ? V.find(g => g.bc === bfUi.hit) : null;
     const clearScan = () => { bfUi.scan = ''; bfUi.hit = ''; bfUi.q = ''; renderBuffer(); };
-    const scanBox = bfUi.scan ? el('div', { class:'scan-hit' + (hitG ? '' : ' miss'), role:'status' }, el('span', { text:'📷' }),
+    const scanBox = bfUi.scan ? el('div', { class:'scan-hit' + (hitG ? '' : ' miss'), role:'status' }, el('span', { class:'scan-ic' }, ic('cam')),
       el('span', { class:'sp' }, el('code', { text: bfUi.scan }), hitG ? ` · 찾았어요 · ${hitG.locs}곳에 ${retNum(hitG.q)}개` : ' · Consolidation 목록에 없는 상품이에요'),
       el('button', { type:'button', class:'ret-btn sm', onclick: bfScan }, '다음 찍기'),
       el('button', { type:'button', class:'ret-btn sm ghost', 'aria-label':'찾기 지우기', onclick: clearScan }, '✕')) : null;

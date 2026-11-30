@@ -50,6 +50,12 @@ tr.sum td{font-weight:700;border-bottom:0}
 .mlform .dl{justify-self:start}
 .pair span{white-space:nowrap}
 @media (max-width:600px){.grid{gap:8px}.grid .card{padding:12px}.pair{gap:12px}.pair b{font-size:24px}.card h2{font-size:14px}.tbl{padding:14px 12px}th,td{padding:8px 4px;font-size:13px}th{font-size:12px}}
+
+/* UI UX Pro Max layer */
+:root{--bg:#F8FAFC;--paper:#fff;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--accent:#2563EB;--accent-soft:#DBEAFE}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B1120;--paper:#111A2E;--ink:#F1F5F9;--line:#1F2A40;--accent:#60A5FA;--accent-soft:#172554;--muted:#A3B1C6}}
+.mon button,.mon input,.dl,#lock button,.ghostb{border-radius:8px}.mon button,.mon input{border:1px solid var(--line)}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{cursor:not-allowed}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <div id="lock" hidden><b>로그인하세요</b><input id="uid" placeholder="아이디 (없으면 비우고 공용 비밀번호)" autocapitalize="off" spellcheck="false"><input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password"><button id="go">로그인</button><p class="err" id="lockErr"></p></div>
 <main id="app" hidden>
