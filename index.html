@@ -9,8 +9,8 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icons/favicon-64.png?v=2">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
-<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF2F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1422" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="GWJ3 IB">
@@ -18,7 +18,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-<script>/* 미리보기 시안 A·B·C (?look=b) */(function(){try{var q=new URLSearchParams(location.search).get('look');if(q&&/^[abc]$/.test(q))localStorage.setItem('look',q);var l=localStorage.getItem('look')||'a';if(l!=='a')document.documentElement.classList.add('look-'+l);}catch(e){}})();</script>
 <style>
 :root{
   --bg:#EEF1F5; --paper:#FFFFFF; --ink:#18202C; --muted:#5E6776; --line:#D5DBE4;
@@ -1321,54 +1320,27 @@ header.hd{padding-bottom:4px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
-/* ===== 미리보기용 시안 B · C (고르면 나머지는 지워요) ===== */
-/* 시안 B · Soft UI Evolution: 선 대신 부드러운 그림자, 더 둥글게, 차분한 파랑 */
-:root.look-b{--bg:#EEF2F8; --line:#E3E8F0; --line-2:#D3DBE7; --tone:#F3F6FA; --tone-2:#E6ECF4; --r-card:18px; --r-ctl:12px;
+/* ===== 마무리: Soft UI Evolution (주봉 님이 고른 시안 B) — 선 대신 부드러운 그림자, 더 둥글게 ===== */
+:root{--bg:#EEF2F8; --line:#E3E8F0; --line-2:#D3DBE7; --tone:#F3F6FA; --tone-2:#E6ECF4; --r-card:18px; --r-ctl:12px;
   --sh-1:0 1px 2px rgba(16,24,40,.05),0 2px 8px rgba(16,24,40,.06); --sh-2:0 2px 4px rgba(16,24,40,.06),0 10px 24px rgba(16,24,40,.08)}
-@media (prefers-color-scheme: dark){:root.look-b:not([data-theme="light"]){--bg:#0D1422; --line:#1C2638; --line-2:#2A3650; --sh-1:0 1px 2px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.3); --sh-2:0 2px 4px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.35)}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0D1422; --line:#1C2638; --line-2:#2A3650; --sh-1:0 1px 2px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.3); --sh-2:0 2px 4px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.35)}}
 @media screen{
-  .look-b :is(.cal,.shift,form.add,ul.todos,.lock,.edit-lock,.ho-sec,.ret-sec,.ret-groups,.ret-view,.ret-all,.ret-map,.ov-g,.ov-today,.ov-f,.ob-grp,.ob-items,.pp-card,.pp-scroll,.bf-g,.pr-tt,.pr-ct){border-color:transparent!important;box-shadow:var(--sh-1)}
-  .look-b :is(.ret-stat,.bf-st,.pr-kpi){border-color:transparent!important;background:var(--tone);box-shadow:none}
-  .look-b :is(.hd-btn,.hd-tool,header.hd .sync){border-color:transparent!important;box-shadow:var(--sh-1);border-radius:999px}
-  .look-b :is(.tabs,.seg){border-color:transparent!important;background:var(--tone-2);border-radius:14px}
-  .look-b :is(.tabs,.seg) button{border-radius:10px}
-  .look-b :is(.tabs,.seg) button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:var(--sh-1)}
-  .look-b :is(.btn,.ret-btn.solid){box-shadow:0 2px 6px color-mix(in srgb,var(--accent) 30%,transparent)}
-  .look-b .day{background:var(--tone)}
-  .look-b :is(.ghost,.ho-chip,.ret-chip,.ov-fchip,.ov-tog,.ov-more,.cal-nav button,.ob-chips button){border-color:transparent!important;background:var(--tone)}
-  .look-b #acctMenu{border-color:transparent;box-shadow:var(--sh-2)}
+  :is(.cal,.shift,form.add,ul.todos,.lock,.edit-lock,.ho-sec,.ret-sec,.ret-groups,.ret-view,.ret-all,.ret-map,.ov-g,.ov-today,.ov-f,.ob-grp,.ob-items,.pp-card,.pp-scroll,.bf-g,.pr-tt,.pr-ct){border-color:transparent!important;box-shadow:var(--sh-1)}
+  :is(.ret-stat,.bf-st,.pr-kpi){border-color:transparent!important;background:var(--tone);box-shadow:none}
+  :is(.hd-btn,.hd-tool,header.hd .sync){border-color:transparent!important;box-shadow:var(--sh-1);border-radius:999px}
+  :is(.tabs,.seg){border-color:transparent!important;background:var(--tone-2);border-radius:14px}
+  :is(.tabs,.seg) button{border-radius:10px}
+  :is(.tabs,.seg) button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:var(--sh-1)}
+  :is(.btn,.ret-btn.solid){box-shadow:0 2px 6px color-mix(in srgb,var(--accent) 30%,transparent)}
+  .day{background:var(--tone)}
+  :is(.ghost,.ho-chip,.ret-chip,.ov-fchip,.ov-tog,.ov-more,.cal-nav button,.ob-chips button){border-color:transparent!important;background:var(--tone)}
+  #acctMenu{border-color:transparent;box-shadow:var(--sh-2)}
 }
 @media screen and (max-width:760px){
-  .look-b .seg{border-radius:0;background:var(--paper);box-shadow:0 -2px 12px rgba(16,24,40,.06)}
-  .look-b .seg button[aria-pressed=true]{background:none;box-shadow:none}
+  .seg{border-radius:0;background:var(--paper);box-shadow:0 -2px 12px rgba(16,24,40,.06)}
+  .seg button[aria-pressed=true]{background:none;box-shadow:none}
 }
 
-/* 시안 C · Dark Mode (OLED) + Data-Dense: 늘 어두운 화면, 촘촘하게, 전기 파랑 */
-:root.look-c{color-scheme:dark;
-  --bg:#05070D; --paper:#0E131D; --ink:#E8EDF5; --muted:#9AA6B8; --line:#1B2230; --line-2:#2A3344;
-  --accent:#4C8DFF; --accent-soft:#0F2246; --focus:#8AB4FF; --on-accent:#04070D; --tone:#141A26; --tone-2:#1C2433;
-  --high:#FF7B6B; --high-soft:#3A1A17; --mid:#F2C14E; --mid-soft:#33290F; --sat:#86AEE6; --sat-soft:#1E2638; --vio:#B9A5F0; --vio-soft:#2A2340;
-  --day:#F2C14E; --day-soft:#33290F; --eve:#FF9F7A; --eve-soft:#3A221A; --night:#8AB4FF; --night-soft:#17223A;
-  --ch-shade:rgba(255,255,255,.05); --ch-line:#3A4558; --r-card:10px; --r-ctl:6px}
-@media screen{
-  .look-c body{font-size:14.5px}
-  .look-c .wrap{gap:14px;padding-block:28px 64px;max-width:1200px}
-  .look-c .hd h1{font-size:28px}
-  .look-c :is(.cal,.ho-sec,.ret-sec){padding:14px}
-  .look-c .cal-title,.look-c .dayhead h2{font-size:22px}
-}
-@media screen and (min-width:761px){
-  .look-c .day{min-height:84px}
-  .look-c :is(.tabs,.seg) button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
-  .look-c .ho-table thead tr:last-child th,.look-c .ho-table thead th[rowspan],.look-c .ho-total th,.look-c .ho-total td{border-color:var(--line-2)}
-}
-
-/* 시안 바꾸기 버튼 (미리보기에서만) */
-.look-pick{position:fixed;left:12px;bottom:12px;z-index:90;display:flex;gap:4px;align-items:center;background:var(--paper);border:1px solid var(--line-2);border-radius:10px;padding:4px 6px;font-size:12.5px;color:var(--muted)}
-.look-pick button{border:0;background:transparent;color:var(--ink);border-radius:6px;padding:6px 10px;font-weight:600;min-height:32px}
-.look-pick button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
-@media (max-width:760px){.look-pick{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
-@media print{.look-pick{display:none}}
 </style>
 </head>
 <body>
@@ -6194,7 +6166,5 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
   };
 })();
 </script>
-<div class="look-pick" role="group" aria-label="디자인 시안 고르기">시안 <button type="button" data-look="a">A 깔끔</button><button type="button" data-look="b">B 부드럽게</button><button type="button" data-look="c">C 어둡게</button></div>
-<script>(function(){var cur='a';try{cur=localStorage.getItem('look')||'a'}catch(e){}var bs=document.querySelectorAll('.look-pick button');function set(l){var h=document.documentElement;h.classList.remove('look-b','look-c');if(l!=='a')h.classList.add('look-'+l);bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.look===l?'true':'false')});try{localStorage.setItem('look',l)}catch(e){}}bs.forEach(function(b){b.onclick=function(){set(b.dataset.look)}});set(cur);})();</script>
 </body>
 </html>
