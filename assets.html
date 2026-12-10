@@ -151,9 +151,6 @@ dialog::backdrop{background:rgba(15,23,42,.45)}
     <div class="empty" id="empty" hidden></div>
   </section>
 
-  <div class="tabs"><h2 style="margin:0;font-size:17px">최근 기록</h2></div>
-  <section class="card"><ul class="logs" id="logs"></ul><div class="empty" id="logEmpty" hidden>아직 기록이 없어요.</div></section>
-  <div style="text-align:center;margin-top:10px"><button class="btn ghost sm" id="moreLog" type="button" hidden>기록 더 보기</button></div>
 </main>
 
 <!-- 등록 / 수정 -->
@@ -223,10 +220,6 @@ dialog::backdrop{background:rgba(15,23,42,.45)}
     em.hidden = rows.length > 0;
     em.innerHTML = pool.length ? '<b>찾는 기기가 없어요</b>검색어나 위의 칸을 바꿔 보세요.'
       : isAdmin() ? `<b>아직 등록된 ${type}가 없어요</b>오른쪽 위 '${type} 등록'으로 넣어 주세요. 엑셀에서 여러 줄을 한 번에 붙여넣을 수도 있어요.` : `<b>아직 등록된 ${type}가 없어요</b>관리자가 등록하면 여기에 보여요.`;
-    const all = log.filter(e => e.type === type), lg = all.slice(0, logN);
-    $('logs').innerHTML = lg.map(logLine).join('');
-    $('logEmpty').hidden = lg.length > 0;
-    $('moreLog').hidden = all.length <= logN;
   }
   function logLine(e){
     const what = `<b class="a-${e.act}">${ACT[e.act] || esc(e.act)}</b> ${esc(e.type)} ${esc(e.no)}${e.note ? ` · ${esc(e.note)}` : ''}`;
@@ -308,7 +301,6 @@ dialog::backdrop{background:rgba(15,23,42,.45)}
     else if (isAdmin() && confirm(`'${q.trim()}'인 기기가 없어요. 새로 등록할까요?`)) { openEdit(null); (type === 'PDA' ? $('eBarcode') : $('eSerial')).value = q.trim(); }
   });
   $('addBtn').onclick = () => openEdit(null);
-  $('moreLog').onclick = () => { logN += 40; render(); };
   $('csvBtn').onclick = () => {
     const cols = COLS[type];
     const rows = items.filter(it => it.type === type).map(it => cols.map(([, k]) => k === 'state' ? ST[it.state]?.[0] || it.state : it[k]));
