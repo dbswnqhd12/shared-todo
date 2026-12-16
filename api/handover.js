@@ -17,11 +17,11 @@ const COLS = 'pre|c1g|c1m|c2g|c2m|c3g|c3m|c5|c6|c7';
 const ROWS = 'ilban|rocket|wm|iwit|direct';
 const DAY_FIELD = new RegExp(`^(cell:(${ROWS}):(${COLS})|note:(pre|c1|c2|c3|c5|c6|c7)|car:(c5|c6|c7)|ppq:(sr|egg|bread|perilla)|ny:(xd|rc|rm):(nys|nyr)|sla:(xd|rc)|slaq:(xd|rc)|rcCars|nySrc|date)$`);
 
-function cleanValue(v) {
+function cleanValue(v, max = 2000) {
   if (v === null || v === undefined) return null;
   if (typeof v === 'string' || typeof v === 'number') {
     const s = String(v);
-    if (s.length > 2000) throw new UserError('내용이 너무 길어요. 2000자 이하로 적어 주세요.');
+    if (s.length > max) throw new UserError(`내용이 너무 길어요. ${max}자 이하로 적어 주세요.`);
     return s;
   }
   if (typeof v === 'object' && !Array.isArray(v)) {
@@ -73,7 +73,8 @@ export default async function handler(req, res) {
       const cmds = [];
       for (const [field, value] of entries) {
         if (!DAY_FIELD.test(field)) throw new UserError('저장할 수 없는 칸이에요.');
-        const v = cleanValue(value);
+        // SLA 시간대별 수량은 밀린 시간이 길면 길어져요 (한 시간에 25자 정도 · 2주치까지)
+        const v = cleanValue(value, field.startsWith('slaq:') ? 10000 : 2000);
         if (field === 'date' && v && !isDate(v)) throw new UserError('날짜가 올바르지 않아요.');
         if (field.startsWith('sla:') && v && !SLA_RE.test(v)) throw new UserError('SLA 시간이 올바르지 않아요.');
         if (field.startsWith('slaq:') && v && !SLAQ_RE.test(v)) throw new UserError('SLA 시간대별 수량이 올바르지 않아요.');
