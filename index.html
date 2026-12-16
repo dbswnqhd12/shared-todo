@@ -72,7 +72,7 @@ input,select{font:inherit}
 .sync i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .sync.err i{background:var(--high)}
 .sync.busy i{background:var(--mid)}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-size:13.5px;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:5}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-size:13.5px;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:300}
 
 /* 잠금 화면 */
 .lock{max-width:360px;margin:12vh auto 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px}
@@ -294,6 +294,7 @@ select,input[type=date]{font-size:13px;color:var(--ink);background:var(--bg);bor
 .ho-imp-acts{display:flex;gap:8px}
 .ho-imp-acts .ho-shot-close{color:var(--ink);border-color:var(--line)}
 .ho-imp-acts .ho-shot-save:disabled{opacity:.6}
+.ho-imp-err{margin:10px 0 0;padding:9px 12px;border-radius:8px;background:var(--high-soft);color:var(--high);font-size:13.5px;font-weight:600;line-height:1.45}
 .ho-sla{min-width:7.2em;padding:0 !important}
 .ho-sla-none{color:var(--muted)}
 .ho-sla-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;min-height:38px;border:0;background:none;color:var(--ink);padding:4px 6px;cursor:pointer;font-family:var(--mono)}
@@ -1598,6 +1599,23 @@ header.hd{padding-bottom:4px}
     }
   }
   window.addEventListener('online', () => { setTimeout(() => loadFull(), 500); });
+  // 회사 PC처럼 vercel.app만 막힌 곳: 서버에 못 닿는데 pages.dev는 열리면 같은 화면의 pages.dev 주소로 옮겨요
+  // (진짜로 인터넷이 끊긴 거면 pages.dev도 안 열리니까 원래대로 받아둔 내용을 보여줘요)
+  let pagesTry = null;
+  function goPagesIfBlocked(){
+    if (pagesTry) return pagesTry;
+    return pagesTry = (async () => {
+      const PAGES = 'shared-todo-7tm.pages.dev', h = location.hostname;
+      const m = /^shared-todo-git-(.+)-dbswnqhd12\.vercel\.app$/.exec(h);
+      const alt = h === 'gwj3-ib.vercel.app' ? PAGES : m ? `${m[1]}.${PAGES}` : '';
+      if (!alt || !navigator.onLine) return false;
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
+      try { await fetch(`https://${alt}/manifest.webmanifest?ping=${Date.now()}`, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal }); }
+      catch { return false; } finally { clearTimeout(t); }
+      location.replace(`https://${alt}${location.pathname}${location.search}${location.hash}`);
+      return true;
+    })();
+  }
   async function request(method, url, body){
     const headers = {};
     if (body) headers['Content-Type'] = 'application/json';
@@ -1607,6 +1625,8 @@ header.hd{padding-bottom:4px}
     let r;
     try { r = await fetch(url, {method, headers, body: body ? JSON.stringify(body) : undefined, cache:'no-store'}); }
     catch(netErr) {
+      // vercel.app 주소만 막힌 곳(회사 PC)이면 Cloudflare 주소로 넘어가요
+      if (await goPagesIfBlocked()) return new Promise(() => {});
       // 인터넷이 끊기면: 보기(GET)는 마지막으로 받아둔 내용으로, 저장은 막아요
       const hit = cacheable ? await offGet(url) : null;
       setOffline(hit ? hit.at : (offAt || -1));
@@ -2946,15 +2966,16 @@ header.hd{padding-bottom:4px}
     extra.oninput = refresh;
 
     const apply = el('button', { type:'button', class:'ho-shot-save', text:'적용하기' });
+    const applyErr = el('p', { class:'ho-imp-err', role:'alert', hidden:true });
     apply.onclick = async () => {
-      apply.disabled = true;
+      apply.disabled = true; applyErr.hidden = true;
       const fields = {};
+      try {
       for (const [rk] of HO_NY_ROWS) for (const [ck] of HO_NY_COLS) fields[`ny:${rk}:${ck}`] = fmt(result[rk][ck]);
       const labels = new Map(cars.map(([k, c]) => [k, c.label]));
       for (const rk in HO_SLA_HOURS){ fields[`sla:${rk}`] = result.sla[rk]; fields[`slaq:${rk}`] = result.slaq[rk]; }
       fields.rcCars = [...rcAll()].map(k => labels.get(k) || k).join(', ');
       fields.nySrc = { file: file.name.slice(0, 120), at: new Date().toISOString(), rows: String(prep.items.length) };
-      try {
         const r = await api('PUT', '/api/handover', { fields });
         hoRev = r.rev;
         for (const [f, v] of Object.entries(fields)){ if (v === '' || v === null) delete d[f]; else d[f] = v; }
@@ -2962,7 +2983,8 @@ header.hd{padding-bottom:4px}
       } catch(e) {
         apply.disabled = false;
         if (e instanceof Locked){ close(); return showLock(e.message); }
-        toast(e.message);
+        // 오류는 이 창 안에 바로 보여줘요 (창에 가려서 안 보이는 일이 없게)
+        applyErr.textContent = '적용하지 못했어요: ' + (e && e.message || e); applyErr.hidden = false;
       }
     };
 
@@ -2980,6 +3002,7 @@ header.hd{padding-bottom:4px}
           el('h4', { text:'계산 결과 미리보기' }),
           el('p', { class:'ho-imp-help' }, el('span', { class:'chg', text:'빨간 숫자' }), document.createTextNode(' = 바뀌는 칸 (흐린 숫자는 지금 값) · 집품수량 합계 · SLA = 하차완료 + XD 12시간 / RC 18시간')),
           tableBox),
+        applyErr,
         el('div', { class:'ho-imp-acts' }, el('button', { type:'button', class:'ho-shot-close', text:'취소', onclick: close }), apply)));
     box.addEventListener('click', e => { if (e.target === box) close(); });
     refresh();

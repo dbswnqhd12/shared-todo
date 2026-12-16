@@ -2,6 +2,7 @@
 // - 화면(index.html): 항상 서버에서 최신을 받고, 인터넷이 끊겼을 때만 마지막으로 받아둔 화면을 열어요
 // - 아이콘 · 글꼴 · 바코드 읽기 프로그램: 한 번 받으면 폰에 보관해서 오프라인에서도 써요
 // - 팀 데이터(/api): 여기서는 건드리지 않아요 (화면 쪽에서 받아둔 내용을 따로 관리해요)
+// - vercel.app 주소가 막혔는데 인터넷은 되면: Cloudflare 주소(pages.dev)로 자동으로 넘겨요
 const SHELL = 'gwj3-shell-v1';
 const STATIC = 'gwj3-static-v2';
 const KEEP = [SHELL, STATIC, 'gwj3-data-v1'];
@@ -16,6 +17,21 @@ const OFFLINE = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><met
 <title>GWJ3 IB</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#EEF1F5;color:#18202C;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:center;padding:24px}
 b{font-size:22px}p{color:#5E6776}button{margin-top:12px;background:#2557A7;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700}</style></head>
 <body><div><b>인터넷에 연결되어 있지 않아요</b><p>와이파이나 데이터 연결을 확인한 뒤 다시 열어주세요.</p><button onclick="location.reload()">다시 시도</button></div></body></html>`;
+
+// 회사 PC처럼 vercel.app 주소만 막힌 곳에서는, 같은 화면의 Cloudflare 주소(pages.dev)로 넘겨줘요
+// (gwj3-ib.vercel.app → shared-todo-7tm.pages.dev, 브랜치 미리보기는 같은 브랜치의 pages.dev 미리보기로)
+const PAGES = 'shared-todo-7tm.pages.dev';
+function pagesHost(host){
+  if (host === 'gwj3-ib.vercel.app') return PAGES;
+  const m = /^shared-todo-git-(.+)-dbswnqhd12\.vercel\.app$/.exec(host);
+  return m ? `${m[1]}.${PAGES}` : '';
+}
+// pages.dev가 열리는지 잠깐(4초) 확인해요. 진짜 인터넷이 끊긴 거면 false라서 원래대로 받아둔 화면을 보여줘요
+async function pagesReachable(host){
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 4000);
+  try { await fetch(`https://${host}/manifest.webmanifest?ping=${Date.now()}`, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal }); return true; }
+  catch { return false; } finally { clearTimeout(t); }
+}
 
 const keepable = url => (url.origin === self.location.origin && (url.pathname.startsWith('/icons/') || url.pathname === '/manifest.webmanifest'))
   || url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
@@ -35,6 +51,8 @@ self.addEventListener('fetch', e => {
         }
         return r;
       } catch {
+        const alt = pagesHost(url.hostname);
+        if (alt && await pagesReachable(alt)) return Response.redirect(`https://${alt}${url.pathname}${url.search}${url.hash}`, 302);
         const c = await caches.open(SHELL);
         return (await c.match('/')) || new Response(OFFLINE, { headers: { 'content-type': 'text/html; charset=utf-8' } });
       }
