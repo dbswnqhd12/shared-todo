@@ -19,8 +19,9 @@ b{font-size:22px}p{color:#5E6776}button{margin-top:12px;background:#2557A7;color
 <body><div><b>인터넷에 연결되어 있지 않아요</b><p>와이파이나 데이터 연결을 확인한 뒤 다시 열어주세요.</p><button onclick="location.reload()">다시 시도</button></div></body></html>`;
 
 // 회사 PC처럼 vercel.app 주소만 막힌 곳에서는, 같은 화면의 Cloudflare 주소(pages.dev)로 넘겨줘요
-// (gwj3-ib.vercel.app → shared-todo-7tm.pages.dev, 브랜치 미리보기는 같은 브랜치의 pages.dev 미리보기로)
-const PAGES = 'shared-todo-7tm.pages.dev';
+// (gwj3-ib.vercel.app → gwj3-ib.pages.dev, 브랜치 미리보기는 같은 브랜치의 pages.dev 미리보기로)
+// 예전 주소 shared-todo-7tm.pages.dev도 그대로 열려요
+const PAGES = 'gwj3-ib.pages.dev';
 function pagesHost(host){
   if (host === 'gwj3-ib.vercel.app') return PAGES;
   const m = /^shared-todo-git-(.+)-dbswnqhd12\.vercel\.app$/.exec(host);

@@ -2,10 +2,10 @@
 // - 화면 파일(index.html 등)은 Cloudflare가 직접 보내고, 팀 데이터(/api)는 원래 Vercel 서버로 그대로 넘겨요
 // - 그래서 데이터 · 비밀번호 · 저장소는 지금 그대로예요 (Vercel 쪽은 아무것도 안 바뀌어요)
 const ORIGIN = 'https://gwj3-ib.vercel.app';
-// 브랜치 미리보기(<브랜치>.shared-todo-7tm.pages.dev)는 같은 브랜치의 Vercel 미리보기 서버로 넘겨요
+// 브랜치 미리보기(<브랜치>.gwj3-ib.pages.dev, 예전 <브랜치>.shared-todo-7tm.pages.dev)는 같은 브랜치의 Vercel 미리보기 서버로 넘겨요
 // 그래야 회사 PC에서도 바뀐 서버 기능까지 미리 볼 수 있어요 (실제 주소는 그대로 ORIGIN)
 function originFor(host) {
-  const m = /^([a-z0-9-]+)\.shared-todo-7tm\.pages\.dev$/.exec(host);
+  const m = /^([a-z0-9-]+)\.(?:gwj3-ib|shared-todo-7tm)\.pages\.dev$/.exec(host);
   if (!m || /^[0-9a-f]{8}$/.test(m[1])) return ORIGIN;
   return `https://shared-todo-git-${m[1]}-dbswnqhd12.vercel.app`;
 }
