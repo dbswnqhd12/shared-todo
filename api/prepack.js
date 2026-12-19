@@ -5,6 +5,7 @@
 //   kind 없음 = 프리팩, kind=buffer = 버퍼존 (서버 파일 수를 늘리지 않으려고 같이 써요)
 // snap.rows 한 줄 = [분류, 로케이션, 상품명, 수량, 제조일, 유통기한, SKU ID, 바코드, LPN]
 import { pipeline, body, guard, fail, UserError } from '../lib/store.js';
+import assetsHandler from '../lib/assets-api.js';
 
 const KEYS = { prepack: 'prepack-snapshot', buffer: 'buffer-snapshot' };
 const TG_KEY = 'buffer-targets', TG_MAX = 3000;
@@ -17,6 +18,8 @@ const txt = (v, n) => String(v ?? '').trim().slice(0, n);
 const day = v => (DAY.test(String(v || '')) ? String(v) : '');
 
 export default async function handler(req, res) {
+  // kind=assets = 자산 관리 (PDA · 노트북), lib/assets-api.js
+  if (req.query?.kind === 'assets') return assetsHandler(req, res);
   if (!(await guard(req, res))) return;
   try {
     const kind = String(req.query?.kind || 'prepack');

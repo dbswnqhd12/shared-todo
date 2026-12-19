@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>자산 관리 · GWJ3 IB</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 사이트와 같은 Soft UI (주색 #2563EB, 부드러운 그림자, 둥근 모서리) */
+:root{--bg:#EEF2F8;--paper:#fff;--ink:#0F172A;--muted:#475569;--line:#E3E8F0;--tone:#F3F6FA;--tone-2:#E6ECF4;--accent:#2563EB;--accent-soft:#DBEAFE;
+  --ok:#15803D;--ok-soft:#DCFCE7;--warn:#B45309;--warn-soft:#FEF3C7;--bad:#B91C1C;--bad-soft:#FEE2E2;--gray-soft:#E2E8F0;
+  --sh-1:0 1px 2px rgba(16,24,40,.05),0 2px 8px rgba(16,24,40,.06);--sh-2:0 2px 4px rgba(16,24,40,.06),0 10px 24px rgba(16,24,40,.08);--r-card:18px;--r-ctl:12px}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1422;--paper:#111A2E;--ink:#F1F5F9;--muted:#A3B1C6;--line:#1C2638;--tone:#16213A;--tone-2:#1A2742;--accent:#60A5FA;--accent-soft:#172554;
+  --ok:#4ADE80;--ok-soft:#052E16;--warn:#FBBF24;--warn-soft:#3A2A06;--bad:#F87171;--bad-soft:#3B0D0D;--gray-soft:#1F2A40;--sh-1:0 1px 2px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.3);--sh-2:0 2px 4px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{max-width:1120px;margin:0 auto;padding:20px 16px 64px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{margin:0;font-size:22px;letter-spacing:-.01em}.top .sub{color:var(--muted);font-size:13px}
+.top .sp{flex:1}
+.chip-btn{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--paper);box-shadow:var(--sh-1);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
+.chip-btn:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--accent);color:#fff;border-radius:var(--r-ctl);padding:10px 16px;font-weight:600;box-shadow:0 2px 6px color-mix(in srgb,var(--accent) 30%,transparent)}
+.btn:hover{filter:brightness(.95)}
+.btn.ghost{background:var(--tone);color:var(--ink);box-shadow:none}
+.btn.ghost:hover{color:var(--accent)}
+.btn.danger{background:var(--bad-soft);color:var(--bad);box-shadow:none}
+.btn.sm{padding:7px 12px;font-size:14px;border-radius:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--paper);border-radius:var(--r-card);box-shadow:var(--sh-1);padding:14px 16px;border:0;text-align:left;display:flex;flex-direction:column;gap:2px}
+.stat span{font-size:13px;color:var(--muted)}.stat b{font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-2px}
+.stat.out b{color:var(--accent)}.stat.late b{color:var(--bad)}.stat.fix b{color:var(--warn)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;background:var(--tone-2);border-radius:14px;padding:4px;gap:2px}
+.seg button{border:0;background:none;border-radius:10px;padding:7px 14px;font-size:14px;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:var(--sh-1)}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:var(--paper);box-shadow:var(--sh-1);border-radius:var(--r-ctl);padding:0 12px}
+.search input{flex:1;border:0;background:none;padding:10px 0;outline:none;min-width:0}
+.search svg{color:var(--muted)}
+.card{background:var(--paper);border-radius:var(--r-card);box-shadow:var(--sh-1);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--tone);white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover td{background:var(--tone)}
+tbody tr:last-child td{border-bottom:0}
+td.no{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+td .s2{display:block;font-size:12.5px;color:var(--muted)}
+td.act{text-align:right;white-space:nowrap}
+.kind{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.badge i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.b-ok{background:var(--ok-soft);color:var(--ok)}.b-out{background:var(--accent-soft);color:var(--accent)}
+.b-fix{background:var(--warn-soft);color:var(--warn)}.b-lost{background:var(--bad-soft);color:var(--bad)}.b-gone{background:var(--gray-soft);color:var(--muted)}
+.late{color:var(--bad);font-weight:600}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.tabs{display:flex;gap:4px;margin:22px 0 10px}
+.logs li{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
+.logs{list-style:none;margin:0;padding:0}.logs li:last-child{border-bottom:0}
+.logs time{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:86px}
+.logs .what{flex:1}.logs .by{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.logs .a-out{color:var(--accent);font-weight:600}.logs .a-in{color:var(--ok);font-weight:600}.logs .a-state{color:var(--warn);font-weight:600}.logs .a-del{color:var(--bad);font-weight:600}
+/* 창 */
+dialog{border:0;border-radius:20px;padding:0;background:var(--paper);color:var(--ink);box-shadow:var(--sh-2);width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 32px)}
+dialog::backdrop{background:rgba(15,23,42,.45)}
+.dlg{padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.dlg h2{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}
+.dlg .x{margin-left:auto;border:0;background:var(--tone);border-radius:999px;width:34px;height:34px;display:grid;place-items:center}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.f label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:500}
+.f label.w{grid-column:1/-1}
+.f input,.f select,.f textarea,.dlg textarea{border:1px solid var(--line);background:var(--tone);border-radius:10px;padding:9px 11px;color:var(--ink);width:100%}
+.f textarea,.dlg textarea{resize:vertical;min-height:64px}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.dlg .row .sp{flex:1}
+.err{color:var(--bad);font-size:13px;min-height:1.2em;margin:0}
+.info{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;margin:0}
+.info dt{color:var(--muted)}.info dd{margin:0}
+.hint{font-size:12.5px;color:var(--muted);margin:0}
+.dlg .logs{max-height:220px;overflow:auto;background:var(--tone);border-radius:12px}
+.dlg .logs li{padding:8px 12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;box-shadow:var(--sh-2);z-index:20}
+.gate{max-width:380px;margin:12vh auto 0;background:var(--paper);border-radius:var(--r-card);box-shadow:var(--sh-1);padding:24px;display:flex;flex-direction:column;gap:10px}
+.gate h2{margin:0;font-size:21px}.gate p{margin:0;color:var(--muted);font-size:14px}
+.gate input{border:1px solid var(--line);background:var(--tone);border-radius:10px;padding:10px 12px}
+.who{font-size:13px;color:var(--muted)}
+.ro{background:var(--tone-2);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted);margin-bottom:12px}
+@media (max-width:760px){
+  main{padding:14px 12px 64px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:10px 12px}.stat b{font-size:22px}
+  .stats{grid-template-columns:repeat(4,1fr);gap:6px}.stat{padding:10px}.stat span{font-size:12px}
+  input,select,textarea{font-size:16px}
+  .top{gap:8px}.top .who{display:none}.top>div:first-child{flex:1 1 100%}.top .sp{display:none}.chip-btn{padding:8px 12px}
+  thead{display:none}
+  table,tbody,tr,td{display:block}
+  tbody tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  tbody tr:last-child{border-bottom:0}
+  td{padding:0;border:0}
+  td.no{grid-column:1;grid-row:1;font-size:16px}td.c-state{grid-column:2;grid-row:1;text-align:right}
+  td.c-serial,td.c-barcode,td.c-note{grid-column:1 / -1;font-size:13px;color:var(--muted)}
+  td.c-serial::before{content:'S/N '}td.c-barcode::before{content:'바코드 '}
+  td.c-note:has(.s2){display:none}
+  td.c-serial.no::before{content:none}td.c-serial.no{color:var(--ink);font-size:16px;grid-column:1}
+  .btn,.chip-btn{min-height:44px}.btn.sm{min-height:40px}
+  .f{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+
+<section class="gate" id="gate" hidden aria-label="로그인">
+  <h2>자산 관리</h2>
+  <p>사이트와 같은 아이디로 로그인하세요.</p>
+  <form id="gateForm" style="display:contents" autocomplete="off">
+    <input id="gateId" placeholder="아이디 (없으면 비우고 공용 비밀번호)" autocapitalize="off" spellcheck="false" aria-label="아이디">
+    <input id="gatePw" type="password" placeholder="비밀번호" aria-label="비밀번호">
+    <button class="btn" type="submit">로그인</button>
+  </form>
+  <p class="err" id="gateErr" role="alert"></p>
+</section>
+
+<main id="app" hidden>
+  <div class="top">
+    <div><h1>자산 관리</h1><div class="sub">PDA · 노트북 현황</div></div>
+    <span class="sp"></span>
+    <span class="who" id="who"></span>
+    <a class="chip-btn" href="/"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>메인으로</a>
+    <button class="chip-btn" id="csvBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>엑셀 받기</button>
+    <button class="btn" id="addBtn" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span id="addTxt">PDA 등록</span></button>
+  </div>
+  <p class="ro" id="roNote" hidden>보기 전용 계정이에요. 등록과 수정은 관리자만 할 수 있어요.</p>
+
+  <div class="bar">
+    <div class="seg" id="typeSeg" role="group" aria-label="종류">
+      <button type="button" data-t="PDA" aria-pressed="true">PDA</button>
+      <button type="button" data-t="노트북" aria-pressed="false">노트북</button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="" aria-label="검색"></label>
+  </div>
+
+  <section class="card"><table>
+    <thead id="head"></thead>
+    <tbody id="list"></tbody></table>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+
+</main>
+
+<!-- 등록 / 수정 -->
+<dialog id="dEdit"><form class="dlg" id="editForm" method="dialog">
+  <h2><span id="eTitle">PDA 등록</span><button class="x" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
+  <div class="f">
+    <label class="pda-only">넘버링<input id="eNo" maxlength="40" placeholder="예: 01" autocomplete="off"></label>
+    <label>S/N<input id="eSerial" maxlength="60" autocomplete="off"></label>
+    <label class="pda-only">바코드<input id="eBarcode" maxlength="60" autocomplete="off" placeholder="스캔해도 돼요"></label>
+    <label><span id="eStateL">분류</span><select id="eState"><option value="use">사용중</option><option value="broken">고장</option><option value="damaged">파손</option></select></label>
+    <label class="w">비고<textarea id="eNote" maxlength="300"></textarea></label>
+  </div>
+  <details id="eMany"><summary style="cursor:pointer;font-size:14px;color:var(--accent)">여러 대 한꺼번에 등록</summary>
+    <p class="hint" id="eManyHint" style="margin:8px 0"></p>
+    <textarea id="eBulk" rows="5"></textarea>
+  </details>
+  <p class="hint" id="eMeta"></p>
+  <p class="err" id="eErr" role="alert"></p>
+  <div class="row"><button class="btn danger" type="button" id="eDel" hidden>삭제</button><span class="sp"></span><button class="btn ghost" type="button" data-close>취소</button><button class="btn" type="submit" id="eGo">등록</button></div>
+</form></dialog>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const ls = { get(k){ try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k,v){ try { localStorage.setItem(k, v); } catch {} }, del(k){ try { localStorage.removeItem(k); } catch {} } };
+  const API = '/api/prepack?kind=assets', AUTH = '/api/state?auth=1';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const ST = { use:['사용중','b-ok'], broken:['고장','b-fix'], damaged:['파손','b-lost'] };
+  const ACT = { add:'등록', edit:'정보 수정', del:'삭제', state:'상태 변경' };
+  // 주봉 님 엑셀 양식: PDA = 넘버링 · S/N · 바코드 · 분류 · 비고 / 노트북 = S/N · 이용상태
+  const COLS = { PDA: [['넘버링','no'], ['S/N','serial'], ['바코드','barcode'], ['분류','state'], ['비고','note']],
+    '노트북': [['S/N','serial'], ['이용상태','state'], ['비고','note']] };
+  let logN = 20, me = null, items = [], log = [], type = ls.get('asset-type') === '노트북' ? '노트북' : 'PDA', stf = '', q = '', cur = null;
+  const isAdmin = () => me && me.role === 'admin';
+  const hdr = j => Object.assign({ 'x-auth': ls.get('auth-token') }, j ? { 'Content-Type':'application/json' } : {});
+  const toast = msg => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2200); };
+  const when = iso => { const d = new Date(iso); const p = n => String(n).padStart(2, '0'); return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const badge = s => `<span class="badge ${ST[s]?.[1] || ''}"><i></i>${ST[s]?.[0] || esc(s)}</span>`;
+  const sortNo = (a, b) => a.no.localeCompare(b.no, 'ko', { numeric: true });
+  const label = it => it.type === 'PDA' ? `PDA ${it.no}` : `노트북 ${it.no}`;
+
+  async function call(method, qs, data){
+    const r = await fetch(API + (qs || ''), { method, headers: hdr(!!data), body: data ? JSON.stringify(data) : undefined, cache:'no-store' });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401){ ls.del('auth-token'); ls.del('auth-me'); lock(d.error); throw new Error(d.error || '로그인하세요.'); }
+    if (!r.ok) throw new Error(d.error || '저장하지 못했어요.');
+    return d;
+  }
+  async function load(){ const d = await call('GET'); items = (d.items || []).sort(sortNo); log = d.log || []; render(); }
+
+  function render(){
+    $('typeSeg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.t === type));
+    $('addTxt').textContent = type + ' 등록';
+    $('q').placeholder = type === 'PDA' ? '넘버링 · S/N · 바코드 · 비고 (스캔하고 Enter)' : 'S/N · 비고 (스캔하고 Enter)';
+    const pool = items.filter(it => it.type === type);
+    const n = s => pool.filter(it => it.state === s).length;
+    const stats = [['', '전체', pool.length, ''], ['use', '사용중', n('use'), 'out'], ['broken', '고장', n('broken'), 'fix'], ['damaged', '파손', n('damaged'), 'late']];
+    $('stats').innerHTML = stats.map(([k, t, v, c]) => `<button type="button" class="stat ${c}" data-s="${k}" aria-pressed="${stf === k}"><span>${t}</span><b>${v}</b></button>`).join('');
+    const cols = COLS[type];
+    $('head').innerHTML = '<tr>' + cols.map(([t, k]) => `<th class="c-${k}">${t}</th>`).join('') + '</tr>';
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const rows = pool.filter(it => (!stf || it.state === stf) && words.every(w => [it.no, it.serial, it.barcode, it.note].join(' ').toLowerCase().includes(w)));
+    $('list').innerHTML = rows.map(it => `<tr data-id="${it.id}">` + cols.map(([, k]) =>
+      k === 'state' ? `<td class="c-state">${badge(it.state)}</td>`
+      : `<td class="c-${k}${k === 'no' || (k === 'serial' && type === '노트북') ? ' no' : ''}">${esc(it[k]) || '<span class="s2">—</span>'}</td>`).join('') + '</tr>').join('');
+    const em = $('empty');
+    em.hidden = rows.length > 0;
+    em.innerHTML = pool.length ? '<b>찾는 기기가 없어요</b>검색어나 위의 칸을 바꿔 보세요.'
+      : isAdmin() ? `<b>아직 등록된 ${type}가 없어요</b>오른쪽 위 '${type} 등록'으로 넣어 주세요. 엑셀에서 여러 줄을 한 번에 붙여넣을 수도 있어요.` : `<b>아직 등록된 ${type}가 없어요</b>관리자가 등록하면 여기에 보여요.`;
+  }
+  function logLine(e){
+    const what = `<b class="a-${e.act}">${ACT[e.act] || esc(e.act)}</b> ${esc(e.type)} ${esc(e.no)}${e.note ? ` · ${esc(e.note)}` : ''}`;
+    return `<li><time>${when(e.at)}</time><span class="what">${what}</span><span class="by">${esc(e.by)}</span></li>`;
+  }
+
+  function openEdit(it){
+    cur = it ? it.id : null;
+    const t = it ? it.type : type, pda = t === 'PDA';
+    $('dEdit').dataset.t = t;
+    document.querySelectorAll('.pda-only').forEach(x => x.hidden = !pda);
+    $('eStateL').textContent = pda ? '분류' : '이용상태';
+    $('eTitle').textContent = it ? `${label(it)} ${isAdmin() ? '고치기' : ''}` : `${t} 등록`;
+    $('eGo').textContent = it ? '저장' : '등록';
+    $('eDel').hidden = !it;
+    $('eMany').hidden = !!it; $('eMany').open = false; $('eBulk').value = '';
+    $('eManyHint').innerHTML = pda ? '한 줄에 한 대씩 <b>넘버링, S/N, 바코드</b> 순서로 적거나 엑셀에서 그대로 복사해 붙여넣으세요. 분류는 위에서 고른 값이 들어가요.'
+      : '한 줄에 한 대씩 <b>S/N</b>을 적거나 엑셀에서 그대로 복사해 붙여넣으세요. 이용상태는 위에서 고른 값이 들어가요.';
+    $('eBulk').placeholder = pda ? '01\tR21345B0001\t8801234500011' : 'PF3ABC12';
+    $('eNo').value = it?.no || ''; $('eSerial').value = it?.serial || ''; $('eBarcode').value = it?.barcode || '';
+    $('eState').value = it?.state || 'use'; $('eNote').value = it?.note || '';
+    $('eMeta').textContent = it?.at ? `마지막 수정 ${when(it.at)} · ${it.by || ''}` : '';
+    const ro = !isAdmin();
+    $('editForm').querySelectorAll('input,select,textarea').forEach(x => x.disabled = ro);
+    $('eGo').hidden = ro; $('eDel').hidden = ro || !it;
+    $('eErr').textContent = '';
+    $('dEdit').showModal();
+    if (!ro) (pda ? $('eNo') : $('eSerial')).focus();
+  }
+  $('editForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('eGo'); btn.disabled = true; $('eErr').textContent = '';
+    const t = $('dEdit').dataset.t;
+    const one = { type: t, no: $('eNo').value.trim(), serial: $('eSerial').value.trim(), barcode: $('eBarcode').value.trim(), state: $('eState').value, note: $('eNote').value.trim() };
+    try {
+      if (cur){ await call('PATCH', '&id=' + encodeURIComponent(cur), one); toast('저장했어요.'); }
+      else {
+        const many = [];
+        if (t === 'PDA' ? one.no : one.serial) many.push(one);
+        for (const line of $('eBulk').value.split(/\r?\n/)){
+          const c = line.split(/\t|,/).map(s => s.trim());
+          if (!c[0]) continue;
+          many.push(t === 'PDA' ? { type: t, no: c[0], serial: c[1] || '', barcode: c[2] || '', state: one.state } : { type: t, serial: c[0], state: one.state });
+        }
+        if (!many.length) throw new Error(t === 'PDA' ? '넘버링을 적어 주세요.' : 'S/N을 적어 주세요.');
+        await call('POST', '', { many });
+        toast(`${many.length}대 등록했어요.`);
+      }
+      $('dEdit').close(); await load();
+    } catch (err) { $('eErr').textContent = err.message; }
+    finally { btn.disabled = false; }
+  });
+  $('eDel').onclick = async () => {
+    const it = items.find(x => x.id === cur); if (!it) return;
+    if (!confirm(`${label(it)}를 목록에서 지울까요? 기록은 남아요.`)) return;
+    try { await call('DELETE', '&id=' + encodeURIComponent(cur)); $('dEdit').close(); toast('지웠어요.'); await load(); }
+    catch (err) { $('eErr').textContent = err.message; }
+  };
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button,tr[data-id]');
+    if (!t) return;
+    if (t.matches('[data-close]')) { t.closest('dialog').close(); return; }
+    if (t.classList.contains('stat')) { stf = stf === t.dataset.s ? '' : t.dataset.s; render(); return; }
+    if (t.matches('tr[data-id]')) openEdit(items.find(x => x.id === t.dataset.id));
+  });
+  document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+  $('typeSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    type = b.dataset.t; stf = ''; ls.set('asset-type', type); render();
+  });
+  $('q').addEventListener('input', e => { q = e.target.value; render(); });
+  // 바코드 스캐너는 값을 치고 Enter를 눌러요 → 딱 맞는 기기가 있으면 바로 열어요 (PDA · 노트북 모두에서 찾아요)
+  $('q').addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const v = q.trim().toLowerCase(); if (!v) return;
+    const hit = items.find(it => [it.no, it.serial, it.barcode].some(x => x && x.toLowerCase() === v));
+    if (hit){ $('q').value = ''; q = ''; type = hit.type; render(); openEdit(hit); }
+    else if (isAdmin() && confirm(`'${q.trim()}'인 기기가 없어요. 새로 등록할까요?`)) { openEdit(null); (type === 'PDA' ? $('eBarcode') : $('eSerial')).value = q.trim(); }
+  });
+  $('addBtn').onclick = () => openEdit(null);
+  $('csvBtn').onclick = () => {
+    const cols = COLS[type];
+    const rows = items.filter(it => it.type === type).map(it => cols.map(([, k]) => k === 'state' ? ST[it.state]?.[0] || it.state : it[k]));
+    const csv = '﻿' + [cols.map(c => c[0]), ...rows].map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = `${type}_자산목록_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.append(a); a.click(); a.remove();
+  };
+
+  function open(){
+    $('gate').hidden = true; $('app').hidden = false;
+    $('who').textContent = me ? `${me.name}${isAdmin() ? ' · 관리자' : ''}` : '';
+    $('addBtn').hidden = !isAdmin(); $('roNote').hidden = isAdmin();
+    render(); load().catch(err => toast(err.message));
+  }
+  function lock(msg){ $('app').hidden = true; $('gate').hidden = false; $('gateErr').textContent = msg || ''; $('gateId').focus(); }
+  async function check(){
+    if (!ls.get('auth-token')) return lock('');
+    try { me = JSON.parse(ls.get('auth-me') || 'null'); } catch {}
+    try {
+      const r = await fetch(AUTH, { headers: hdr(), cache:'no-store' });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 401){ ls.del('auth-token'); ls.del('auth-me'); return lock(d.error || ''); }
+      if (r.ok && d.me){ ls.set('auth-me', JSON.stringify(d.me)); me = d.me; }
+    } catch {}
+    if (me?.role === 'labels') { location.replace('/labels.html'); return; }
+    open();
+  }
+  $('gateForm').addEventListener('submit', async e => {
+    e.preventDefault(); $('gateErr').textContent = '';
+    try {
+      const r = await fetch(AUTH + '&login=1', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ id: $('gateId').value.trim(), pw: $('gatePw').value }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || '로그인하지 못했어요.');
+      ls.set('auth-token', d.token); ls.set('auth-me', JSON.stringify(d.me)); me = d.me; $('gatePw').value = '';
+      if (me?.role === 'labels') { location.replace('/labels.html'); return; }
+      open();
+    } catch (err) { $('gateErr').textContent = err.message; }
+  });
+  setInterval(() => { if (!document.hidden && !$('app').hidden && !document.querySelector('dialog[open]')) load().catch(() => {}); }, 60e3);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('app').hidden) load().catch(() => {}); });
+  check();
+})();
+</script>
+</body></html>
