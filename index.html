@@ -1348,6 +1348,64 @@ header.hd{padding-bottom:4px}
   .seg button[aria-pressed=true]{background:none;box-shadow:none}
 }
 
+
+/* ===== 머리 A 다듬기 (2026-12): 바로가기는 한 묶음, 동기화는 글자만, 계정은 동그란 머리글자 ===== */
+@media screen{
+  header.hd{align-items:center;gap:12px 18px;padding-bottom:0}
+  .hd-brand{display:flex;flex-direction:column;align-items:flex-start;gap:4px;flex-wrap:nowrap}
+  .hd .date{order:0;font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:.01em}
+  .hd h1{font-size:30px;line-height:1;margin:0}
+  .hd-tools{border:0!important;padding:0}
+  .hd-tools-list{gap:2px;background:var(--paper);border-radius:14px;padding:4px;box-shadow:var(--sh-1)}
+  .hd-tools-list .hd-tool{box-shadow:none!important;border:0!important;background:transparent;border-radius:10px;min-height:38px;padding:0 12px;font-size:13px;font-weight:500;color:var(--ink)}
+  .hd-tools-list .hd-tool svg{color:var(--muted);transition:color .15s}
+  .hd-tools-list .hd-tool:hover{background:var(--accent-soft);color:var(--accent)}
+  .hd-tools-list .hd-tool:hover svg,.hd-tools-list .hd-tool.app-inst,.hd-tools-list .hd-tool.app-inst svg{color:var(--accent)}
+  header.hd .sync{box-shadow:none!important;border:0!important;background:transparent!important;padding:0 2px;min-height:0;font-size:12px;color:var(--muted)}
+  header.hd .sync.err{color:var(--high)}
+  .hd-acct{gap:14px}
+  .acct-btn{gap:8px;padding:4px 10px 4px 4px!important;min-height:40px!important}
+  .acct-btn .me-chip{gap:8px}
+  .acct-btn .me-chip .role{display:none}
+  .av{width:30px;height:30px;border-radius:50%;flex:none;display:inline-grid;place-items:center;background:var(--accent);color:#fff;font-weight:700;font-size:13px;line-height:1}
+  .acct-head{display:flex;align-items:center;gap:10px;padding:8px 10px 12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+  .acct-head:empty{display:none}
+  .acct-head .av{width:36px;height:36px;font-size:15px}
+  .acct-head b{display:block;font-size:14px;color:var(--ink)}
+  .acct-head small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  #acctMenu{min-width:200px}
+}
+@media screen and (max-width:760px){
+  header.hd{gap:14px 10px}
+  .hd h1{font-size:28px}
+  .hd-tools{width:100%}
+  .hd-tools-list{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%;max-width:none;overflow:visible;border-radius:16px;padding:5px}
+  .hd-tools-list .hd-tool{flex-direction:column;justify-content:center;gap:5px;min-height:60px;padding:6px 2px;font-size:11.5px;white-space:nowrap}
+  .hd-tools-list .hd-tool svg{width:21px;height:21px;color:var(--accent)}
+  .hd-acct{gap:8px}
+  header.hd .sync{font-size:11.5px}
+  .acct-btn{padding:0!important;min-height:0!important;background:transparent!important;box-shadow:none!important}
+  .acct-btn .me-chip b,.acct-btn .caret{display:none}
+  .acct-btn .av{width:36px;height:36px;font-size:15px}
+}
+
+/* ===== PC 넓은 화면(1100px 이상): 탭을 왼쪽 사이드바로. 좁은 창은 위쪽 탭, 폰은 아래 탭 그대로 ===== */
+@media screen and (min-width:1100px){
+  body{padding-left:236px}
+  html body .seg{position:fixed;top:0;left:0;bottom:0;height:100vh;height:100dvh;box-sizing:border-box;width:236px;max-width:none;z-index:45;display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0;padding:26px 14px 20px;border:0!important;border-radius:0;background:var(--paper);box-shadow:1px 0 0 var(--line),4px 0 20px rgba(16,24,40,.04);overflow-y:auto}
+  html body .seg::before{content:"GWJ3 IB";display:block;font-weight:700;font-size:22px;letter-spacing:-.03em;color:var(--ink);padding:0 12px 6px}
+  html body .seg::after{content:"";order:-1}
+  html body .seg button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:12px;font-size:14.5px;font-weight:500;color:var(--muted);background:transparent;box-shadow:none;text-align:left;white-space:nowrap}
+  html body .seg button:first-of-type{margin-top:18px}
+  html body .seg button:hover{background:var(--tone);color:var(--ink)}
+  html body .seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:700;box-shadow:none}
+  html body .seg .seg-ic{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  html body .seg button[aria-pressed=true] .seg-ic{stroke-width:2.1}
+  html body .seg .seg-badge{margin-left:auto}
+  /* 이름은 사이드바 맨 위에 있으니 머리에서는 날짜만 크게 */
+  .hd h1{display:none}
+  .hd .date{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+}
 </style>
 </head>
 <body>
@@ -1411,7 +1469,6 @@ header.hd{padding-bottom:4px}
         <a class="hd-tool" href="/labels.html" target="_blank" rel="noopener" title="로케이션 QR · 바코드 라벨 한꺼번에 인쇄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg><span>바코드 출력</span></a>
         <a class="hd-tool" href="/training.html" target="_blank" rel="noopener" title="신규 사원 진열 과정 · 규칙 교육과 진열 실습"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4.5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V11"/></svg><span>진열 교육</span></a>
         <a class="hd-tool" href="/assets.html" target="_blank" rel="noopener" title="PDA · 노트북 대여 · 반납과 상태 관리"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg><span>자산 관리</span></a>
-        <button type="button" class="hd-tool app-inst" id="installBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>앱으로 설치</span></button>
       </div>
     </nav>
     <div class="hd-acct">
@@ -1419,6 +1476,7 @@ header.hd{padding-bottom:4px}
       <div class="acct">
         <button type="button" class="hd-btn acct-btn" id="acctBtn" aria-expanded="false" aria-controls="acctMenu"><span class="me-chip" id="meChip"></span><svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
         <div class="acct-menu" id="acctMenu">
+          <div class="acct-head" id="acctHead"></div>
           <button type="button" class="hd-item" id="usersBtn" hidden>사람 관리</button>
           <button type="button" class="hd-item" id="logoutBtn">로그아웃</button>
         </div>
@@ -6084,7 +6142,9 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     document.body.classList.toggle('ro', ro);
     for (const k of PERM_KEYS) document.body.classList.toggle('no-' + k, !!me && !can(k));
     $('#meChip').innerHTML = '';
-    if (me) $('#meChip').append(el('b', { text: me.name }), el('span', { class: 'role' + (isAdmin() ? ' admin' : ''), text: isAdmin() ? '관리자' : myPerms().length ? '일부 수정' : '보기 전용', title: myPerms().length ? '수정할 수 있는 기능: ' + myPerms().map(k => PERM_NAME[k] || k).join(', ') : '' }));
+    $('#acctHead').innerHTML = '';
+    if (me){ const roleTxt = isAdmin() ? '관리자' : myPerms().length ? '일부 수정' : '보기 전용'; $('#acctHead').append(el('span', { class: 'av', text: (me.name || '?').trim().charAt(0).toUpperCase() }), el('div', {}, el('b', { text: me.name }), el('small', { text: roleTxt }))); }
+    if (me) $('#meChip').append(el('span', { class: 'av', 'aria-hidden': 'true', text: (me.name || '?').trim().charAt(0).toUpperCase() }), el('b', { text: me.name }), el('span', { class: 'role' + (isAdmin() ? ' admin' : ''), text: isAdmin() ? '관리자' : myPerms().length ? '일부 수정' : '보기 전용', title: myPerms().length ? '수정할 수 있는 기능: ' + myPerms().map(k => PERM_NAME[k] || k).join(', ') : '' }));
     $('#logoutBtn').hidden = !me; $('#acctBtn').hidden = !me;
     // 권한이 바뀌었을 수 있으니 막아 둔 칸을 풀고 다시 막아요
     document.querySelectorAll('.ro-off').forEach(n => { n.disabled = false; n.classList.remove('ro-off'); });
@@ -6209,9 +6269,8 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     logIn('', teamKey).then(loadFull, () => { teamKey = ''; store.del('team-key'); loadFull(); });
   } else loadFull();
 
-  // ---------- 홈 화면 앱 설치 ----------
+  // ---------- 오프라인용 서비스 워커 ----------
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
-  let instEvt = null;
   // ---------- 머리: 계정 펼침 메뉴 (사람 관리 · 로그아웃) ----------
   (function(){
     const btn = $('#acctBtn'), box = $('.acct');
@@ -6220,14 +6279,6 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     document.addEventListener('click', e => { if (!e.target.closest('.acct-menu') || e.target.closest('button')) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   })();
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEvt = e; $('#installBtn').hidden = false; });
-  window.addEventListener('appinstalled', () => { instEvt = null; $('#installBtn').hidden = true; toast('홈 화면에 GWJ3 IB 앱이 생겼어요.'); });
-  $('#installBtn').onclick = async () => {
-    if (!instEvt) return;
-    instEvt.prompt();
-    try { await instEvt.userChoice; } catch {}
-    instEvt = null; $('#installBtn').hidden = true;
-  };
 })();
 </script>
 </body>
