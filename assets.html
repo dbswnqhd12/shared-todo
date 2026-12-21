@@ -46,7 +46,7 @@ main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
 .pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .pill[aria-pressed=true] b{color:var(--paper)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
-.d-use{background:var(--ok)}.d-broken{background:var(--warn)}.d-damaged{background:var(--bad)}
+.d-use{background:var(--ok)}.d-repair{background:var(--accent)}.d-broken{background:var(--warn)}.d-damaged{background:var(--bad)}
 .search{margin-left:auto;flex:0 1 300px;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--tone);border:1px solid transparent;border-radius:10px;padding:0 12px}
 .search:focus-within{border-color:var(--accent);background:var(--paper)}
 .search input{flex:1;border:0;background:none;padding:8px 0;outline:none;min-width:0;font-size:14px}
@@ -157,7 +157,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
     <label class="pda-only">넘버링<input id="eNo" maxlength="40" placeholder="예: 01" autocomplete="off"></label>
     <label>S/N<input id="eSerial" maxlength="60" autocomplete="off"></label>
     <label class="pda-only">바코드<input id="eBarcode" maxlength="60" autocomplete="off" placeholder="스캔해도 돼요"></label>
-    <label><span id="eStateL">분류</span><select id="eState"><option value="use">사용중</option><option value="broken">고장</option><option value="damaged">파손</option></select></label>
+    <label><span id="eStateL">분류</span><select id="eState"><option value="use">사용중</option><option value="broken">고장</option><option value="damaged">파손</option><option value="repair">수리중</option></select></label>
     <label class="w">비고<textarea id="eNote" maxlength="300"></textarea></label>
   </div>
   <details id="eMany"><summary style="cursor:pointer;font-size:14px;color:var(--accent)">여러 대 한꺼번에 등록</summary>
@@ -175,7 +175,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
   const ls = { get(k){ try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k,v){ try { localStorage.setItem(k, v); } catch {} }, del(k){ try { localStorage.removeItem(k); } catch {} } };
   const API = '/api/prepack?kind=assets', AUTH = '/api/state?auth=1';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-  const ST = { use:['사용중','b-ok'], broken:['고장','b-fix'], damaged:['파손','b-lost'] };
+  const ST = { use:['사용중','b-ok'], broken:['고장','b-fix'], damaged:['파손','b-lost'], repair:['수리중','b-rep'] };
   const ACT = { add:'등록', edit:'정보 수정', del:'삭제', state:'상태 변경' };
   // 주봉 님 엑셀 양식: PDA = 넘버링 · S/N · 바코드 · 분류 · 비고 / 노트북 = S/N · 이용상태
   const COLS = { PDA: [['넘버링','no'], ['S/N','serial'], ['바코드','barcode'], ['분류','state'], ['비고','note']],
@@ -205,7 +205,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
     $('q').title = type === 'PDA' ? '넘버링 · S/N · 바코드 · 비고로 찾아요. 스캔하고 Enter를 누르면 그 기기가 바로 열려요.' : 'S/N · 비고로 찾아요. 스캔하고 Enter를 누르면 그 기기가 바로 열려요.';
     const pool = items.filter(it => it.type === type);
     const n = s => pool.filter(it => it.state === s).length;
-    const stats = [['', '전체', pool.length, ''], ['use', '사용중', n('use'), 'out'], ['broken', '고장', n('broken'), 'fix'], ['damaged', '파손', n('damaged'), 'late']];
+    const stats = [['', '전체', pool.length, ''], ['use', '사용중', n('use'), 'out'], ['broken', '고장', n('broken'), 'fix'], ['damaged', '파손', n('damaged'), 'late'], ['repair', '수리중', n('repair'), 'rep']];
     $('stats').innerHTML = stats.map(([k, t, v]) => `<button type="button" class="pill" data-s="${k}" aria-pressed="${stf === k}">${k ? `<i class="dot d-${k}"></i>` : ''}${t} <b>${v}</b></button>`).join('');
     $('cntPDA').textContent = items.filter(it => it.type === 'PDA').length;
     $('cntNB').textContent = items.filter(it => it.type === '노트북').length;
