@@ -46,7 +46,7 @@ function setStatus(item, status, today) {
 }
 
 export default async function handler(req, res) {
-  if (!(await guard(req, res))) return;
+  if (!(await guard(req, res, { perm: 'ist' }))) return;
   try {
     const id = req.query?.id ? String(req.query.id) : null;
     const today = kstToday();

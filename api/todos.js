@@ -36,7 +36,7 @@ function clean(input, base = {}) {
 
 export default async function handler(req, res) {
   const seenReq = req.method === 'POST' && !!req.query?.seen;
-  if (!(await guard(req, res, { anyone: seenReq }))) return;
+  if (!(await guard(req, res, { anyone: seenReq, perm: 'todo' }))) return;
   try {
     const id = req.query?.id ? String(req.query.id) : null;
 

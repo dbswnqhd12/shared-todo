@@ -182,6 +182,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
     '노트북': [['S/N','serial'], ['이용상태','state'], ['비고','note']] };
   let logN = 20, me = null, items = [], log = [], type = ls.get('asset-type') === '노트북' ? '노트북' : 'PDA', stf = '', q = '', cur = null;
   const isAdmin = () => me && me.role === 'admin';
+  const canEdit = () => isAdmin() || (me?.role === 'member' && (me.perms || []).includes('assets'));   // 관리자 또는 '자산 관리' 권한
   const hdr = j => Object.assign({ 'x-auth': ls.get('auth-token') }, j ? { 'Content-Type':'application/json' } : {});
   const toast = msg => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2200); };
   const when = iso => { const d = new Date(iso); const p = n => String(n).padStart(2, '0'); return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
@@ -220,7 +221,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
     const em = $('empty');
     em.hidden = rows.length > 0;
     em.innerHTML = pool.length ? '<b>찾는 기기가 없어요</b>검색어나 위의 칸을 바꿔 보세요.'
-      : isAdmin() ? `<b>아직 등록된 ${type}가 없어요</b>오른쪽 위 '${type} 등록'으로 넣어 주세요. 엑셀에서 여러 줄을 한 번에 붙여넣을 수도 있어요.` : `<b>아직 등록된 ${type}가 없어요</b>관리자가 등록하면 여기에 보여요.`;
+      : canEdit() ? `<b>아직 등록된 ${type}가 없어요</b>오른쪽 위 '${type} 등록'으로 넣어 주세요. 엑셀에서 여러 줄을 한 번에 붙여넣을 수도 있어요.` : `<b>아직 등록된 ${type}가 없어요</b>관리자가 등록하면 여기에 보여요.`;
   }
 
 
@@ -230,7 +231,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
     $('dEdit').dataset.t = t;
     document.querySelectorAll('.pda-only').forEach(x => x.hidden = !pda);
     $('eStateL').textContent = pda ? '분류' : '이용상태';
-    $('eTitle').textContent = it ? `${label(it)} ${isAdmin() ? '고치기' : ''}` : `${t} 등록`;
+    $('eTitle').textContent = it ? `${label(it)} ${canEdit() ? '고치기' : ''}` : `${t} 등록`;
     $('eGo').textContent = it ? '저장' : '등록';
     $('eDel').hidden = !it;
     $('eMany').hidden = !!it; $('eMany').open = false; $('eBulk').value = '';
@@ -240,7 +241,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
     $('eNo').value = it?.no || ''; $('eSerial').value = it?.serial || ''; $('eBarcode').value = it?.barcode || '';
     $('eState').value = it?.state || 'use'; $('eNote').value = it?.note || '';
     $('eMeta').textContent = it?.at ? `마지막 수정 ${when(it.at)} · ${it.by || ''}` : '';
-    const ro = !isAdmin();
+    const ro = !canEdit();
     $('editForm').querySelectorAll('input,select,textarea').forEach(x => x.disabled = ro);
     $('eGo').hidden = ro; $('eDel').hidden = ro || !it;
     $('eErr').textContent = '';
@@ -296,7 +297,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
     const v = q.trim().toLowerCase(); if (!v) return;
     const hit = items.find(it => [it.no, it.serial, it.barcode].some(x => x && x.toLowerCase() === v));
     if (hit){ $('q').value = ''; q = ''; type = hit.type; render(); openEdit(hit); }
-    else if (isAdmin() && confirm(`'${q.trim()}'인 기기가 없어요. 새로 등록할까요?`)) { openEdit(null); (type === 'PDA' ? $('eBarcode') : $('eSerial')).value = q.trim(); }
+    else if (canEdit() && confirm(`'${q.trim()}'인 기기가 없어요. 새로 등록할까요?`)) { openEdit(null); (type === 'PDA' ? $('eBarcode') : $('eSerial')).value = q.trim(); }
   });
   $('addBtn').onclick = () => openEdit(null);
   $('csvBtn').onclick = () => {
@@ -311,8 +312,8 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
 
   function open(){
     $('gate').hidden = true; $('app').hidden = false;
-    $('who').textContent = me ? `${me.name}${isAdmin() ? ' · 관리자' : ''}` : '';
-    $('addBtn').hidden = !isAdmin(); $('roNote').hidden = isAdmin();
+    $('who').textContent = me ? `${me.name}${isAdmin() ? ' · 관리자' : canEdit() ? ' · 자산 관리' : ''}` : '';
+    $('addBtn').hidden = !canEdit(); $('roNote').hidden = canEdit();
     render(); load().catch(err => toast(err.message));
   }
   function lock(msg){ $('app').hidden = true; $('gate').hidden = false; $('gateErr').textContent = msg || ''; $('gateId').focus(); }

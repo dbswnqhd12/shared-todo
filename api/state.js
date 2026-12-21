@@ -4,7 +4,7 @@
 //   GET /api/state?months=2026-08,2026-09,2026-10 → { rev, todos, templates, checks, today, people }
 //     people = 개인 계정 [{ id, name }] (관리자 · 일반만, 꺼진 계정 제외) — 일정 '미확인 사람' 표시용
 import { K, redis, pipeline, parseHash, guard, fail, kstToday } from '../lib/store.js';
-import { AK, MASTER, stillValid, publicUser } from '../lib/auth.js';
+import { AK, MASTER, stillValid, publicUser, permsOf } from '../lib/auth.js';
 import authHandler from '../lib/auth-api.js';
 
 // 지운 계정 · 등급이 바뀐 계정은 여기서 걸러서 다시 로그인하게 해요
@@ -63,7 +63,7 @@ export default async function handler(req, res) {
       checks,
       months,
       today: kstToday(),
-      me: publicUser(req.user),
+      me: publicUser(req.user.id === MASTER ? req.user : { ...req.user, perms: permsOf(userRaw) }),   // 기능 권한은 저장된 계정에서 새로 읽어요
       people,
     });
   } catch (e) {

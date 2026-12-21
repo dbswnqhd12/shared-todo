@@ -3,8 +3,8 @@
 //   PATCH  /api/shifts?id=ID      → 이름 변경 { text }
 //   DELETE /api/shifts?id=ID      → 오늘부터 빼기 (지난 날짜 기록은 그대로 남음)
 //   GET    /api/shifts?verify=1   → 편집할 수 있는지 확인 (관리자만)
-// 수정은 관리자 계정만 할 수 있어요 (lib/store.js guard에서 확인)
-import { K, redis, pipeline, body, guard, fail, kstToday, newId, SHIFTS, UserError } from '../lib/store.js';
+// 수정은 관리자 또는 '체크리스트 항목 편집' 권한이 있는 계정만 할 수 있어요 (lib/store.js guard에서 확인)
+import { K, redis, pipeline, body, guard, hasPerm, fail, kstToday, newId, SHIFTS, UserError } from '../lib/store.js';
 
 const MAX_TEMPLATES = 200;
 
@@ -15,12 +15,12 @@ function cleanText(v) {
 }
 
 export default async function handler(req, res) {
-  if (!(await guard(req, res))) return;
+  if (!(await guard(req, res, { perm: 'tmpl' }))) return;
   try {
     const id = req.query?.id ? String(req.query.id) : null;
 
     if (req.method === 'GET' && req.query?.verify) {
-      if (req.user.role !== 'admin') return res.status(403).json({ error: '보기 전용 계정이라 편집할 수 없어요.', readOnly: true });
+      if (!(await hasPerm(req.user, 'tmpl'))) return res.status(403).json({ error: '보기 전용 계정이라 편집할 수 없어요.', readOnly: true });
       return res.status(200).json({ ok: true });
     }
 
@@ -61,7 +61,6 @@ export default async function handler(req, res) {
         item.end = today;
         await pipeline([['HSET', K.templates, id, JSON.stringify(item)], ['INCR', K.rev]]);
       }
-      if (req.user.role !== 'admin') return res.status(403).json({ error: '보기 전용 계정이라 편집할 수 없어요.', readOnly: true });
       return res.status(200).json({ ok: true });
     }
 
