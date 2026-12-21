@@ -105,8 +105,14 @@ input,select{font:inherit}
 .ppl-list .who small{display:block;color:var(--muted);font-size:12px}
 .ppl-list .empty{color:var(--muted);font-size:13px;background:none}
 .ppl-team{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
-body.ro #addForm,body.ro #editToggle,body.ro #clearDone{display:none!important}
-body.ro .ro-off{opacity:.75}
+.ppl-perms{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.ppl-perms>span{font-size:12px;color:var(--muted);margin-right:2px}
+.ppl-perm{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;user-select:none}
+.ppl-perm input{margin:0;accent-color:var(--accent)}
+.ppl-perm.on{background:var(--accent-soft,#DBE7FF);box-shadow:inset 0 0 0 1px var(--accent);color:var(--ink);font-weight:600}
+.ppl-perms .link{border:0;background:none;color:var(--accent);font:inherit;font-size:12px;padding:4px 6px;cursor:pointer}
+body.no-todo #addForm,body.no-tmpl #editToggle,body.no-todo #clearDone{display:none!important}
+.ro-off{opacity:.75}
 
 /* 할 일 입력 */
 form.add{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-wrap:wrap;gap:8px}
@@ -1371,12 +1377,12 @@ header.hd{padding-bottom:4px}
 <section class="ppl" id="ppl" hidden aria-label="사람 관리">
   <div class="ppl-box">
     <div class="ppl-head"><h2>사람 관리</h2><button type="button" class="ghost" id="pplClose">닫기</button></div>
-    <p class="ppl-note">관리자는 모든 탭을 보고 고칠 수 있어요. 일반은 보기만 할 수 있어요. 바코드 출력만은 로케이션 바코드 출력 페이지만 열 수 있어요. 사람 관리는 담당자 한 명만 할 수 있어요.</p>
+    <p class="ppl-note">관리자는 모든 탭을 보고 고칠 수 있어요. 일반은 모두 볼 수 있고, 아래에서 켜 준 기능만 고칠 수 있어요. 바코드 출력만은 로케이션 바코드 출력 페이지만 열 수 있어요. 사람 관리는 담당자 한 명만 할 수 있어요.</p>
     <form class="ppl-add" id="pplAdd" autocomplete="off">
       <input type="text" id="pplId" placeholder="아이디 (로그인용)" maxlength="20" autocapitalize="off" spellcheck="false" aria-label="아이디">
       <input type="text" id="pplName" placeholder="이름 (화면 표시)" maxlength="20" aria-label="이름">
       <input type="text" id="pplPw" placeholder="처음 비밀번호" maxlength="64" aria-label="처음 비밀번호" autocomplete="off">
-      <select id="pplRole" aria-label="등급"><option value="member" selected>일반 (보기만)</option><option value="labels">바코드 출력만</option><option value="admin">관리자</option></select>
+      <select id="pplRole" aria-label="등급"><option value="member" selected>일반</option><option value="labels">바코드 출력만</option><option value="admin">관리자</option></select>
       <button class="btn" type="submit">추가</button>
     </form>
     <div class="err" id="pplErr" role="alert"></div>
@@ -1544,6 +1550,16 @@ header.hd{padding-bottom:4px}
   let me = null;
   try { me = JSON.parse(store.get('auth-me', 'null')); } catch(e) {}
   const isAdmin = () => me?.role === 'admin';
+  // 기능별 수정 권한: 관리자는 전부, 일반 계정은 사람 관리에서 켜 준 기능만 (서버에서도 막아요)
+  const PERM_NAME = { todo:'달력 일정', check:'체크리스트 체크', tmpl:'체크리스트 항목 편집', ho:'인수인계', ist:'IST (회송 · 과매입 · 반출)', stock:'프리팩 · Consolidation', prod:'생산성', assets:'자산 관리' };
+  const PERM_KEYS = Object.keys(PERM_NAME);
+  const myPerms = () => (me?.role === 'member' && Array.isArray(me.perms) ? me.perms : []);
+  const can = k => isAdmin() || myPerms().includes(k);
+  const permOfUrl = u => {
+    const m = /^\/api\/(\w+)/.exec(u); if (!m) return '';
+    if (m[1] === 'files') return /[?&]kind=todo\b/.test(u) ? 'todo' : 'ist';
+    return ({ todos:'todo', checks:'check', shifts:'tmpl', handover:'ho', returns:'ist', overs:'ist', outs:'ist', prepack:'stock', prod:'prod' })[m[1]] || '';
+  };
   let editKey = '', askEdit = false;
   let openShifts = new Set();
   try { openShifts = new Set(JSON.parse(store.get('open-shifts', '[]'))); } catch(e) {}
@@ -1621,7 +1637,7 @@ header.hd{padding-bottom:4px}
     const headers = {};
     if (body) headers['Content-Type'] = 'application/json';
     if (authToken) headers['x-auth'] = authToken;
-    if (method !== 'GET' && !isAdmin() && !/^\/api\/todos\?.*&seen=1$/.test(url) && !url.startsWith(AUTH + '&login') && !url.startsWith(AUTH + '&setup')) throw new ReadOnly('보기 전용 계정이라 수정할 수 없어요.');
+    if (method !== 'GET' && !isAdmin() && !can(permOfUrl(url)) && !/^\/api\/todos\?.*&seen=1$/.test(url) && !url.startsWith(AUTH + '&login') && !url.startsWith(AUTH + '&setup')) throw new ReadOnly('보기 전용 계정이라 수정할 수 없어요.');
     const cacheable = method === 'GET' && !!authToken && !url.includes('verify=') && !url.startsWith(AUTH);
     let r;
     try { r = await fetch(url, {method, headers, body: body ? JSON.stringify(body) : undefined, cache:'no-store'}); }
@@ -2065,7 +2081,7 @@ header.hd{padding-bottom:4px}
       () => api('POST', `/api/todos?id=${encodeURIComponent(t.id)}&seen=1`, { on, name }));
   }
   function todoExtras(t){
-    const out = [], admin = isAdmin(), imgs = t.imgs || [], up = tdUp[t.id] || 0;
+    const out = [], admin = can('todo'), imgs = t.imgs || [], up = tdUp[t.id] || 0;
     if (imgs.length || up || admin){
       const row = el('div', { class:'td-imgs' });
       imgs.forEach((f, i) => {
@@ -2140,7 +2156,7 @@ header.hd{padding-bottom:4px}
       const text = document.createElement('span'); text.className='text'; text.title='더블클릭해서 수정';
       if (t.time) text.append(el('b', { class:'td-time', text: t.time }));
       text.append(t.text);
-      text.ondblclick = () => { if (isAdmin()) { tdEditing = t.id; render(); } };
+      text.ondblclick = () => { if (can('todo')) { tdEditing = t.id; render(); } };
       const meta = document.createElement('div'); meta.className='meta';
       const p = prioLabel[t.prio] ? t.prio : 'mid';
       const chip = document.createElement('span'); chip.className = 'chip ' + p; chip.textContent = prioLabel[p];
@@ -2149,7 +2165,7 @@ header.hd{padding-bottom:4px}
       if (d){ const s = document.createElement('span'); s.className = 'due' + (!t.done && t.due < todayIso ? ' late' : ''); s.textContent = d; meta.appendChild(s); }
       if (!t.done && !iSaw(t) && !String(t.id).startsWith('temp-')) meta.prepend(el('span', { class:'unseen', text:'미확인' }));
       if (t.by && t.by.n) meta.append(el('span', { class:'by' }, '작성 ', el('b', { text: t.by.n }), t.createdAt ? ' · ' + shortAt(t.createdAt) : ''));
-      if (isAdmin() && !String(t.id).startsWith('temp-')) meta.append(el('button', { type:'button', class:'td-edit-btn', text:'고치기', onclick: () => { tdEditing = t.id; render(); } }));
+      if (can('todo') && !String(t.id).startsWith('temp-')) meta.append(el('button', { type:'button', class:'td-edit-btn', text:'고치기', onclick: () => { tdEditing = t.id; render(); } }));
       if (tdEditing === t.id) body.append(todoEditForm(t));
       else body.append(text, meta, ...(t.note ? [el('p', { class:'td-note', text: t.note })] : []), ...todoExtras(t));
       const del = document.createElement('button');
@@ -5171,7 +5187,7 @@ td{padding:1.2mm;border-bottom:.2mm solid #ccc;vertical-align:middle}tr{break-in
   }
   // 모을 곳 직접 지정 (loc = '' 이면 자동으로 되돌리기). 관리자만, 팀 모두에게 공유돼요
   async function bfSetTg(key, loc){
-    if (!isAdmin()) return toast('보기 전용 계정이라 모을 곳을 바꿀 수 없어요.');
+    if (!can('stock')) return toast('모을 곳을 바꿀 권한이 없어요. 관리자에게 부탁하세요.');
     const old = bfTg;
     bfTg = { ...bfTg }; if (loc) bfTg[key] = loc; else delete bfTg[key];
     fpIdx = null; fpPopClose(); renderBuffer();
@@ -5190,7 +5206,7 @@ td{padding:1.2mm;border-bottom:.2mm solid #ccc;vertical-align:middle}tr{break-in
   function bfAct(t, key, loc, man){
     if (!t) return el('span');
     const b = el('span', { class:'bf-do ' + t, title: t === 'tg' ? (man ? '직접 정한 모을 곳' : '자동: 수량이 가장 많은 곳') : '' }, t === 'tg' && man ? ic('pin') : null, t === 'tg' ? '여기로 모으기' : '→ 옮기기');
-    const btn = !isAdmin() ? null : t === 'mv'
+    const btn = !can('stock') ? null : t === 'mv'
       ? el('button', { type:'button', class:'bf-set', title:'이 로케이션을 모을 곳으로 정해요', onclick: e => { e.stopPropagation(); bfSetTg(key, loc); } }, '여기로 정하기')
       : man ? el('button', { type:'button', class:'bf-set', title:'자동(수량이 가장 많은 곳)으로 되돌려요', onclick: e => { e.stopPropagation(); bfSetTg(key, ''); } }, '자동으로') : null;
     return el('span', { class:'bf-act' }, b, btn);
@@ -5986,8 +6002,8 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
   function enterEdit(){ askEdit = false; editMode = true; render(); const el = $('#add-day'); if (el) el.focus(); }
   $('#editToggle').onclick = () => {
     if (editMode) { editMode = false; render(); return; }
-    if (isAdmin()) return enterEdit();
-    toast('보기 전용 계정이라 편집할 수 없어요.');
+    if (can('tmpl')) return enterEdit();
+    toast('체크리스트 항목을 편집할 권한이 없어요.');
   };
   $('#editCancel').onclick = () => { askEdit = false; $('#editPw').value = ''; render(); };
   $('#editLock').addEventListener('submit', async e => {
@@ -6043,10 +6059,20 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
   }
   // 보기 전용일 때도 쓸 수 있는 칸 (찾기 · 날짜 이동 · 로그인)
   const RO_OK = 'input[type=search], .bf-find, #ho-date, #lockForm *, #setup *, .ppl *';
+  // 권한이 없는 기능의 칸은 막아요 (체크리스트는 편집 중이면 '항목 편집', 아니면 '체크' 권한을 봐요)
+  const PERM_ROOTS = { todo: '#addForm, #list, .toolbar', ho: '#ho', ist: '#ret, #over, #out', stock: '#pp, #buf', prod: '#prod' };
+  function deniedSel(){
+    const sel = Object.entries(PERM_ROOTS).filter(([k]) => !can(k)).map(([, v]) => v);
+    if (!can(editMode ? 'tmpl' : 'check')) sel.push('#shifts');
+    return sel.join(', ');
+  }
   function lockControls(root){
     if (!document.body.classList.contains('ro')) return;
-    root.querySelectorAll?.('input, select, textarea').forEach(n => {
-      if (n.matches(RO_OK) || n.dataset.roOk != null) return;
+    const sel = deniedSel(); if (!sel) return;
+    const list = [...(root.querySelectorAll?.('input, select, textarea') || [])];
+    if (root.matches?.('input, select, textarea')) list.push(root);
+    list.forEach(n => {
+      if (n.matches(RO_OK) || n.dataset.roOk != null || !n.closest(sel)) return;
       if (!n.disabled){ n.disabled = true; n.classList.add('ro-off'); }
     });
   }
@@ -6056,10 +6082,13 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     if (me?.role === 'labels'){ location.replace('/labels.html'); return; }
     const ro = !!me && !isAdmin();
     document.body.classList.toggle('ro', ro);
+    for (const k of PERM_KEYS) document.body.classList.toggle('no-' + k, !!me && !can(k));
     $('#meChip').innerHTML = '';
-    if (me) $('#meChip').append(el('b', { text: me.name }), el('span', { class: 'role' + (isAdmin() ? ' admin' : ''), text: isAdmin() ? '관리자' : '보기 전용' }));
+    if (me) $('#meChip').append(el('b', { text: me.name }), el('span', { class: 'role' + (isAdmin() ? ' admin' : ''), text: isAdmin() ? '관리자' : myPerms().length ? '일부 수정' : '보기 전용', title: myPerms().length ? '수정할 수 있는 기능: ' + myPerms().map(k => PERM_NAME[k] || k).join(', ') : '' }));
     $('#logoutBtn').hidden = !me; $('#acctBtn').hidden = !me;
-    if (ro){ editMode = false; askEdit = false; lockControls(document); }
+    // 권한이 바뀌었을 수 있으니 막아 둔 칸을 풀고 다시 막아요
+    document.querySelectorAll('.ro-off').forEach(n => { n.disabled = false; n.classList.remove('ro-off'); });
+    if (ro){ if (!can('tmpl')) editMode = false; askEdit = false; lockControls(document); }
     // 공용으로 들어왔고 관리자가 아직 없으면 '첫 관리자 만들기'를, 관리 담당 관리자면 '사람 관리'를 보여줘요 (로그인마다 한 번 확인)
     if (me?.id !== '_team') $('#setup').hidden = true;
     if (!isAdmin()) $('#usersBtn').hidden = true;
@@ -6069,7 +6098,6 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
       request('GET', AUTH).then(d => { $('#setup').hidden = !d.setup; $('#usersBtn').hidden = !d.owner; },
         e => { setupChecked = ''; toast('계정 확인을 못 했어요: ' + e.message); });
     }
-    else document.querySelectorAll('.ro-off').forEach(n => { n.disabled = false; n.classList.remove('ro-off'); });
   }
   new MutationObserver(ms => { if (document.body.classList.contains('ro')) for (const m of ms) m.addedNodes.forEach(n => n.nodeType === 1 && (n.matches('input, select, textarea') ? lockControls(n.parentNode || n) : lockControls(n))); })
     .observe(document.getElementById('app'), { childList: true, subtree: true });
@@ -6117,8 +6145,17 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     for (const u of pplUsers){
       const self = me && u.id === me.id;
       const role = el('select', { 'aria-label': `${u.name} 등급`, disabled: self, onchange: e => pplPatch(u, { role: e.target.value }) },
-        el('option', { value: 'member', text: '일반 (보기만)' }), el('option', { value: 'labels', text: '바코드 출력만' }), el('option', { value: 'admin', text: '관리자' }));
+        el('option', { value: 'member', text: '일반' }), el('option', { value: 'labels', text: '바코드 출력만' }), el('option', { value: 'admin', text: '관리자' }));
       role.value = u.role;
+      // 일반 계정: 수정할 수 있는 기능을 하나씩 켜요 (누르면 바로 저장, 그 사람은 다시 로그인하지 않아도 돼요)
+      const has = new Set(u.perms || []);
+      const perms = u.role !== 'member' ? null : el('div', { class: 'ppl-perms', role: 'group', 'aria-label': `${u.name} 수정 권한` },
+        el('span', { text: has.size ? '고칠 수 있는 기능' : '보기만 · 고칠 기능을 켜 주세요' }),
+        ...PERM_KEYS.map(k => el('label', { class: 'ppl-perm' + (has.has(k) ? ' on' : '') },
+          el('input', { type: 'checkbox', checked: has.has(k), onchange: e => { const next = new Set(has); e.target.checked ? next.add(k) : next.delete(k); pplPatch(u, { perms: PERM_KEYS.filter(x => next.has(x)) }); } }),
+          PERM_NAME[k])),
+        has.size < PERM_KEYS.length ? el('button', { type: 'button', class: 'link', text: '전부 켜기', onclick: () => pplPatch(u, { perms: PERM_KEYS }) }) : null,
+        has.size ? el('button', { type: 'button', class: 'link', text: '전부 끄기', onclick: () => pplPatch(u, { perms: [] }) }) : null);
       ul.append(el('li', {},
         el('div', { class: 'who' }, el('b', { text: u.name + (self ? ' (나)' : '') + (u.owner ? ' · 사람 관리 담당' : '') }), el('small', { text: '아이디 ' + u.id })),
         role,
@@ -6128,7 +6165,8 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
         self ? null : el('button', { type: 'button', class: 'ghost', text: '삭제', onclick: async () => {
           if (!confirm(`${u.name}(${u.id})을 지울까요? 그 사람은 바로 로그아웃돼요.`)) return;
           try { await request('DELETE', AUTH + '&id=' + encodeURIComponent(u.id)); pplLoad(); } catch(e) { $('#pplErr').textContent = e.message; }
-        } })));
+        } }),
+        perms));
     }
   }
   async function pplPatch(u, patch){
@@ -6136,7 +6174,9 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     try {
       const d = await request('PATCH', AUTH + '&id=' + encodeURIComponent(u.id), patch);
       if (d.token) setAuth(d.token, d.me);
-      toast(patch.pw ? `${u.name}의 비밀번호를 바꿨어요.` : `${u.name}을 ${({ admin: '관리자', member: '일반', labels: '바코드 출력만' })[patch.role]}(으)로 바꿨어요.`);
+      toast(patch.pw ? `${u.name}의 비밀번호를 바꿨어요.`
+        : patch.perms ? `${u.name}: ${patch.perms.length ? patch.perms.map(k => PERM_NAME[k]).join(', ') + ' 고칠 수 있어요' : '보기만 할 수 있어요'}`
+        : `${u.name}을 ${({ admin: '관리자', member: '일반', labels: '바코드 출력만' })[patch.role]}(으)로 바꿨어요.`);
     } catch(e) { $('#pplErr').textContent = e.message; }
     pplLoad();
   }

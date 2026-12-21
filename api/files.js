@@ -97,7 +97,7 @@ async function loadItem(id) {
 const saveItem = item => pipeline([['HSET', KEY, item.id, JSON.stringify(item)], ['INCR', K.rev]]);
 
 export default async function handler(req, res) {
-  if (!(await guard(req, res))) return;
+  if (!(await guard(req, res, { perm: r => (r.query?.kind === 'todo' ? 'todo' : 'ist') }))) return;
   try {
     const id = String(req.query?.id || '');
     if (!id) throw new UserError('id가 필요해요.');

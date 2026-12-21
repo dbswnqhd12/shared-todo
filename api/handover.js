@@ -49,7 +49,7 @@ function parseHash(flat) {
 }
 
 export default async function handler(req, res) {
-  if (!(await guard(req, res))) return;
+  if (!(await guard(req, res, { perm: 'ho' }))) return;
   try {
     if (req.method === 'GET') {
       let [rev, d] = await pipeline([['GET', K.rev], ['HGETALL', SHEET]]);

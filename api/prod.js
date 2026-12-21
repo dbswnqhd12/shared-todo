@@ -7,7 +7,7 @@ const KEY = 'prod-snapshot';
 const MAX_BYTES = 3_000_000;
 
 export default async function handler(req, res) {
-  if (!(await guard(req, res))) return;
+  if (!(await guard(req, res, { perm: 'prod' }))) return;
   try {
     if (req.method === 'GET') {
       const [raw, rev] = await pipeline([['GET', KEY], ['GET', 'rev']]);

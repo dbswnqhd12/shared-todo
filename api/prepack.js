@@ -20,7 +20,7 @@ const day = v => (DAY.test(String(v || '')) ? String(v) : '');
 export default async function handler(req, res) {
   // kind=assets = 자산 관리 (PDA · 노트북), lib/assets-api.js
   if (req.query?.kind === 'assets') return assetsHandler(req, res);
-  if (!(await guard(req, res))) return;
+  if (!(await guard(req, res, { perm: 'stock' }))) return;
   try {
     const kind = String(req.query?.kind || 'prepack');
     const KEY = Object.hasOwn(KEYS, kind) ? KEYS[kind] : '';
