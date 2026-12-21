@@ -5,107 +5,107 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
-/* 사이트와 같은 Soft UI (주색 #2563EB, 부드러운 그림자, 둥근 모서리) */
-:root{--bg:#EEF2F8;--paper:#fff;--ink:#0F172A;--muted:#475569;--line:#E3E8F0;--tone:#F3F6FA;--tone-2:#E6ECF4;--accent:#2563EB;--accent-soft:#DBEAFE;
-  --ok:#15803D;--ok-soft:#DCFCE7;--warn:#B45309;--warn-soft:#FEF3C7;--bad:#B91C1C;--bad-soft:#FEE2E2;--gray-soft:#E2E8F0;
-  --sh-1:0 1px 2px rgba(16,24,40,.05),0 2px 8px rgba(16,24,40,.06);--sh-2:0 2px 4px rgba(16,24,40,.06),0 10px 24px rgba(16,24,40,.08);--r-card:18px;--r-ctl:12px}
-@media (prefers-color-scheme:dark){:root{--bg:#0D1422;--paper:#111A2E;--ink:#F1F5F9;--muted:#A3B1C6;--line:#1C2638;--tone:#16213A;--tone-2:#1A2742;--accent:#60A5FA;--accent-soft:#172554;
-  --ok:#4ADE80;--ok-soft:#052E16;--warn:#FBBF24;--warn-soft:#3A2A06;--bad:#F87171;--bad-soft:#3B0D0D;--gray-soft:#1F2A40;--sh-1:0 1px 2px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.3);--sh-2:0 2px 4px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.35)}}
+/* 사이트와 같은 색 (주색 #2563EB) — 카드 하나에 탭 · 필터 · 표를 모아 깔끔하게 */
+:root{--bg:#F1F4F9;--paper:#fff;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:#E8EDF3;--tone:#F6F8FB;--tone-2:#EDF1F6;--accent:#2563EB;--accent-soft:#EFF4FF;
+  --ok:#16A34A;--warn:#D97706;--bad:#DC2626;--ok-soft:#ECFDF3;--warn-soft:#FFF7E8;--bad-soft:#FEF0F0;
+  --sh-1:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.05);--sh-2:0 4px 8px rgba(16,24,40,.06),0 16px 40px rgba(16,24,40,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1120;--paper:#111A2C;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:#1E293B;--tone:#151F33;--tone-2:#1B263C;--accent:#60A5FA;--accent-soft:#16233F;
+  --ok:#4ADE80;--warn:#FBBF24;--bad:#F87171;--ok-soft:#0E2A1B;--warn-soft:#2D2210;--bad-soft:#2E1517;--sh-1:0 1px 2px rgba(0,0,0,.4);--sh-2:0 16px 40px rgba(0,0,0,.5)}}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}
 :where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-main{max-width:1120px;margin:0 auto;padding:20px 16px 64px}
-.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.top h1{margin:0;font-size:22px;letter-spacing:-.01em}.top .sub{color:var(--muted);font-size:13px}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
+.top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em}
 .top .sp{flex:1}
-.chip-btn{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--paper);box-shadow:var(--sh-1);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
-.chip-btn:hover{color:var(--accent)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--accent);color:#fff;border-radius:var(--r-ctl);padding:10px 16px;font-weight:600;box-shadow:0 2px 6px color-mix(in srgb,var(--accent) 30%,transparent)}
-.btn:hover{filter:brightness(.95)}
-.btn.ghost{background:var(--tone);color:var(--ink);box-shadow:none}
-.btn.ghost:hover{color:var(--accent)}
-.btn.danger{background:var(--bad-soft);color:var(--bad);box-shadow:none}
-.btn.sm{padding:7px 12px;font-size:14px;border-radius:10px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.stat{background:var(--paper);border-radius:var(--r-card);box-shadow:var(--sh-1);padding:14px 16px;border:0;text-align:left;display:flex;flex-direction:column;gap:2px}
-.stat span{font-size:13px;color:var(--muted)}.stat b{font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums}
-.stat[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-2px}
-.stat.out b{color:var(--accent)}.stat.late b{color:var(--bad)}.stat.fix b{color:var(--warn)}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.seg{display:inline-flex;background:var(--tone-2);border-radius:14px;padding:4px;gap:2px}
-.seg button{border:0;background:none;border-radius:10px;padding:7px 14px;font-size:14px;font-weight:500;color:var(--muted)}
-.seg button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:var(--sh-1)}
-.search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:var(--paper);box-shadow:var(--sh-1);border-radius:var(--r-ctl);padding:0 12px}
-.search input{flex:1;border:0;background:none;padding:10px 0;outline:none;min-width:0}
-.search svg{color:var(--muted)}
-.card{background:var(--paper);border-radius:var(--r-card);box-shadow:var(--sh-1);overflow:hidden}
+.who{font-size:13px;color:var(--muted);margin-right:6px}
+.link{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:10px;padding:8px 10px;font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none}
+.link:hover{background:var(--tone-2);color:var(--ink)}
+.link svg{width:16px;height:16px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--accent);color:#fff;border-radius:10px;padding:9px 16px;font-size:14px;font-weight:600}
+.btn:hover{filter:brightness(.94)}
+.btn.ghost{background:var(--tone-2);color:var(--ink)}
+.btn.danger{background:var(--bad-soft);color:var(--bad)}
+.btn svg{width:16px;height:16px}
+.ro{font-size:13px;color:var(--muted);margin:-8px 0 14px}
+.card{background:var(--paper);border-radius:16px;box-shadow:var(--sh-1);overflow:hidden}
+/* 종류 탭 (밑줄) */
+.tabs{display:flex;gap:24px;padding:0 22px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:16px 0 14px;font-size:15px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:8px}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs .cnt{font-size:12px;font-weight:600;background:var(--tone-2);color:var(--muted);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
+/* 상태 필터 + 검색 */
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.pill b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pill:hover{background:var(--tone)}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pill[aria-pressed=true] b{color:var(--paper)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
+.d-use{background:var(--ok)}.d-broken{background:var(--warn)}.d-damaged{background:var(--bad)}
+.search{margin-left:auto;flex:0 1 300px;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--tone);border:1px solid transparent;border-radius:10px;padding:0 12px}
+.search:focus-within{border-color:var(--accent);background:var(--paper)}
+.search input{flex:1;border:0;background:none;padding:8px 0;outline:none;min-width:0;font-size:14px}
+.search svg{width:16px;height:16px;color:var(--muted)}
+/* 표 */
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
-th{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--tone);white-space:nowrap}
+th{padding:10px 22px;text-align:left;font-size:12.5px;font-weight:500;color:var(--muted);background:var(--tone);white-space:nowrap}
+td{padding:14px 22px;border-top:1px solid var(--line);vertical-align:middle;color:var(--ink-2)}
+tbody tr:first-child td{border-top:0}
 tbody tr{cursor:pointer}tbody tr:hover td{background:var(--tone)}
-tbody tr:last-child td{border-bottom:0}
-td.no{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-td .s2{display:block;font-size:12.5px;color:var(--muted)}
-td.act{text-align:right;white-space:nowrap}
-.kind{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;white-space:nowrap}
-.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
-.badge i{width:7px;height:7px;border-radius:50%;background:currentColor}
-.b-ok{background:var(--ok-soft);color:var(--ok)}.b-out{background:var(--accent-soft);color:var(--accent)}
-.b-fix{background:var(--warn-soft);color:var(--warn)}.b-lost{background:var(--bad-soft);color:var(--bad)}.b-gone{background:var(--gray-soft);color:var(--muted)}
-.late{color:var(--bad);font-weight:600}
-.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+td.no{font-weight:600;color:var(--ink);white-space:nowrap}
+td.c-serial,td.c-barcode{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+td.c-note{color:var(--muted)}
+td.go{width:36px;padding-left:0;color:var(--muted)}td.go svg{width:16px;height:16px;opacity:0}
+tbody tr:hover td.go svg{opacity:1}
+.st{display:inline-flex;align-items:center;gap:7px;font-weight:500;color:var(--ink);white-space:nowrap}
+.empty{padding:48px 16px;text-align:center;color:var(--muted);font-size:14px}
 .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
-.tabs{display:flex;gap:4px;margin:22px 0 10px}
-.logs li{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
-.logs{list-style:none;margin:0;padding:0}.logs li:last-child{border-bottom:0}
-.logs time{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:86px}
-.logs .what{flex:1}.logs .by{color:var(--muted);font-size:12.5px;white-space:nowrap}
-.logs .a-out{color:var(--accent);font-weight:600}.logs .a-in{color:var(--ok);font-weight:600}.logs .a-state{color:var(--warn);font-weight:600}.logs .a-del{color:var(--bad);font-weight:600}
 /* 창 */
-dialog{border:0;border-radius:20px;padding:0;background:var(--paper);color:var(--ink);box-shadow:var(--sh-2);width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 32px)}
-dialog::backdrop{background:rgba(15,23,42,.45)}
-.dlg{padding:20px 22px;display:flex;flex-direction:column;gap:14px}
-.dlg h2{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}
-.dlg .x{margin-left:auto;border:0;background:var(--tone);border-radius:999px;width:34px;height:34px;display:grid;place-items:center}
-.f{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
-.f label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:500}
+dialog{border:0;border-radius:18px;padding:0;background:var(--paper);color:var(--ink);box-shadow:var(--sh-2);width:min(500px,calc(100vw - 24px));max-height:calc(100vh - 32px)}
+dialog::backdrop{background:rgba(15,23,42,.4)}
+.dlg{padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+.dlg h2{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}
+.dlg .x{margin-left:auto;border:0;background:none;border-radius:8px;width:32px;height:32px;display:grid;place-items:center;color:var(--muted)}
+.dlg .x:hover{background:var(--tone-2)}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:500}
 .f label.w{grid-column:1/-1}
-.f input,.f select,.f textarea,.dlg textarea{border:1px solid var(--line);background:var(--tone);border-radius:10px;padding:9px 11px;color:var(--ink);width:100%}
-.f textarea,.dlg textarea{resize:vertical;min-height:64px}
+.f input,.f select,.f textarea,.dlg textarea{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;color:var(--ink);width:100%}
+.f input:focus,.f select:focus,.f textarea:focus,.dlg textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.f input:disabled,.f select:disabled,.f textarea:disabled{background:var(--tone);color:var(--ink-2)}
+.f textarea,.dlg textarea{resize:vertical;min-height:70px}
 .dlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .dlg .row .sp{flex:1}
-.err{color:var(--bad);font-size:13px;min-height:1.2em;margin:0}
-.info{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;margin:0}
-.info dt{color:var(--muted)}.info dd{margin:0}
+.err{color:var(--bad);font-size:13px;min-height:1.2em;margin:-6px 0 0}
 .hint{font-size:12.5px;color:var(--muted);margin:0}
-.dlg .logs{max-height:220px;overflow:auto;background:var(--tone);border-radius:12px}
-.dlg .logs li{padding:8px 12px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;box-shadow:var(--sh-2);z-index:20}
-.gate{max-width:380px;margin:12vh auto 0;background:var(--paper);border-radius:var(--r-card);box-shadow:var(--sh-1);padding:24px;display:flex;flex-direction:column;gap:10px}
+.gate{max-width:380px;margin:12vh auto 0;background:var(--paper);border-radius:16px;box-shadow:var(--sh-1);padding:26px;display:flex;flex-direction:column;gap:10px}
 .gate h2{margin:0;font-size:21px}.gate p{margin:0;color:var(--muted);font-size:14px}
-.gate input{border:1px solid var(--line);background:var(--tone);border-radius:10px;padding:10px 12px}
-.who{font-size:13px;color:var(--muted)}
-.ro{background:var(--tone-2);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.gate input{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 @media (max-width:760px){
-  main{padding:14px 12px 64px}
-  .stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:10px 12px}.stat b{font-size:22px}
-  .stats{grid-template-columns:repeat(4,1fr);gap:6px}.stat{padding:10px}.stat span{font-size:12px}
-  input,select,textarea{font-size:16px}
-  .top{gap:8px}.top .who{display:none}.top>div:first-child{flex:1 1 100%}.top .sp{display:none}.chip-btn{padding:8px 12px}
+  main{padding:18px 12px 64px}
+  .top h1{font-size:21px}.top .who,.link span{display:none}
+  .link{padding:10px}
+  input,select,textarea{font-size:16px!important}
+  .tabs{padding:0 16px}.tools{padding:12px 16px}
+  .search{flex:1 1 100%;margin-left:0}
+  .pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;width:calc(100% + 32px)}.pill{flex:none}
   thead{display:none}
   table,tbody,tr,td{display:block}
-  tbody tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
-  tbody tr:last-child{border-bottom:0}
-  td{padding:0;border:0}
+  tbody tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:14px 16px;border-top:1px solid var(--line)}
+  tbody tr:first-child{border-top:0}
+  td{padding:0;border:0!important}
   td.no{grid-column:1;grid-row:1;font-size:16px}td.c-state{grid-column:2;grid-row:1;text-align:right}
   td.c-serial,td.c-barcode,td.c-note{grid-column:1 / -1;font-size:13px;color:var(--muted)}
-  td.c-serial::before{content:'S/N '}td.c-barcode::before{content:'바코드 '}
-  td.c-note:has(.s2){display:none}
+  td.c-serial::before{content:'S/N  '}td.c-barcode::before{content:'바코드  '}
   td.c-serial.no::before{content:none}td.c-serial.no{color:var(--ink);font-size:16px;grid-column:1}
-  .btn,.chip-btn{min-height:44px}.btn.sm{min-height:40px}
+  td.c-note:empty,td.c-barcode:empty,td.go{display:none}
+  .btn{min-height:44px}
   .f{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -124,33 +124,30 @@ dialog::backdrop{background:rgba(15,23,42,.45)}
 
 <main id="app" hidden>
   <div class="top">
-    <div><h1>자산 관리</h1><div class="sub">PDA · 노트북 현황</div></div>
+    <h1>자산 관리</h1>
     <span class="sp"></span>
     <span class="who" id="who"></span>
-    <a class="chip-btn" href="/"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>메인으로</a>
-    <button class="chip-btn" id="csvBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>엑셀 받기</button>
+    <a class="link" href="/" title="메인으로"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span>메인으로</span></a>
+    <button class="link" id="csvBtn" type="button" title="엑셀 받기"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>엑셀 받기</span></button>
     <button class="btn" id="addBtn" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span id="addTxt">PDA 등록</span></button>
   </div>
   <p class="ro" id="roNote" hidden>보기 전용 계정이에요. 등록과 수정은 관리자만 할 수 있어요.</p>
 
-  <div class="bar">
-    <div class="seg" id="typeSeg" role="group" aria-label="종류">
-      <button type="button" data-t="PDA" aria-pressed="true">PDA</button>
-      <button type="button" data-t="노트북" aria-pressed="false">노트북</button>
+  <section class="card">
+    <div class="tabs" id="typeSeg" role="group" aria-label="종류">
+      <button type="button" data-t="PDA" aria-pressed="true">PDA <span class="cnt" id="cntPDA">0</span></button>
+      <button type="button" data-t="노트북" aria-pressed="false">노트북 <span class="cnt" id="cntNB">0</span></button>
     </div>
-  </div>
-  <div class="stats" id="stats"></div>
-  <div class="bar">
-    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="q" type="search" placeholder="" aria-label="검색"></label>
-  </div>
-
-  <section class="card"><table>
-    <thead id="head"></thead>
-    <tbody id="list"></tbody></table>
+    <div class="tools">
+      <div class="pills" id="stats" role="group" aria-label="상태"></div>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="" aria-label="검색"></label>
+    </div>
+    <table>
+      <thead id="head"></thead>
+      <tbody id="list"></tbody></table>
     <div class="empty" id="empty" hidden></div>
   </section>
-
 </main>
 
 <!-- 등록 / 수정 -->
@@ -188,7 +185,7 @@ dialog::backdrop{background:rgba(15,23,42,.45)}
   const hdr = j => Object.assign({ 'x-auth': ls.get('auth-token') }, j ? { 'Content-Type':'application/json' } : {});
   const toast = msg => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2200); };
   const when = iso => { const d = new Date(iso); const p = n => String(n).padStart(2, '0'); return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
-  const badge = s => `<span class="badge ${ST[s]?.[1] || ''}"><i></i>${ST[s]?.[0] || esc(s)}</span>`;
+  const badge = s => `<span class="st"><i class="dot d-${s}"></i>${ST[s]?.[0] || esc(s)}</span>`;
   const sortNo = (a, b) => a.no.localeCompare(b.no, 'ko', { numeric: true });
   const label = it => it.type === 'PDA' ? `PDA ${it.no}` : `노트북 ${it.no}`;
 
@@ -204,27 +201,28 @@ dialog::backdrop{background:rgba(15,23,42,.45)}
   function render(){
     $('typeSeg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.t === type));
     $('addTxt').textContent = type + ' 등록';
-    $('q').placeholder = type === 'PDA' ? '넘버링 · S/N · 바코드 · 비고 (스캔하고 Enter)' : 'S/N · 비고 (스캔하고 Enter)';
+    $('q').placeholder = '검색하거나 바코드 스캔';
+    $('q').title = type === 'PDA' ? '넘버링 · S/N · 바코드 · 비고로 찾아요. 스캔하고 Enter를 누르면 그 기기가 바로 열려요.' : 'S/N · 비고로 찾아요. 스캔하고 Enter를 누르면 그 기기가 바로 열려요.';
     const pool = items.filter(it => it.type === type);
     const n = s => pool.filter(it => it.state === s).length;
     const stats = [['', '전체', pool.length, ''], ['use', '사용중', n('use'), 'out'], ['broken', '고장', n('broken'), 'fix'], ['damaged', '파손', n('damaged'), 'late']];
-    $('stats').innerHTML = stats.map(([k, t, v, c]) => `<button type="button" class="stat ${c}" data-s="${k}" aria-pressed="${stf === k}"><span>${t}</span><b>${v}</b></button>`).join('');
+    $('stats').innerHTML = stats.map(([k, t, v]) => `<button type="button" class="pill" data-s="${k}" aria-pressed="${stf === k}">${k ? `<i class="dot d-${k}"></i>` : ''}${t} <b>${v}</b></button>`).join('');
+    $('cntPDA').textContent = items.filter(it => it.type === 'PDA').length;
+    $('cntNB').textContent = items.filter(it => it.type === '노트북').length;
     const cols = COLS[type];
-    $('head').innerHTML = '<tr>' + cols.map(([t, k]) => `<th class="c-${k}">${t}</th>`).join('') + '</tr>';
+    $('head').innerHTML = '<tr>' + cols.map(([t, k]) => `<th class="c-${k}">${t}</th>`).join('') + '<th></th></tr>';
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     const rows = pool.filter(it => (!stf || it.state === stf) && words.every(w => [it.no, it.serial, it.barcode, it.note].join(' ').toLowerCase().includes(w)));
     $('list').innerHTML = rows.map(it => `<tr data-id="${it.id}">` + cols.map(([, k]) =>
       k === 'state' ? `<td class="c-state">${badge(it.state)}</td>`
-      : `<td class="c-${k}${k === 'no' || (k === 'serial' && type === '노트북') ? ' no' : ''}">${esc(it[k]) || '<span class="s2">—</span>'}</td>`).join('') + '</tr>').join('');
+      : `<td class="c-${k}${k === 'no' || (k === 'serial' && type === '노트북') ? ' no' : ''}">${esc(it[k])}</td>`).join('')
+      + '<td class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></td></tr>').join('');
     const em = $('empty');
     em.hidden = rows.length > 0;
     em.innerHTML = pool.length ? '<b>찾는 기기가 없어요</b>검색어나 위의 칸을 바꿔 보세요.'
       : isAdmin() ? `<b>아직 등록된 ${type}가 없어요</b>오른쪽 위 '${type} 등록'으로 넣어 주세요. 엑셀에서 여러 줄을 한 번에 붙여넣을 수도 있어요.` : `<b>아직 등록된 ${type}가 없어요</b>관리자가 등록하면 여기에 보여요.`;
   }
-  function logLine(e){
-    const what = `<b class="a-${e.act}">${ACT[e.act] || esc(e.act)}</b> ${esc(e.type)} ${esc(e.no)}${e.note ? ` · ${esc(e.note)}` : ''}`;
-    return `<li><time>${when(e.at)}</time><span class="what">${what}</span><span class="by">${esc(e.by)}</span></li>`;
-  }
+
 
   function openEdit(it){
     cur = it ? it.id : null;
@@ -283,7 +281,7 @@ dialog::backdrop{background:rgba(15,23,42,.45)}
     const t = e.target.closest('button,tr[data-id]');
     if (!t) return;
     if (t.matches('[data-close]')) { t.closest('dialog').close(); return; }
-    if (t.classList.contains('stat')) { stf = stf === t.dataset.s ? '' : t.dataset.s; render(); return; }
+    if (t.classList.contains('pill')) { stf = stf === t.dataset.s ? '' : t.dataset.s; render(); return; }
     if (t.matches('tr[data-id]')) openEdit(items.find(x => x.id === t.dataset.id));
   });
   document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
