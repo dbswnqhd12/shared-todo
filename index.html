@@ -1469,7 +1469,6 @@ header.hd{padding-bottom:4px}
         <a class="hd-tool" href="/labels.html" target="_blank" rel="noopener" title="로케이션 QR · 바코드 라벨 한꺼번에 인쇄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg><span>바코드 출력</span></a>
         <a class="hd-tool" href="/training.html" target="_blank" rel="noopener" title="신규 사원 진열 과정 · 규칙 교육과 진열 실습"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4.5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V11"/></svg><span>진열 교육</span></a>
         <a class="hd-tool" href="/assets.html" target="_blank" rel="noopener" title="PDA · 노트북 대여 · 반납과 상태 관리"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg><span>자산 관리</span></a>
-        <button type="button" class="hd-tool app-inst" id="installBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>앱으로 설치</span></button>
       </div>
     </nav>
     <div class="hd-acct">
@@ -6270,9 +6269,8 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     logIn('', teamKey).then(loadFull, () => { teamKey = ''; store.del('team-key'); loadFull(); });
   } else loadFull();
 
-  // ---------- 홈 화면 앱 설치 ----------
+  // ---------- 오프라인용 서비스 워커 ----------
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
-  let instEvt = null;
   // ---------- 머리: 계정 펼침 메뉴 (사람 관리 · 로그아웃) ----------
   (function(){
     const btn = $('#acctBtn'), box = $('.acct');
@@ -6281,14 +6279,6 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     document.addEventListener('click', e => { if (!e.target.closest('.acct-menu') || e.target.closest('button')) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   })();
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEvt = e; $('#installBtn').hidden = false; });
-  window.addEventListener('appinstalled', () => { instEvt = null; $('#installBtn').hidden = true; toast('홈 화면에 GWJ3 IB 앱이 생겼어요.'); });
-  $('#installBtn').onclick = async () => {
-    if (!instEvt) return;
-    instEvt.prompt();
-    try { await instEvt.userChoice; } catch {}
-    instEvt = null; $('#installBtn').hidden = true;
-  };
 })();
 </script>
 </body>
