@@ -1,0 +1,50 @@
+# 회사 PC용 새 주소(gwj3-ib.pages.dev)에 올려요
+# - main이 바뀌면: gwj3-ib.pages.dev (실제 주소)
+# - 다른 claude/ 브랜치: <브랜치>.gwj3-ib.pages.dev (미리보기)
+# 데이터(/api)는 functions/api 중계가 Vercel로 넘겨서 그대로예요
+# 필요한 것: 저장소 Secrets에 CLOUDFLARE_API_TOKEN (Cloudflare Pages 편집 권한)
+name: Deploy gwj3-ib.pages.dev
+on:
+  push:
+    branches: [main, 'claude/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gwj3-ib-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  CLOUDFLARE_ACCOUNT_ID: b9c5a57d13da02da4cd4737eced92479
+  PROJECT: gwj3-ib
+jobs:
+  deploy:
+    # 예전 주소가 보는 동기화 브랜치는 건너뛰어요
+    if: github.ref_name != 'claude/project-thread-qo0lga'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 토큰 확인
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN이 아직 없어서 gwj3-ib.pages.dev에 올리지 않았어요"
+            echo "skip=1" >> "$GITHUB_ENV"
+          fi
+      - name: 올릴 화면 파일 모으기 (서버 코드·설정 파일은 빼고)
+        if: env.skip != '1'
+        run: |
+          mkdir _site
+          rsync -a --exclude='.git*' --exclude='.github' --exclude='_site' --exclude='api' --exclude='lib' \
+            --exclude='functions' --exclude='node_modules' --exclude='vercel.json' --exclude='package*.json' \
+            --exclude='README.md' ./ _site/
+      - name: 프로젝트가 없으면 만들기
+        if: env.skip != '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 pages project create "$PROJECT" --production-branch=main || true
+      - name: 올리기
+        if: env.skip != '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 pages deploy _site --project-name="$PROJECT" --branch="${GITHUB_REF_NAME}" --commit-hash="$GITHUB_SHA" --commit-dirty=true
