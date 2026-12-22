@@ -231,11 +231,37 @@
     } catch {}
     return file;
   }
+  // 글과 사진이 같이 든 가이드 파일(.json): 제목 · 분류 · 내용 · 사진을 한 번에 채워요
+  // { sop: 1, kind, cat, title, blocks: [{ t, x, photo?: 'data:image/jpeg;base64,…' }] }
+  async function fillFrom(file){
+    const cur = ed; let g, add = [], files = [];
+    try {
+      g = JSON.parse(await file.text());
+      if (g?.sop !== 1 || !Array.isArray(g.blocks)) throw 0;
+      for (const b of g.blocks){
+        const r = { t: Object.hasOwn(BT, b.t) ? b.t : 'text', x: String(b.x ?? '') };
+        const m = /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(b.photo || '');
+        if (m){
+          const blob = new Blob([Uint8Array.from(atob(m[2]), c => c.charCodeAt(0))], { type: m[1] });
+          const f = { f: newFid(), n: `사진 ${files.length + 1}.${m[1].slice(6).replace('jpeg', 'jpg')}`, s: blob.size, t: 'jpg', blob, url: URL.createObjectURL(blob) };
+          files.push(f); r.img = f.f;
+        }
+        add.push(r);
+      }
+    } catch { $('eErr').textContent = `${file.name}: 가이드 파일이 아니에요.`; return; }
+    if (ed !== cur) return;
+    ed.blocks = [...ed.blocks.filter(b => b.x.trim() || b.img), ...add]; ed.files.push(...files);
+    if (!$('eName').value.trim()) $('eName').value = String(g.title || '').slice(0, 100);
+    if (!$('eCat').value.trim()) $('eCat').value = String(g.cat || '').slice(0, 20);
+    if (!ed.id) $('eKind').value = g.kind === 'sop' ? 'sop' : 'guide';
+    drawFiles(); drawBlocks();
+  }
   async function addFiles(list, at = -1){
     $('eErr').textContent = '';
     const cur = ed;
     for (const file of list){
       const ext = (/\.(\w+)$/.exec(file.name) || [])[1]?.toLowerCase() || '', img = /^image\//.test(file.type) || ['jpg', 'jpeg', 'png', 'webp', 'heic'].includes(ext);
+      if (ext === 'json' && at < 0){ await fillFrom(file); if (ed !== cur) return; continue; }
       if (!img && !['pdf', 'pptx', 'xlsx', 'docx'].includes(ext)){ $('eErr').textContent = ext === 'ppt' ? `${file.name}: 옛날 PPT(.ppt) 형식이에요. PowerPoint에서 PDF로 저장해 올려 주세요.` : `${file.name}: 올릴 수 없는 파일이에요.`; continue; }
       if (at >= 0 && !img) continue;
       const blob = img ? await shrink(file) : file;
@@ -249,7 +275,7 @@
     }
     drawFiles(); if (at >= 0) drawBlocks();
   }
-  $('drop').onclick = () => { camAt = -1; $('file').accept = 'image/*,.pdf,.pptx,.xlsx,.docx'; $('file').multiple = true; $('file').click(); };
+  $('drop').onclick = () => { camAt = -1; $('file').accept = 'image/*,.pdf,.pptx,.xlsx,.docx,.json'; $('file').multiple = true; $('file').click(); };
   $('file').onchange = e => { const l = [...e.target.files]; e.target.value = ''; addFiles(l, camAt); camAt = -1; };
   $('dEdit').addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('on'); });
   $('dEdit').addEventListener('dragleave', () => $('drop').classList.remove('on'));
