@@ -312,7 +312,6 @@
   }
   function lock(msg){ $('dEdit').close(); $('app').hidden = true; $('gate').hidden = false; $('gateErr').textContent = msg || ''; $('gateId').focus(); }
   async function check(){
-    if (window.SOP_DEMO){ Object.assign(net, window.SOP_DEMO.net); me = window.SOP_DEMO.me; return open(); }
     if (!ls.get('auth-token')) return lock('');
     try { me = JSON.parse(ls.get('auth-me') || 'null'); } catch {}
     try {
