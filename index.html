@@ -1389,6 +1389,9 @@ header.hd{padding-bottom:4px}
   .acct-btn .av{width:36px;height:36px;font-size:15px}
 }
 
+#app:has(> #sop:not([hidden])){padding-bottom:0}
+#sop iframe{display:block;width:100%;height:calc(100dvh - 136px);min-height:480px;border:0;background:transparent}
+@media not all and (min-width:1100px){html body .seg .side-only{display:none!important}}
 /* ===== PC 넓은 화면(1100px 이상): 탭을 왼쪽 사이드바로. 좁은 창은 위쪽 탭, 폰은 아래 탭 그대로 ===== */
 @media screen and (min-width:1100px){
   body{padding-left:236px}
@@ -1404,6 +1407,8 @@ header.hd{padding-bottom:4px}
   html body .seg .seg-badge{margin-left:auto}
   /* 이름은 사이드바 맨 위에 있으니 머리에서는 날짜만 크게 */
   .hd h1{display:none}
+  /* SOP · 가이드는 사이드바에서 열어요 (사이드바가 없는 폰 · 좁은 창은 위쪽 버튼으로) */
+  .hd .sop-top{display:none!important}
   .hd .date{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
 }
 </style>
@@ -1467,7 +1472,7 @@ header.hd{padding-bottom:4px}
     <nav class="hd-tools" aria-label="바로가기">
       <div class="hd-tools-list" id="toolsList">
         <a class="hd-tool" href="/labels.html" target="_blank" rel="noopener" title="로케이션 QR · 바코드 라벨 한꺼번에 인쇄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg><span>바코드 출력</span></a>
-        <a class="hd-tool" href="/sop.html" target="_blank" rel="noopener" title="업무별 SOP와 새 가이드 보기 · 등록"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 7.5h6M9 11h4"/></svg><span>SOP·가이드</span></a>
+        <a class="hd-tool sop-top" href="/sop.html" target="_blank" rel="noopener" title="업무별 SOP와 새 가이드 보기 · 등록"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 7.5h6M9 11h4"/></svg><span>SOP·가이드</span></a>
         <a class="hd-tool" href="/training.html" target="_blank" rel="noopener" title="신규 사원 진열 과정 · 규칙 교육과 진열 실습"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4.5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V11"/></svg><span>진열 교육</span></a>
         <a class="hd-tool" href="/assets.html" target="_blank" rel="noopener" title="PDA · 노트북 대여 · 반납과 상태 관리"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg><span>자산 관리</span></a>
       </div>
@@ -1496,6 +1501,7 @@ header.hd{padding-bottom:4px}
     <button type="button" data-v="pp" aria-pressed="false"><svg class="seg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1 11H6z"/><path d="M9 9a3 3 0 0 1 6 0"/></svg><span>프리팩</span></button>
     <button type="button" data-v="buf" aria-pressed="false"><svg class="seg-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg><span class="sl-full">Consolidation</span><span class="sl-short">Consol.</span></button>
     <button type="button" data-v="prod" aria-pressed="false"><svg class="seg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>생산성</span></button>
+    <button type="button" class="side-only" data-v="sop" aria-pressed="false"><svg class="seg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 7.5h6M9 11h4"/></svg><span>SOP · 가이드</span></button>
   </div>
 
   <section class="ho" id="ho" hidden aria-label="시프트 교대 인수인계"></section>
@@ -1510,6 +1516,7 @@ header.hd{padding-bottom:4px}
   <section class="ret" id="prod" hidden aria-label="STOW 개인 생산성"></section>
   <section class="ret" id="pp" hidden aria-label="프리팩 유통기한"></section>
   <section class="ret" id="buf" hidden aria-label="Consolidation"></section>
+  <section id="sop" hidden aria-label="SOP · 가이드"></section>
 
   <section class="cal" id="cal" aria-label="달력">
     <div class="cal-head">
@@ -1602,6 +1609,7 @@ header.hd{padding-bottom:4px}
   };
   let filter = store.get('todo-filter', 'all');
   let view = store.get('todo-view2', 'cal');
+  if (view === 'sop' && !matchMedia('(min-width:1100px)').matches) view = 'cal';   // SOP 탭은 사이드바가 있는 넓은 화면에만 있어요
   if (view === 'list') view = 'cal';   // 할 일 목록 탭은 없앴어요
   if (view === 'prod' && document.querySelector('.seg [data-v=prod]')?.hidden) view = 'cal';   // 숨긴 탭에 머물러 있지 않게
   let teamKey = store.get('team-key', '');   // 예전 공용 비밀번호 (한 번만 출입증으로 바꿔요)
@@ -1639,6 +1647,7 @@ header.hd{padding-bottom:4px}
   class EditLocked extends Error {}
   function showLock(msg){
     $('#app').hidden = true; $('#lock').hidden = false;
+    $('#sop').replaceChildren();   // 다른 사람이 로그인하면 새로 열어요
     $('#lockErr').textContent = msg || '';
     ($('#lockId').value ? $('#lockPw') : $('#lockId')).focus();
   }
@@ -2246,17 +2255,20 @@ header.hd{padding-bottom:4px}
     document.querySelectorAll('#istSub button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === view ? 'true' : 'false'));
     istCounts();
     const cal = view === 'cal';
-    const hoView = view === 'ho', retView = view === 'ret', prodView = view === 'prod', overView = view === 'over', outView = view === 'out', ppView = view === 'pp', bfView = view === 'buf';
+    const hoView = view === 'ho', retView = view === 'ret', prodView = view === 'prod', overView = view === 'over', outView = view === 'out', ppView = view === 'pp', bfView = view === 'buf', sopView = view === 'sop';
     $('#ho').hidden = !hoView;
     $('#ret').hidden = !retView;
     $('#prod').hidden = !prodView;
     $('#pp').hidden = !ppView;
     $('#buf').hidden = !bfView;
+    $('#sop').hidden = !sopView;
+    // SOP · 가이드는 sop.html을 그대로 안에 띄워요 (처음 열 때 한 번만)
+    if (sopView && !$('#sop').hasChildNodes()) $('#sop').append(el('iframe', { src: '/sop.html?in=1', title: 'SOP · 가이드', allow: 'clipboard-write' }));
     $('#over').hidden = !overView;
     $('#out').hidden = !outView;
     $('#app').classList.toggle('wide', prodView || outView || ppView || bfView || retView);
-    for (const id of ['#addForm', '#list']) $(id).hidden = hoView || retView || prodView || overView || outView || ppView || bfView;
-    document.querySelector('.toolbar').hidden = hoView || retView || prodView || overView || outView || ppView || bfView;
+    for (const id of ['#addForm', '#list']) $(id).hidden = hoView || retView || prodView || overView || outView || ppView || bfView || sopView;
+    document.querySelector('.toolbar').hidden = hoView || retView || prodView || overView || outView || ppView || bfView || sopView;
     if (prodView && !$('#prod').hasChildNodes()) renderProd();
     if (prodView && prRev < 0) prLoad();
     if (ppView && !$('#pp').hasChildNodes() && ppData) renderPrepack();
@@ -5965,6 +5977,7 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     $('#newDue').value = view === 'cal' ? selDate : '';
     render();
     if (view === 'ho') loadHandover();
+    if (view === 'sop') $('#sop iframe')?.contentWindow?.dispatchEvent(new Event('sop-refresh'));
     if (view === 'ret' || view === 'over' || view === 'out'){ loadReturns(); loadOvers(); loadOuts(); }   // 세 쪽 건수를 같이 보여줘요
   });
   // IST 안의 회송 · 과매입 (마지막에 본 쪽을 기억)

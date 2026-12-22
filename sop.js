@@ -1,5 +1,7 @@
 // SOP · 가이드 화면 (서버: lib/sop-api.js)
 (() => {
+  // 메인 화면 사이드바 안에 띄운 모습 (?in=1): 제목 · 메인으로 버튼을 빼요
+  if (new URLSearchParams(location.search).has('in')) document.documentElement.classList.add('in');
   const $ = id => document.getElementById(id);
   const ls = { get(k){ try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k,v){ try { localStorage.setItem(k, v); } catch {} }, del(k){ try { localStorage.removeItem(k); } catch {} } };
   const API = '/api/prepack?kind=sop', FILES = '/api/files?kind=sop', AUTH = '/api/state?auth=1';
@@ -161,6 +163,8 @@
     if (d){ kind = d.kind; renderDoc(d); scrollTo(0, 0); } else { deckJob++; $('docWrap').replaceChildren(); renderList(); }
   }
   addEventListener('hashchange', route);
+  // 메인 화면에서 이 탭을 다시 누르면 목록을 새로 받아요 (글을 보거나 쓰는 중이면 그대로 둬요)
+  addEventListener('sop-refresh', () => { if (loaded && !$('app').hidden && !curId() && !$('dEdit').open) refresh().then(() => { if (!curId()) renderList(); }).catch(() => {}); });
 
   // ---- 등록 · 고치기 ----
   let ed = null;   // { id, at, v, blocks, files: [{ f, n, s, t, blob?, url? }], gone: [] }
@@ -292,7 +296,7 @@
     if (t.dataset.rm){ rmFile(t.dataset.rm); drawFiles(); return; }
     const d = docs.find(x => x.id === curId()); if (!d) return;
     if (t.dataset.act === 'edit') return openEdit(d);
-    if (t.dataset.act === 'link') return navigator.clipboard.writeText(location.href).then(() => toast('링크를 복사했어요.'), () => toast('복사하지 못했어요. 주소창의 주소를 복사해 주세요.'));
+    if (t.dataset.act === 'link') return navigator.clipboard.writeText(`${location.origin}/sop.html#${d.id}`).then(() => toast('링크를 복사했어요.'), () => toast('복사하지 못했어요. 주소창의 주소를 복사해 주세요.'));
     if (t.dataset.img){ const im = t.querySelector('img'); if (im){ $('big').firstElementChild.src = im.src; $('big').showModal(); } return; }
     const f = d.files.find(x => x.f === (t.dataset.open || t.dataset.dl));
     const w = t.dataset.open ? window.open('', '_blank') : null;   // 받은 뒤에 열면 팝업 차단에 걸려서 창부터 열어요
