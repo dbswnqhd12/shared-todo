@@ -4,6 +4,8 @@
   const ls = { get(k){ try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k,v){ try { localStorage.setItem(k, v); } catch {} }, del(k){ try { localStorage.removeItem(k); } catch {} } };
   const API = '/api/prepack?kind=sop', FILES = '/api/files?kind=sop', AUTH = '/api/state?auth=1';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  // 글 속 https 주소는 눌러서 열 수 있게 (사내 문서 링크를 적어 두는 용도)
+  const rich = t => String(t ?? '').split(/(https?:\/\/[^\s<>"']+)/).map((x, i) => i % 2 ? `<a href="${esc(x)}" target="_blank" rel="noopener noreferrer">${esc(x)}</a>` : esc(x)).join('');
   const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const I = {
     doc: svg('<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>'), go: svg('<path d="M9 6l6 6-6 6"/>'), back: svg('<path d="M15 18l-6-6 6-6"/>'),
@@ -98,7 +100,7 @@
     let n = 0; const used = new Set();
     const pic = id => { const f = d.files.find(x => x.f === id && isImg(x)); if (!f) return ''; used.add(id); return `<button type="button" class="ph" data-img="${f.f}" aria-label="사진 크게 보기"></button>`; };
     const body = (d.blocks || []).map(b => {
-      const p = b.x ? `<p>${esc(b.x)}</p>` : '';
+      const p = b.x ? `<p>${rich(b.x)}</p>` : '';
       if (b.t === 'head'){ n = 0; return `<h3>${esc(b.x)}</h3>${pic(b.img)}`; }
       if (b.t === 'step') return `<div class="stp"><span class="n">${++n}</span><div>${p}${pic(b.img)}</div></div>`;
       if (b.t === 'warn') return `<div class="warn">${I.warn}<div>${p}${pic(b.img)}</div></div>`;
