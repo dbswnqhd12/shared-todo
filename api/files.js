@@ -9,9 +9,11 @@
 //   GET    /api/files?kind=todo&id=일정ID&p=…   → 사진
 //   DELETE /api/files?kind=todo&id=일정ID&p=…   → { item }
 //   사진 목록은 일정(shared-todos)의 imgs 칸에 [{ p, u, s, at, by }] 로 저장해요.
+// ③ SOP · 가이드 첨부 — kind=sop, lib/sop-api.js
 import { Readable } from 'node:stream';
 import { put, get, del } from '@vercel/blob';
 import { K, redis, pipeline, guard, fail, UserError } from '../lib/store.js';
+import { sopFiles } from '../lib/sop-api.js';
 
 const KEY = 'over:items';
 const MAX_BYTES = 4 * 1024 * 1024;   // 서버 업로드 한도(4.5MB) 안쪽
@@ -97,6 +99,7 @@ async function loadItem(id) {
 const saveItem = item => pipeline([['HSET', KEY, item.id, JSON.stringify(item)], ['INCR', K.rev]]);
 
 export default async function handler(req, res) {
+  if (req.query?.kind === 'sop') return sopFiles(req, res);
   if (!(await guard(req, res, { perm: r => (r.query?.kind === 'todo' ? 'todo' : 'ist') }))) return;
   try {
     const id = String(req.query?.id || '');

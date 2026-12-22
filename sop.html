@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>SOP · 가이드 · GWJ3 IB</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 사이트와 같은 색 (주색 #2563EB) — 자산 관리 페이지와 같은 틀 */
+:root{--bg:#F1F4F9;--paper:#fff;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:#E8EDF3;--tone:#F6F8FB;--tone-2:#EDF1F6;--accent:#2563EB;--accent-soft:#EFF4FF;
+  --ok:#16A34A;--warn:#D97706;--bad:#DC2626;--ok-soft:#ECFDF3;--warn-soft:#FFF7E8;--bad-soft:#FEF0F0;
+  --sh-1:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.05);--sh-2:0 4px 8px rgba(16,24,40,.06),0 16px 40px rgba(16,24,40,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1120;--paper:#111A2C;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:#1E293B;--tone:#151F33;--tone-2:#1B263C;--accent:#60A5FA;--accent-soft:#16233F;
+  --ok:#4ADE80;--warn:#FBBF24;--bad:#F87171;--ok-soft:#0E2A1B;--warn-soft:#2D2210;--bad-soft:#2E1517;--sh-1:0 1px 2px rgba(0,0,0,.4);--sh-2:0 16px 40px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
+.top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.top .sp{flex:1}
+.who{font-size:13px;color:var(--muted);margin-right:6px}
+.link{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:10px;padding:8px 10px;font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none}
+.link:hover{background:var(--tone-2);color:var(--ink)}
+.link svg{width:16px;height:16px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--accent);color:#fff;border-radius:10px;padding:9px 16px;font-size:14px;font-weight:600}
+.btn:hover{filter:brightness(.94)}
+.btn.ghost{background:var(--tone-2);color:var(--ink)}
+.btn.danger{background:var(--bad-soft);color:var(--bad)}
+.btn svg{width:16px;height:16px}
+.ro{font-size:13px;color:var(--muted);margin:-8px 0 14px}
+.card{background:var(--paper);border-radius:16px;box-shadow:var(--sh-1);overflow:hidden}
+.tabs{display:flex;gap:24px;padding:0 22px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:16px 0 14px;font-size:15px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:8px}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.cnt{font-size:12px;font-weight:600;background:var(--tone-2);color:var(--muted);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.pill b{margin-left:4px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pill:hover{background:var(--tone)}
+.pill[aria-pressed=true],.pill[aria-pressed=true] b{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.search{margin-left:auto;flex:0 1 280px;min-width:180px;display:flex;align-items:center;gap:8px;background:var(--tone);border:1px solid transparent;border-radius:10px;padding:0 12px}
+.search:focus-within{border-color:var(--accent);background:var(--paper)}
+.search input{flex:1;border:0;background:none;padding:8px 0;outline:none;min-width:0;font-size:14px}
+.search svg{width:16px;height:16px;color:var(--muted)}
+/* 목록 */
+.sec{margin:0;padding:14px 22px 6px;font-size:13px;font-weight:600;color:var(--muted)}
+.sec~.sec{border-top:1px solid var(--line)}
+.it{display:flex;align-items:center;gap:14px;padding:14px 22px;text-decoration:none;color:inherit}
+.it:hover{background:var(--tone)}
+.it .ic{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.it .m{flex:1;min-width:0}
+.it b{display:block;font-size:15px;font-weight:600}
+.it small{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it>svg{width:16px;height:16px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px;background:var(--tone-2);color:var(--ink-2)}
+.tag.new{background:var(--bad-soft);color:var(--bad)}.tag.pin{background:var(--accent-soft);color:var(--accent)}
+.empty{padding:48px 16px;text-align:center;color:var(--muted);font-size:14px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+/* 글 보기 */
+.doc{padding:26px 30px 32px}
+.doc h2{margin:6px 0 4px;font-size:23px;letter-spacing:-.02em;line-height:1.35;overflow-wrap:anywhere}
+.meta{margin:0;font-size:13px;color:var(--muted)}
+.chg{margin:16px 0 0;background:var(--accent-soft);border-radius:12px;padding:12px 16px;font-size:14px}
+.chg b{color:var(--accent)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.bar .sp{flex:1}
+.blocks{margin-top:22px;display:flex;flex-direction:column;gap:16px;max-width:760px}
+.blocks p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.65}
+.blocks p a{color:var(--accent)}
+.blocks h3{margin:12px 0 0;font-size:18px}
+.stp{display:grid;grid-template-columns:30px 1fr;gap:12px}
+.stp .n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+.warn{background:var(--warn-soft);border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:22px 1fr;gap:10px}
+.warn svg{color:var(--warn);margin-top:4px}
+.ph{display:block;border:0;padding:0;background:var(--tone-2);border-radius:12px;overflow:hidden;margin-top:10px;min-height:120px;width:fit-content;min-width:180px;max-width:100%;font-size:13px;color:var(--muted)}
+.ph img{display:block;max-width:100%;max-height:440px}
+.atts{margin-top:24px;display:flex;flex-direction:column;gap:8px}
+.atts h3,.hist h3{margin:0 0 2px;font-size:14px;color:var(--muted);font-weight:600}
+.att{display:flex;align-items:center;gap:12px;border:0;background:var(--tone);border-radius:12px;padding:11px 14px;text-align:left;width:100%}
+.att:hover{background:var(--tone-2)}
+.att .x{font-size:11px;font-weight:700;color:var(--accent);width:36px}
+.att .m{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px;font-weight:500}.att small{color:var(--muted);font-weight:400}
+.hist{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.hist ul{margin:6px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink-2)}.hist li{padding:4px 0}
+/* 슬라이드 (PDF) */
+.deck{margin-top:22px}
+.deck .dh{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:14px;font-weight:600}
+.deck .dh span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pg{position:relative;background:var(--tone-2);border-radius:10px;overflow:hidden;margin-bottom:12px;box-shadow:0 0 0 1px var(--line)}
+.pg canvas{display:block;width:100%;height:100%}
+.pg i{position:absolute;right:8px;bottom:8px;font-style:normal;font-size:12px;background:rgba(15,23,42,.65);color:#fff;border-radius:6px;padding:1px 7px}
+.load{padding:36px;text-align:center;color:var(--muted);font-size:14px;background:var(--tone);border-radius:12px}
+/* 등록 · 고치기 창 */
+dialog{border:0;border-radius:18px;padding:0;background:var(--paper);color:var(--ink);box-shadow:var(--sh-2);width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 32px)}
+dialog::backdrop{background:rgba(15,23,42,.45)}
+.dlg{padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+.dlg h2{margin:0;font-size:18px;display:flex;align-items:center}
+.xb{border:0;background:none;border-radius:8px;width:32px;height:32px;display:grid;place-items:center;color:var(--muted);flex:none}
+.xb:hover{background:var(--tone-2)}.dlg h2 .xb{margin-left:auto}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.f label,.lab{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:500}
+.f .w{grid-column:1/-1}
+.f input,.f select,.dlg textarea,.dlg .rv input[type=text]{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;color:var(--ink);width:100%}
+.dlg :is(input,select,textarea):focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.dropz{border:1.5px dashed var(--muted);border-radius:12px;padding:18px;text-align:center;font-size:14px;color:var(--ink-2);background:var(--tone);width:100%}
+.dropz.on,.dropz:hover{border-color:var(--accent);background:var(--accent-soft)}
+.dropz b{display:block;color:var(--accent)}.dropz small{color:var(--muted)}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl:empty{display:none}
+.fl div{display:flex;align-items:center;gap:8px;background:var(--tone);border-radius:10px;padding:6px 6px 6px 12px;font-size:14px}
+.fl span{flex:1;overflow-wrap:anywhere;min-width:0}
+.bl{display:flex;flex-direction:column;gap:8px}
+.b{display:grid;grid-template-columns:92px 1fr auto;gap:8px;align-items:start}
+.b select{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 6px;width:100%;font-size:14px}
+.b textarea{resize:vertical;min-height:42px;field-sizing:content;font-size:15px}
+.b .o{display:flex}.b .o .xb{width:28px;height:40px}
+.b .pv{grid-column:2;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.b .pv img{height:56px;border-radius:8px}
+.addb{display:flex;gap:6px;flex-wrap:wrap}.addb .pill{padding:5px 12px}
+.rv{background:var(--accent-soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.ck{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-size:14px!important;color:var(--ink)!important}.ck input{width:18px!important;height:18px;margin:0}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.dlg .row .sp{flex:1}
+.err{color:var(--bad);font-size:13px;min-height:1.2em;margin:-6px 0 0}
+.hint{font-size:12.5px;color:var(--muted);margin:0}
+#big{width:auto;max-width:96vw;background:none;box-shadow:none}#big img{display:block;max-width:96vw;max-height:92dvh;border-radius:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;box-shadow:var(--sh-2);z-index:20}
+.gate{max-width:380px;margin:12vh auto 0;background:var(--paper);border-radius:16px;box-shadow:var(--sh-1);padding:26px;display:flex;flex-direction:column;gap:10px}
+.gate h2{margin:0;font-size:21px}.gate p{margin:0;color:var(--muted);font-size:14px}
+.gate input{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+@media (max-width:760px){
+  main{padding:18px 12px 64px}
+  .top h1{font-size:21px}.top .who,.link span{display:none}
+  .link{padding:10px}
+  input,select,textarea{font-size:16px!important}
+  .tabs{padding:0 16px}.tools{padding:12px 16px}.search{flex:1 1 100%;margin-left:0}
+  .pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;width:calc(100% + 32px)}.pill{flex:none}
+  .it{padding:13px 16px}.it small{white-space:normal}.sec{padding-inline:16px}
+  .btn{min-height:44px}
+  .doc{padding:18px 14px 24px}.doc h2{font-size:20px}
+  .pg{border-radius:6px;margin-inline:-6px}
+  .dlg{padding:18px 16px}.b{grid-template-columns:80px 1fr}.b .o{grid-column:2;justify-content:flex-end;margin-top:-4px}.b .o .xb{width:40px}
+}
+@media print{body{background:#fff}.top,.bar,.dh button,.toast{display:none!important}.card{box-shadow:none}.pg{break-inside:avoid}main{padding:0;max-width:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+
+<section class="gate" id="gate" hidden aria-label="로그인">
+  <h2>SOP · 가이드</h2>
+  <p>사이트와 같은 아이디로 로그인하세요.</p>
+  <form id="gateForm" style="display:contents" autocomplete="off">
+    <input id="gateId" placeholder="아이디 (없으면 비우고 공용 비밀번호)" autocapitalize="off" spellcheck="false" aria-label="아이디">
+    <input id="gatePw" type="password" placeholder="비밀번호" aria-label="비밀번호">
+    <button class="btn" type="submit">로그인</button>
+  </form>
+  <p class="err" id="gateErr" role="alert"></p>
+</section>
+
+<main id="app" hidden>
+  <div class="top">
+    <h1>SOP · 가이드</h1>
+    <span class="sp"></span>
+    <span class="who" id="who"></span>
+    <a class="link" href="/" title="메인으로"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span>메인으로</span></a>
+    <button class="btn" id="addBtn" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span id="addTxt"></span></button>
+  </div>
+
+  <section class="card" id="listCard">
+    <div class="tabs" id="kinds" role="group" aria-label="종류">
+      <button type="button" data-k="sop">SOP <span class="cnt" id="cSop">0</span></button>
+      <button type="button" data-k="guide">가이드 <span class="cnt" id="cGuide">0</span></button>
+    </div>
+    <div class="tools">
+      <div class="pills" id="cats" role="group" aria-label="분류"></div>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="제목 · 내용 검색" aria-label="검색"></label>
+    </div>
+    <div id="list"></div>
+  </section>
+  <section id="docWrap" hidden></section>
+</main>
+
+<dialog id="dEdit" aria-labelledby="eTitle"><form class="dlg" id="editForm" method="dialog">
+  <h2><span id="eTitle"></span><button class="xb" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
+  <button class="dropz" type="button" id="drop"><b>파일 고르기</b>PDF · 사진 · PPT · 엑셀 · 워드 (끌어다 놓아도 돼요, 20MB까지)<br><small>PPT는 PowerPoint에서 PDF로 저장해 올리면 슬라이드가 화면에 바로 보여요</small></button>
+  <input type="file" id="file" multiple hidden accept="image/*,.pdf,.pptx,.xlsx,.docx">
+  <div class="fl" id="files"></div>
+  <div class="f">
+    <label class="w">제목<input id="eName" maxlength="100" autocomplete="off"></label>
+    <label>종류<select id="eKind"><option value="sop">SOP</option><option value="guide">가이드</option></select></label>
+    <label>분류<input id="eCat" maxlength="20" list="catList" autocomplete="off" placeholder="고르거나 새로 적기"><datalist id="catList"></datalist></label>
+    <label class="ck w"><input type="checkbox" id="ePin">맨 위에 고정</label>
+  </div>
+  <div class="lab">내용 (파일만 올릴 때는 비워도 돼요)
+    <div class="bl" id="bl"></div>
+    <div class="addb" id="addb"><button type="button" class="pill" data-t="step">+ 순서</button><button type="button" class="pill" data-t="text">+ 글</button><button type="button" class="pill" data-t="warn">+ 주의</button><button type="button" class="pill" data-t="head">+ 소제목</button></div>
+  </div>
+  <div class="rv" id="rv" hidden>
+    <label class="ck"><input type="checkbox" id="eRev"><span id="eRevL"></span></label>
+    <input type="text" id="eRevNote" maxlength="200" placeholder="바뀐 점 (예: 3번 순서 추가)" aria-label="바뀐 점" hidden>
+  </div>
+  <p class="err" id="eErr" role="alert"></p>
+  <div class="row"><button class="btn danger" type="button" id="eDel">삭제</button><span class="sp"></span><button class="btn ghost" type="button" data-close>취소</button><button class="btn" type="submit" id="eGo"></button></div>
+</form></dialog>
+<dialog id="big"><img alt=""></dialog>
+
+<script src="/sop.js"></script>
+</body></html>
