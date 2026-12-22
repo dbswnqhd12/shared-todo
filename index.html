@@ -1467,6 +1467,7 @@ header.hd{padding-bottom:4px}
     <nav class="hd-tools" aria-label="바로가기">
       <div class="hd-tools-list" id="toolsList">
         <a class="hd-tool" href="/labels.html" target="_blank" rel="noopener" title="로케이션 QR · 바코드 라벨 한꺼번에 인쇄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg><span>바코드 출력</span></a>
+        <a class="hd-tool" href="/sop.html" target="_blank" rel="noopener" title="업무별 SOP와 새 가이드 보기 · 등록"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 7.5h6M9 11h4"/></svg><span>SOP·가이드</span></a>
         <a class="hd-tool" href="/training.html" target="_blank" rel="noopener" title="신규 사원 진열 과정 · 규칙 교육과 진열 실습"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4.5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V11"/></svg><span>진열 교육</span></a>
         <a class="hd-tool" href="/assets.html" target="_blank" rel="noopener" title="PDA · 노트북 대여 · 반납과 상태 관리"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg><span>자산 관리</span></a>
       </div>
@@ -1609,7 +1610,7 @@ header.hd{padding-bottom:4px}
   try { me = JSON.parse(store.get('auth-me', 'null')); } catch(e) {}
   const isAdmin = () => me?.role === 'admin';
   // 기능별 수정 권한: 관리자는 전부, 일반 계정은 사람 관리에서 켜 준 기능만 (서버에서도 막아요)
-  const PERM_NAME = { todo:'달력 일정', check:'체크리스트 체크', tmpl:'체크리스트 항목 편집', ho:'인수인계', ist:'IST (회송 · 과매입 · 반출)', stock:'프리팩 · Consolidation', prod:'생산성', assets:'자산 관리' };
+  const PERM_NAME = { todo:'달력 일정', check:'체크리스트 체크', tmpl:'체크리스트 항목 편집', ho:'인수인계', ist:'IST (회송 · 과매입 · 반출)', stock:'프리팩 · Consolidation', prod:'생산성', assets:'자산 관리', sop:'SOP · 가이드' };
   const PERM_KEYS = Object.keys(PERM_NAME);
   const myPerms = () => (me?.role === 'member' && Array.isArray(me.perms) ? me.perms : []);
   const can = k => isAdmin() || myPerms().includes(k);

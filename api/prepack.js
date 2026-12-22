@@ -6,6 +6,7 @@
 // snap.rows 한 줄 = [분류, 로케이션, 상품명, 수량, 제조일, 유통기한, SKU ID, 바코드, LPN]
 import { pipeline, body, guard, fail, UserError } from '../lib/store.js';
 import assetsHandler from '../lib/assets-api.js';
+import sopHandler from '../lib/sop-api.js';
 
 const KEYS = { prepack: 'prepack-snapshot', buffer: 'buffer-snapshot' };
 const TG_KEY = 'buffer-targets', TG_MAX = 3000;
@@ -20,6 +21,8 @@ const day = v => (DAY.test(String(v || '')) ? String(v) : '');
 export default async function handler(req, res) {
   // kind=assets = 자산 관리 (PDA · 노트북), lib/assets-api.js
   if (req.query?.kind === 'assets') return assetsHandler(req, res);
+  // kind=sop = SOP · 가이드 글, lib/sop-api.js
+  if (req.query?.kind === 'sop') return sopHandler(req, res);
   if (!(await guard(req, res, { perm: 'stock' }))) return;
   try {
     const kind = String(req.query?.kind || 'prepack');
