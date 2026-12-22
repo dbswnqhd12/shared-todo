@@ -193,13 +193,13 @@
     if (focus >= 0) $('bl').querySelectorAll('textarea')[focus]?.focus();
   }
   $('bl').addEventListener('input', e => { const b = ed.blocks[e.target.closest('.b').dataset.i]; if (e.target.matches('select')) b.t = e.target.value; else b.x = e.target.value; });
-  // 여러 줄을 붙여넣으면 줄마다 칸으로 나눠요 (1. 2) 로 시작하는 줄은 순서, ※ 로 시작하면 주의)
+  // 여러 줄을 붙여넣으면 줄마다 칸으로 나눠요 (1. 2) 로 시작하는 줄은 순서, ※ 는 주의, ■ 는 소제목)
   $('bl').addEventListener('paste', e => {
     const ls = (e.clipboardData?.getData('text') || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
     if (ls.length < 2 || !e.target.matches('textarea')) return;
     e.preventDefault();
     const i = Number(e.target.closest('.b').dataset.i), cur = ed.blocks[i];
-    const add = ls.map(s => /^\d+[.)]\s*/.test(s) ? { t: 'step', x: s.replace(/^\d+[.)]\s*/, '') } : /^※\s*/.test(s) ? { t: 'warn', x: s.replace(/^※\s*/, '') } : { t: cur.t, x: s });
+    const add = ls.map(s => /^\d+[.)]\s*/.test(s) ? { t: 'step', x: s.replace(/^\d+[.)]\s*/, '') } : /^※\s*/.test(s) ? { t: 'warn', x: s.replace(/^※\s*/, '') } : /^■\s*/.test(s) ? { t: 'head', x: s.replace(/^■\s*/, '') } : { t: cur.t, x: s });
     ed.blocks.splice(cur.x || cur.img ? i + 1 : i, cur.x || cur.img ? 0 : 1, ...add);
     drawBlocks();
   });
