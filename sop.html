@@ -143,6 +143,7 @@ dialog::backdrop{background:rgba(15,23,42,.45)}
   .pg{border-radius:6px;margin-inline:-6px}
   .dlg{padding:18px 16px}.b{grid-template-columns:80px 1fr}.b .o{grid-column:2;justify-content:flex-end;margin-top:-4px}.b .o .xb{width:40px}
 }
+.in body{background:transparent}.in main{max-width:none;padding:2px 6px 24px}.in .who,.in .top .link{display:none}
 @media print{body{background:#fff}.top,.bar,.dh button,.toast{display:none!important}.card{box-shadow:none}.pg{break-inside:avoid}main{padding:0;max-width:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
@@ -185,7 +186,7 @@ dialog::backdrop{background:rgba(15,23,42,.45)}
 <dialog id="dEdit" aria-labelledby="eTitle"><form class="dlg" id="editForm" method="dialog">
   <h2><span id="eTitle"></span><button class="xb" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
   <button class="dropz" type="button" id="drop"><b>파일 고르기</b>PDF · 사진 · PPT · 엑셀 · 워드 (끌어다 놓아도 돼요, 20MB까지)<br><small>PPT는 PowerPoint에서 PDF로 저장해 올리면 슬라이드가 화면에 바로 보여요</small></button>
-  <input type="file" id="file" multiple hidden accept="image/*,.pdf,.pptx,.xlsx,.docx">
+  <input type="file" id="file" multiple hidden accept="image/*,.pdf,.pptx,.xlsx,.docx,.json">
   <div class="fl" id="files"></div>
   <div class="f">
     <label class="w">제목<input id="eName" maxlength="100" autocomplete="off"></label>

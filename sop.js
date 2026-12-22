@@ -1,5 +1,7 @@
 // SOP · 가이드 화면 (서버: lib/sop-api.js)
 (() => {
+  // 메인 화면 사이드바 안에 띄운 모습 (?in=1): 제목 · 메인으로 버튼을 빼요
+  if (new URLSearchParams(location.search).has('in')) document.documentElement.classList.add('in');
   const $ = id => document.getElementById(id);
   const ls = { get(k){ try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k,v){ try { localStorage.setItem(k, v); } catch {} }, del(k){ try { localStorage.removeItem(k); } catch {} } };
   const API = '/api/prepack?kind=sop', FILES = '/api/files?kind=sop', AUTH = '/api/state?auth=1';
@@ -161,6 +163,8 @@
     if (d){ kind = d.kind; renderDoc(d); scrollTo(0, 0); } else { deckJob++; $('docWrap').replaceChildren(); renderList(); }
   }
   addEventListener('hashchange', route);
+  // 메인 화면에서 이 탭을 다시 누르면 목록을 새로 받아요 (글을 보거나 쓰는 중이면 그대로 둬요)
+  addEventListener('sop-refresh', () => { if (loaded && !$('app').hidden && !curId() && !$('dEdit').open) refresh().then(() => { if (!curId()) renderList(); }).catch(() => {}); });
 
   // ---- 등록 · 고치기 ----
   let ed = null;   // { id, at, v, blocks, files: [{ f, n, s, t, blob?, url? }], gone: [] }
@@ -227,11 +231,37 @@
     } catch {}
     return file;
   }
+  // 글과 사진이 같이 든 가이드 파일(.json): 제목 · 분류 · 내용 · 사진을 한 번에 채워요
+  // { sop: 1, kind, cat, title, blocks: [{ t, x, photo?: 'data:image/jpeg;base64,…' }] }
+  async function fillFrom(file){
+    const cur = ed; let g, add = [], files = [];
+    try {
+      g = JSON.parse(await file.text());
+      if (g?.sop !== 1 || !Array.isArray(g.blocks)) throw 0;
+      for (const b of g.blocks){
+        const r = { t: Object.hasOwn(BT, b.t) ? b.t : 'text', x: String(b.x ?? '') };
+        const m = /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(b.photo || '');
+        if (m){
+          const blob = new Blob([Uint8Array.from(atob(m[2]), c => c.charCodeAt(0))], { type: m[1] });
+          const f = { f: newFid(), n: `사진 ${files.length + 1}.${m[1].slice(6).replace('jpeg', 'jpg')}`, s: blob.size, t: 'jpg', blob, url: URL.createObjectURL(blob) };
+          files.push(f); r.img = f.f;
+        }
+        add.push(r);
+      }
+    } catch { $('eErr').textContent = `${file.name}: 가이드 파일이 아니에요.`; return; }
+    if (ed !== cur) return;
+    ed.blocks = [...ed.blocks.filter(b => b.x.trim() || b.img), ...add]; ed.files.push(...files);
+    if (!$('eName').value.trim()) $('eName').value = String(g.title || '').slice(0, 100);
+    if (!$('eCat').value.trim()) $('eCat').value = String(g.cat || '').slice(0, 20);
+    if (!ed.id) $('eKind').value = g.kind === 'sop' ? 'sop' : 'guide';
+    drawFiles(); drawBlocks();
+  }
   async function addFiles(list, at = -1){
     $('eErr').textContent = '';
     const cur = ed;
     for (const file of list){
       const ext = (/\.(\w+)$/.exec(file.name) || [])[1]?.toLowerCase() || '', img = /^image\//.test(file.type) || ['jpg', 'jpeg', 'png', 'webp', 'heic'].includes(ext);
+      if (ext === 'json' && at < 0){ await fillFrom(file); if (ed !== cur) return; continue; }
       if (!img && !['pdf', 'pptx', 'xlsx', 'docx'].includes(ext)){ $('eErr').textContent = ext === 'ppt' ? `${file.name}: 옛날 PPT(.ppt) 형식이에요. PowerPoint에서 PDF로 저장해 올려 주세요.` : `${file.name}: 올릴 수 없는 파일이에요.`; continue; }
       if (at >= 0 && !img) continue;
       const blob = img ? await shrink(file) : file;
@@ -245,7 +275,7 @@
     }
     drawFiles(); if (at >= 0) drawBlocks();
   }
-  $('drop').onclick = () => { camAt = -1; $('file').accept = 'image/*,.pdf,.pptx,.xlsx,.docx'; $('file').multiple = true; $('file').click(); };
+  $('drop').onclick = () => { camAt = -1; $('file').accept = 'image/*,.pdf,.pptx,.xlsx,.docx,.json'; $('file').multiple = true; $('file').click(); };
   $('file').onchange = e => { const l = [...e.target.files]; e.target.value = ''; addFiles(l, camAt); camAt = -1; };
   $('dEdit').addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('on'); });
   $('dEdit').addEventListener('dragleave', () => $('drop').classList.remove('on'));
@@ -292,7 +322,7 @@
     if (t.dataset.rm){ rmFile(t.dataset.rm); drawFiles(); return; }
     const d = docs.find(x => x.id === curId()); if (!d) return;
     if (t.dataset.act === 'edit') return openEdit(d);
-    if (t.dataset.act === 'link') return navigator.clipboard.writeText(location.href).then(() => toast('링크를 복사했어요.'), () => toast('복사하지 못했어요. 주소창의 주소를 복사해 주세요.'));
+    if (t.dataset.act === 'link') return navigator.clipboard.writeText(`${location.origin}/sop.html#${d.id}`).then(() => toast('링크를 복사했어요.'), () => toast('복사하지 못했어요. 주소창의 주소를 복사해 주세요.'));
     if (t.dataset.img){ const im = t.querySelector('img'); if (im){ $('big').firstElementChild.src = im.src; $('big').showModal(); } return; }
     const f = d.files.find(x => x.f === (t.dataset.open || t.dataset.dl));
     const w = t.dataset.open ? window.open('', '_blank') : null;   // 받은 뒤에 열면 팝업 차단에 걸려서 창부터 열어요
