@@ -7,6 +7,7 @@
 import { pipeline, body, guard, fail, UserError } from '../lib/store.js';
 import assetsHandler from '../lib/assets-api.js';
 import sopHandler from '../lib/sop-api.js';
+import formsHandler from '../lib/forms-api.js';
 
 const KEYS = { prepack: 'prepack-snapshot', buffer: 'buffer-snapshot' };
 const TG_KEY = 'buffer-targets', TG_MAX = 3000;
@@ -23,6 +24,8 @@ export default async function handler(req, res) {
   if (req.query?.kind === 'assets') return assetsHandler(req, res);
   // kind=sop = SOP · 가이드 글, lib/sop-api.js
   if (req.query?.kind === 'sop') return sopHandler(req, res);
+  // kind=forms = 표준화양식 (현장 표지), lib/forms-api.js
+  if (req.query?.kind === 'forms') return formsHandler(req, res);
   if (!(await guard(req, res, { perm: 'stock' }))) return;
   try {
     const kind = String(req.query?.kind || 'prepack');
