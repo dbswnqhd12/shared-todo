@@ -549,7 +549,7 @@ button.ret-stat{cursor:pointer}button.ret-stat:hover{border-color:var(--accent)}
 .ist-leg span::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
 .ist-leg b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .ret-stat.late{border-color:color-mix(in srgb,var(--high) 35%,var(--line));background:var(--high-soft)}.ret-stat.late b{color:var(--high)}.ret-stat.on{box-shadow:0 0 0 2px var(--accent)}
-#ret-form[hidden]{display:none!important}.ret-top-btns{margin-left:auto;display:flex;gap:8px;align-items:center}.ret-close{margin-left:auto}
+:is(#ret-form,#ov-form,#ob-form)[hidden]{display:none!important}.ret-top-btns{margin-left:auto;display:flex;gap:8px;align-items:center}.ret-close{margin-left:auto}
 .ret-bar-slot{display:contents}.ret-all{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:4px 12px 4px 9px;font-size:13px;font-weight:700;cursor:pointer;background:var(--paper)}.ret-all input{width:16px;height:16px;accent-color:var(--accent);margin:0}.ret-group{content-visibility:auto;contain-intrinsic-size:auto 240px}
 .ret-bar.on{position:sticky;bottom:10px;z-index:3;background:var(--ink);color:var(--paper);border-radius:10px;padding:9px 12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}.ret-bar.on .ret-help{color:var(--paper);font-weight:700}
 .ret-bar.on .ret-btn.ghost{background:transparent;color:var(--paper);border-color:color-mix(in srgb,var(--paper) 40%,transparent)}
@@ -1413,6 +1413,38 @@ header.hd{padding-bottom:4px}
 }
 /* 바로가기 단추가 다섯 개라, 폰보다 넓고 PC보다 좁은 창에서는 아이콘을 빼고 간격을 줄여요 (날짜 · 이름이 눌리지 않게) */
 @media (min-width:761px) and (max-width:1249px){.hd-brand{white-space:nowrap}.hd-tools-list .hd-tool svg{display:none}.hd-tools-list .hd-tool{padding:0 8px}header.hd{column-gap:10px}}
+
+/* ===== 2026-12-25: 고른 쪽 표시 · 폰 IST 탭 한 줄 · 폰 버튼 크기 ===== */
+@media screen{
+  .ov-tog button[aria-pressed=true]:not([class*="m-"]){background:var(--accent);color:var(--on-accent)}
+}
+.ist-sub button{white-space:nowrap}
+.ist-sub b[hidden]{display:none}
+@media screen and (max-width:760px){
+  /* 좁은 화면에서는 숫자만: 회송 22 (빨간 배지 = 지연) */
+  .ist-sub{gap:4px;padding:0}
+  .ist-sub button{flex:1;justify-content:center;gap:5px;padding-left:0;padding-right:0;min-height:44px}
+  .ist-sub .w{display:none}
+  /* 현장에서 누르기 쉽게 높이 40px 이상 */
+  .ret-btn.sm,.ret-ok,.ret-undo,.ov-done,.ov-back,.xe-btn,.ho-del,.ov-pick button,.ov-tog button,.ov-msel,.ov-fchip,.ov-more,.ret-chip,.ob-chips button,.ho-shot,.ho-shot-sm,.bf-cam,.pr-chips button,.seen-btn,.td-edit-btn,ul.todos .del{min-height:40px}
+  .ho-del,.ov-back,ul.todos .del{min-width:40px}
+  .ret-ok,.ret-undo,.ov-done,.ov-pick button,.xe-btn{padding-left:12px;padding-right:12px;font-size:13px}
+  .ob-t .ob-a .ob-next{height:40px}
+  .ob-t .ob-a .ob-tools button{height:40px}
+  .ob-t .ob-a .ob-ib{width:40px;font-size:15px}
+  .ret-cb input{width:22px;height:22px}
+  .ret-view button,.fp-chips button,.bf-set,.hd-btn.acct-btn,form.add .add-photo,.seen-sum{min-height:40px!important}
+  .bf-set{padding:0 12px;font-size:12.5px}
+  /* 달력 할 일 동그라미: 모양은 그대로, 눌리는 자리만 넓게 */
+  ul.todos .check{position:relative}
+  ul.todos .check::after{content:"";position:absolute;inset:-11px}
+  /* 버튼이 커진 만큼 상품명이 눌리지 않게: 이름 줄은 넓게, 버튼은 아래 줄에 */
+  .ret-item{grid-template-columns:22px auto auto minmax(0,1fr) auto!important;grid-template-areas:"cb txt txt txt q" "cb br br br br" "cb d tp ops ops"!important}
+  .ret-items.by-date .ret-item{grid-template-areas:"cb txt txt txt q" "cb br br br br" "cb tp tp ops ops"!important}
+  .ov-r .ov-acts{grid-column:1/-1;grid-row:3;justify-self:end}
+}
+/* 반출 표: 좁은 화면에서 상품명 칸이 한 글자 폭으로 눌리지 않게 (옆으로 밀어서 봐요) */
+@media screen and (max-width:1099px){.ob-t{min-width:1040px}}
 </style>
 </head>
 <body>
@@ -1509,9 +1541,9 @@ header.hd{padding-bottom:4px}
 
   <section class="ho" id="ho" hidden aria-label="시프트 교대 인수인계"></section>
   <nav class="ist-sub" id="istSub" hidden aria-label="IST">
-    <button type="button" data-s="ret" aria-pressed="false">회송 <b id="istCntRet"></b><i class="ist-late" id="istLateRet" hidden></i></button>
-    <button type="button" data-s="over" aria-pressed="false">과매입 <b id="istCntOver"></b></button>
-    <button type="button" data-s="out" aria-pressed="false">반출 <b id="istCntOut"></b><i class="ist-late" id="istLateOut" hidden></i></button>
+    <button type="button" data-s="ret" aria-pressed="false">회송 <b><span class="w">대기 </span><span id="istCntRet"></span></b><i class="ist-late" id="istLateRet" hidden></i></button>
+    <button type="button" data-s="over" aria-pressed="false">과매입 <b><span class="w">대기 </span><span id="istCntOver"></span></b></button>
+    <button type="button" data-s="out" aria-pressed="false">반출 <b><span class="w">진행 </span><span id="istCntOut"></span></b><i class="ist-late" id="istLateOut" hidden></i></button>
   </nav>
   <section class="ret" id="ret" hidden aria-label="IST 회송"></section>
   <section class="ret" id="over" hidden aria-label="IST 과매입"></section>
@@ -2011,7 +2043,7 @@ header.hd{padding-bottom:4px}
         const open = dayTodos.filter(t => !t.done);
         const tc = document.createElement('span');
         tc.className = 'tcount' + (!open.length ? ' done' : open.some(t => t.prio === 'high') ? ' high' : '');
-        tc.textContent = open.length ? `${open.length}건` : '✓';
+        tc.textContent = open.length ? `${retNum(open.length)}건` : '✓';
         cell.appendChild(tc);
       }
       cell.onclick = () => {
@@ -2358,6 +2390,15 @@ header.hd{padding-bottom:4px}
     return { m, text: (h ? `${h}시간` : `${a}분`) + (m < 0 ? ' 지남' : ' 남음') };
   };
   const hoNum = n => (Math.round(n * 10) / 10).toLocaleString('ko-KR');
+  // 저장된 값(글자)을 보여줄 때만 쉼표를 넣어요. 숫자가 아니면 적은 그대로 둬요
+  const hoComma = v => { const t = String(v ?? '').trim(); return /^\d{4,}(\.\d+)?$/.test(t) ? t.replace(/^\d+/, m => Number(m).toLocaleString('ko-KR')) : t; };
+  // 숫자 칸: 평소에는 쉼표가 보이고, 누르면 쉼표 없는 숫자로 바뀌어 고치기 쉬워요
+  function hoNumIn(n, get){
+    n.value = hoComma(get());
+    n.addEventListener('focus', () => { const raw = String(get() ?? ''); if (n.value !== raw){ n.value = raw; n.select(); } });
+    n.addEventListener('blur', () => { n.value = hoComma(get()); });
+    return n;
+  }
   function hoSlaqBox(d){
     const cols = Object.keys(HO_SLA_HOURS).map(rk => ({ rk, list: hoSlaq(d[`slaq:${rk}`]) }));
     if (!cols.some(c => c.list.length)) return null;
@@ -2521,15 +2562,15 @@ header.hd{padding-bottom:4px}
       for (const [ck] of HO_COLS){
         let sum = 0, any = false;
         for (const [rk] of HO_ROWS){ const v = parseFloat(d[`cell:${rk}:${ck}`]); if (!isNaN(v)){ sum += v; any = true; } }
-        totalRow.querySelector(`[data-col="${ck}"]`).textContent = any ? String(Math.round(sum * 10) / 10) : '–';
+        totalRow.querySelector(`[data-col="${ck}"]`).textContent = any ? hoNum(sum) : '–';
       }
     };
     const body = el('tbody', {},
       ...HO_ROWS.map(([rk, rl]) => el('tr', {}, el('th', { scope:'row', text: rl }), ...HO_COLS.map(([ck, cl]) => {
         const f = `cell:${rk}:${ck}`;
-        const n = el('input', { class:'ho-num', inputmode:'decimal', 'aria-label': `${rl} ${cl}`, maxlength: 6, value: d[f] ?? '' });
+        const n = el('input', { class:'ho-num', inputmode:'decimal', 'aria-label': `${rl} ${cl}`, maxlength: 6 });
         n.onchange = () => { n.value = n.value.replace(/[^0-9.]/g, ''); if (n.value) d[f] = n.value; else delete d[f]; updateTotals(); hoSave('day', f, n.value); };
-        return el('td', {}, n);
+        return el('td', {}, hoNumIn(n, () => d[f]));
       }))),
       totalRow,
       el('tr', { class:'ho-car' }, el('th', { scope:'row', text:'차량번호' }),
@@ -2561,9 +2602,9 @@ header.hd{padding-bottom:4px}
         el('thead', {}, el('tr', {}, el('th', { scope:'col', text:'품목' }), ...HO_PP.map(([, l]) => el('th', { scope:'col', text:l })))),
         el('tbody', {}, el('tr', {}, el('th', { scope:'row', text:'수량' }), ...HO_PP.map(([k, l]) => {
           const f = `ppq:${k}`;
-          const n = el('input', { class:'ho-num', 'aria-label': `프리팩 ${l} 수량`, maxlength: 20, value: d[f] ?? '' });
-          n.onchange = () => { n.value = n.value.trim(); if (n.value) d[f] = n.value; else delete d[f]; hoSave('day', f, n.value); };
-          return el('td', {}, n);
+          const n = el('input', { class:'ho-num', 'aria-label': `프리팩 ${l} 수량`, maxlength: 20 });
+          n.onchange = () => { n.value = n.value.trim(); if (/^[\d,]+(\.\d+)?$/.test(n.value)) n.value = n.value.replace(/,/g, ''); if (n.value) d[f] = n.value; else delete d[f]; hoSave('day', f, n.value); };
+          return el('td', {}, hoNumIn(n, () => d[f]));
         })))))));
     // NYS·NYR (XD·RC·RM) — 합계와 Total은 자동 계산
     const nySum = {};
@@ -2571,8 +2612,8 @@ header.hd{padding-bottom:4px}
     const nyTotalCell = el('td', { class:'ho-ny-total' });
     const nyUpdate = () => {
       let t = 0, any = false;
-      for (const [rk] of HO_NY_ROWS){ const v = nyRowSum(rk); nySum[rk].textContent = v === null ? '–' : String(v); if (v !== null){ t += v; any = true; } }
-      nyTotalCell.textContent = any ? String(Math.round(t * 10) / 10) : '–';
+      for (const [rk] of HO_NY_ROWS){ const v = nyRowSum(rk); nySum[rk].textContent = v === null ? '–' : hoNum(v); if (v !== null){ t += v; any = true; } }
+      nyTotalCell.textContent = any ? hoNum(t) : '–';
     };
     // SLA 칸: 눌러서 직접 고칠 수 있어요 (RM은 없음)
     const slaCell = rk => {
@@ -2616,9 +2657,9 @@ header.hd{padding-bottom:4px}
         el('tbody', {},
           ...HO_NY_ROWS.map(([rk, rl]) => el('tr', {}, el('th', { scope:'row', text: rl }), ...HO_NY_COLS.map(([ck, cl]) => {
             const f = `ny:${rk}:${ck}`;
-            const n = el('input', { class:'ho-num', inputmode:'decimal', 'aria-label': `${rl} ${cl}`, maxlength: 8, value: d[f] ?? '' });
+            const n = el('input', { class:'ho-num', inputmode:'decimal', 'aria-label': `${rl} ${cl}`, maxlength: 8 });
             n.onchange = () => { n.value = n.value.replace(/[^0-9.]/g, ''); if (n.value) d[f] = n.value; else delete d[f]; nyUpdate(); hoSave('day', f, n.value); };
-            return el('td', {}, n);
+            return el('td', {}, hoNumIn(n, () => d[f]));
           }), nySum[rk] = el('td', { class:'ho-ny-sum' }), slaCell(rk))),
           el('tr', { class:'ho-total' }, el('th', { scope:'row', text:'Total' }), el('td', { colspan: HO_NY_COLS.length }), nyTotalCell, el('td'))))),
       hoSlaqBox(d),
@@ -2775,12 +2816,12 @@ header.hd{padding-bottom:4px}
       HO_COLS.forEach(([ck], i) => {
         cell(xs[i], y, cols[i], ROW);
         const v = d[`cell:${rk}:${ck}`];
-        if (v !== undefined && v !== ''){ text(String(v), xs[i] + cols[i] / 2, y + ROW / 2, { mono:true, size:14 }); const n = parseFloat(v); if (!isNaN(n)){ sums[i].sum += n; sums[i].any = true; } }
+        if (v !== undefined && v !== ''){ text(hoComma(v), xs[i] + cols[i] / 2, y + ROW / 2, { mono:true, size:14 }); const n = parseFloat(v); if (!isNaN(n)){ sums[i].sum += n; sums[i].any = true; } }
       });
       y += ROW;
     }
     cell(PAD, y, widths.label, ROW, C.head); text('합계', PAD + 10, y + ROW / 2, { bold:true, align:'left' });
-    HO_COLS.forEach((_, i) => { cell(xs[i], y, cols[i], ROW, C.accSoft); text(sums[i].any ? String(Math.round(sums[i].sum * 10) / 10) : '–', xs[i] + cols[i] / 2, y + ROW / 2, { mono:true, bold:true, size:14, color:C.acc }); });
+    HO_COLS.forEach((_, i) => { cell(xs[i], y, cols[i], ROW, C.accSoft); text(sums[i].any ? hoNum(sums[i].sum) : '–', xs[i] + cols[i] / 2, y + ROW / 2, { mono:true, bold:true, size:14, color:C.acc }); });
     y += ROW;
 
     const yCar = y;
@@ -2828,7 +2869,7 @@ header.hd{padding-bottom:4px}
       cell(x, y, PW, ROW, C.head); text(l, x + PW / 2, y + ROW / 2, { bold:true });
       cell(x, y + ROW, PW, ROW);
       const v = d[`ppq:${k}`];
-      if (v) text(String(v), x + PW / 2, y + ROW * 1.5, { mono:true, size:14 });
+      if (v) text(hoComma(v), x + PW / 2, y + ROW * 1.5, { mono:true, size:14 });
     });
 
     // NYS·NYR (프리팩 오른쪽)
@@ -2846,10 +2887,10 @@ header.hd{padding-bottom:4px}
         HO_NY_COLS.forEach(([ck], i) => {
           const x = nx + NL + i * NW; cell(x, yy, NW, ROW);
           const v = d[`ny:${rk}:${ck}`];
-          if (v !== undefined && v !== ''){ text(String(v), x + NW / 2, yy + ROW / 2, { mono:true, size:14 }); const n = parseFloat(v); if (!isNaN(n)){ t += n; any = true; } }
+          if (v !== undefined && v !== ''){ text(hoComma(v), x + NW / 2, yy + ROW / 2, { mono:true, size:14 }); const n = parseFloat(v); if (!isNaN(n)){ t += n; any = true; } }
         });
         const x = nx + NL + HO_NY_COLS.length * NW; cell(x, yy, NW, ROW);
-        text(any ? String(Math.round(t * 10) / 10) : '–', x + NW / 2, yy + ROW / 2, { mono:true, bold:true, size:14, color:C.muted });
+        text(any ? hoNum(t) : '–', x + NW / 2, yy + ROW / 2, { mono:true, bold:true, size:14, color:C.muted });
         cell(sx, yy, SW, ROW);
         const sv = HO_SLA_HOURS[rk] ? slaText(d[`sla:${rk}`]) : '';
         text(sv || '–', sx + SW / 2, yy + ROW / 2, sv ? { mono:true, bold:true, size:14 } : { size:13, color:C.muted });
@@ -2859,7 +2900,7 @@ header.hd{padding-bottom:4px}
       cell(nx, yt, NL, ROW, C.head); text('Total', nx + 10, yt + ROW / 2, { bold:true, align:'left' });
       cell(nx + NL, yt, NW * HO_NY_COLS.length, ROW, C.accSoft);
       const xt = nx + NL + HO_NY_COLS.length * NW; cell(xt, yt, NW, ROW, C.accSoft);
-      text(anyT ? String(Math.round(total * 10) / 10) : '–', xt + NW / 2, yt + ROW / 2, { mono:true, bold:true, size:14, color:C.acc });
+      text(anyT ? hoNum(total) : '–', xt + NW / 2, yt + ROW / 2, { mono:true, bold:true, size:14, color:C.acc });
       cell(sx, yt, SW, ROW, C.accSoft);
     }
 
@@ -3046,13 +3087,13 @@ header.hd{padding-bottom:4px}
           const sum = result[rk].nys + result[rk].nyr; total += sum;
           return el('tr', {}, el('th', { text: rl }), ...HO_NY_COLS.map(([ck]) => {
             const nv = fmt(result[rk][ck]), ov = cur(rk, ck), changed = String(ov) !== nv;
-            return el('td', { class: changed ? 'chg' : '' }, changed && ov !== '' ? el('span', { class:'old', text: ov }) : null, el('span', { text: nv }));
-          }), el('td', { class:'ho-ny-sum', text: fmt(sum) }), (() => {
+            return el('td', { class: changed ? 'chg' : '' }, changed && ov !== '' ? el('span', { class:'old', text: hoComma(ov) }) : null, el('span', { text: hoComma(nv) }));
+          }), el('td', { class:'ho-ny-sum', text: hoNum(sum) }), (() => {
             if (!HO_SLA_HOURS[rk]) return el('td', { class:'ho-sla-none', text:'–' });
             const nv = result.sla[rk], ov = d[`sla:${rk}`] || '', changed = nv !== ov;
             return el('td', { class: changed ? 'chg' : '' }, changed && ov ? el('span', { class:'old', text: slaText(ov) }) : null, el('span', { text: nv ? slaText(nv) : '–' }));
           })());
-        }), el('tr', { class:'ho-total' }, el('th', { text:'Total' }), el('td', { colspan: HO_NY_COLS.length }), el('td', { class:'ho-ny-total', text: fmt(total) }), el('td')))));
+        }), el('tr', { class:'ho-total' }, el('th', { text:'Total' }), el('td', { colspan: HO_NY_COLS.length }), el('td', { class:'ho-ny-total', text: hoNum(total) }), el('td')))));
     };
     extra.oninput = refresh;
 
@@ -3084,7 +3125,7 @@ header.hd{padding-bottom:4px}
       el('div', { class:'ho-imp-panel' },
         el('h3', { text:'Backlog 계산' }),
         el('div', { class:'ho-imp-file' }, el('b', { text: file.name }),
-          el('small', { text: `${prep.total}줄 읽음 · 계산 대상 ${prep.items.length}줄` + (skipped ? ` (${skipped} 제외)` : '') })),
+          el('small', { text: `${hoNum(prep.total)}줄 읽음 · 계산 대상 ${hoNum(prep.items.length)}줄` + (skipped ? ` (${skipped} 제외)` : '') })),
         el('div', { class:'ho-imp-sec' },
           el('h4', { text:'RC 차량 고르기' }),
           el('p', { class:'ho-imp-help', text:'INC17·INC39·YON3에서 온 이관계획 차량이에요. RC 차량을 눌러 켜 주세요. 나머지 차량과 다른 센터에서 온 줄은 모두 RM으로 계산돼요.' }),
@@ -3121,7 +3162,6 @@ header.hd{padding-bottom:4px}
     const setFont = (size, bold, mono) => ctx.font = `${bold ? 700 : 400} ${size}px ${mono ? 'ui-monospace,Menlo,Consolas,monospace' : FONT}`;
     const cell = (x, y, w, h, fill) => { if (fill){ ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); } ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(x + .5, y + .5, w, h); };
     const text = (t, x, y, o = {}) => { setFont(o.size || 14, o.bold, o.mono); ctx.fillStyle = o.color || C.ink; ctx.textAlign = o.align || 'center'; ctx.fillText(t, x, y); };
-    const round = n => String(Math.round(n * 10) / 10);
 
     text('GWJ3 IB · 인수인계', PAD, 28, { size:13, color:C.muted, align:'left' });
     text('Backlog', PAD, 58, { size:22, bold:true, align:'left' });
@@ -3139,10 +3179,10 @@ header.hd{padding-bottom:4px}
       HO_NY_COLS.forEach(([ck], i) => {
         const x = PAD + NL + i * NW; cell(x, y, NW, ROW);
         const v = d[`ny:${rk}:${ck}`];
-        if (v !== undefined && v !== ''){ text(String(v), x + NW / 2, y + ROW / 2, { mono:true, size:15 }); const n = parseFloat(v); if (!isNaN(n)){ t += n; any = true; } }
+        if (v !== undefined && v !== ''){ text(hoComma(v), x + NW / 2, y + ROW / 2, { mono:true, size:15 }); const n = parseFloat(v); if (!isNaN(n)){ t += n; any = true; } }
       });
       const x = PAD + NL + HO_NY_COLS.length * NW; cell(x, y, NW, ROW);
-      text(any ? round(t) : '–', x + NW / 2, y + ROW / 2, { mono:true, bold:true, size:15, color:C.muted });
+      text(any ? hoNum(t) : '–', x + NW / 2, y + ROW / 2, { mono:true, bold:true, size:15, color:C.muted });
       cell(sx, y, SW, ROW);
       const sv = HO_SLA_HOURS[rk] ? slaText(d[`sla:${rk}`]) : '';
       text(sv || '–', sx + SW / 2, y + ROW / 2, sv ? { mono:true, bold:true, size:15 } : { size:14, color:C.muted });
@@ -3152,7 +3192,7 @@ header.hd{padding-bottom:4px}
     cell(PAD, y, NL, ROW, C.head); text('Total', PAD + 12, y + ROW / 2, { bold:true, align:'left' });
     cell(PAD + NL, y, NW * HO_NY_COLS.length, ROW, C.accSoft);
     const xt = PAD + NL + HO_NY_COLS.length * NW; cell(xt, y, NW, ROW, C.accSoft);
-    text(anyT ? round(total) : '–', xt + NW / 2, y + ROW / 2, { mono:true, bold:true, size:15, color:C.acc });
+    text(anyT ? hoNum(total) : '–', xt + NW / 2, y + ROW / 2, { mono:true, bold:true, size:15, color:C.acc });
     cell(sx, y, SW, ROW, C.accSoft);
 
     if (bqN){
@@ -3232,7 +3272,8 @@ header.hd{padding-bottom:4px}
   const retTemp = t => (RET_TEMPS.find(x => x[0] === t) || [null, ''])[1];
   const retMD = d => d ? `${+d.slice(5, 7)}/${+d.slice(8, 10)}` : '';
   const retLocalDay = iso => { const t = new Date(iso); return isNaN(t) ? '' : isoOf(t); };
-  const retNum = n => String(Math.round((+n || 0) * 100) / 100);
+  const retRaw = n => String(Math.round((+n || 0) * 100) / 100);   // 입력 칸에 넣는 숫자 (쉼표 없음)
+  const retNum = n => (Math.round((+n || 0) * 100) / 100).toLocaleString('ko-KR');   // 화면 · 인쇄에 보이는 숫자 (천 단위 쉼표)
   const retBusy = () => { const a = document.activeElement; return !!a && $('#ret').contains(a) && a.matches('.ret-list-edit input, .xe input, .xe select, .qe-in'); };
 
   async function loadReturns(){
@@ -3331,10 +3372,10 @@ header.hd{padding-bottom:4px}
       el('small', { text: label }), el('b', { text: val }), sub ? el('span', { text: sub }) : null);
     const pick = only => () => { retUi.only = retUi.only === only ? '' : only; if (only === 'today') retUi.status = 'all'; else if (only === 'late') retUi.status = 'wait'; retUi.sel.clear(); retRenderList(); };
     sec.replaceChildren(
-      stat('회송 대기', `${wait.length}건`, `${retNum(qty)}개`, '', () => { retUi.only = ''; retUi.status = 'wait'; retRenderList(); }),
-      stat('7일 넘게 대기', `${late.length}건`, '', late.length ? 'late' + (retUi.only === 'late' ? ' on' : '') : '', late.length ? pick('late') : null),
+      stat('회송 대기', `${retNum(wait.length)}건`, `${retNum(qty)}개`, '', () => { retUi.only = ''; retUi.status = 'wait'; retRenderList(); }),
+      stat('7일 넘게 대기', `${retNum(late.length)}건`, '', late.length ? 'late' + (retUi.only === 'late' ? ' on' : '') : '', late.length ? pick('late') : null),
       stat('업체', `${new Set(wait.map(t => t.vendor || '')).size}곳`, ''),
-      stat('오늘 입력', `${today.length}건`, '', retUi.only === 'today' ? 'on' : '', pick('today')),
+      stat('오늘 입력', `${retNum(today.length)}건`, '', retUi.only === 'today' ? 'on' : '', pick('today')),
       el('div', { class:'ist-charts' },
         istBar('대기 기간 (하차일부터)', istAge(wait.map(t => retOldDays(t)))),
         istBar('온도별 대기', [{ label:'냉장', n: wait.filter(t => t.temp === 'CH').length, c: IST_C[1] }, { label:'냉동', n: wait.filter(t => t.temp === 'FR').length, c: '#1B3F7A' }, { label:'상온', n: wait.filter(t => t.temp === 'AM').length, c: IST_C[2] }, { label:'미정', n: wait.filter(t => !['CH', 'FR', 'AM'].includes(t.temp)).length, c: 'var(--muted)' }])),
@@ -3582,7 +3623,7 @@ header.hd{padding-bottom:4px}
     if (retUi.mode === 'paste') retSetMode('single');
     if (!retUi.formOpen) retOpenForm(true);
     retUi.editId = t.id;
-    for (const k of RET_FIELDS) retForm[k] = k === 'qty' ? retNum(t.qty) : (t[k] ?? '');
+    for (const k of RET_FIELDS) retForm[k] = k === 'qty' ? retRaw(t.qty) : (t[k] ?? '');
     if (t.po || t.sku || t.barcode || t.note) $('#ret-more').open = true;
     retFillForm();
     $('#ret-form').scrollIntoView({ behavior:'smooth', block:'start' });
@@ -3777,7 +3818,7 @@ header.hd{padding-bottom:4px}
         el('div', { class:'ret-view', role:'group', 'aria-label':'묶어 보기' },
           ...[['vendor','업체별'],['date','날짜별']].map(([k, l]) => el('button', { type:'button', 'aria-pressed': retUi.group === k ? 'true' : 'false', text: l,
             onclick: () => { retUi.group = k; try { localStorage.setItem('ret-group', k); } catch {} retRenderList(); } }))),
-        list.length ? el('span', { class:'ret-help', text: `${byDateMode ? '날짜' : '업체'} ${list.length}${byDateMode ? '일' : '곳'} · ${rows.length}건` }) : null,
+        list.length ? el('span', { class:'ret-help', text: `${byDateMode ? '날짜' : '업체'} ${list.length}${byDateMode ? '일' : '곳'} · ${retNum(rows.length)}건` }) : null,
         list.length && !openAll ? el('button', { type:'button', class:'ret-btn ghost sm', text: allOpen ? '모두 접기' : '모두 펼치기',
           onclick: () => { if (allOpen) list.forEach(g => retUi.closed.add(g.okey)); else list.forEach(g => retUi.closed.delete(g.okey)); retRenderList(); } }) : null),
       !rows.length ? el('p', { class:'ho-empty', text: retItems ? '해당하는 회송 건이 없어요.' : '불러오는 중…' }) :
@@ -3848,7 +3889,7 @@ header.hd{padding-bottom:4px}
   let ovItems = null, ovRev = -1, ovLoading = false, ovBuilt = false, ovToday = todayIso, ovDelArm = 0;
   const ovLS = (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } };
   const ovSetLS = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
-  const ovUi = { inl:null, upl:null, view: ['ded', 'etc'].includes(ovLS('ov-view', 'vr')) ? ovLS('ov-view', 'vr') : 'vr', editId:null, auto:false, doneAll:false };
+  const ovUi = { inl:null, upl:null, view: ['ded', 'etc'].includes(ovLS('ov-view', 'vr')) ? ovLS('ov-view', 'vr') : 'vr', editId:null, auto:false, doneAll:false, formOpen:false };
   const ovBlank = () => ({ sku:'', barcode:'', qty:'', name:'', vendor:'', comm:'', mail:'', date: ovForm?.date || ovToday, who: ovForm?.who || ovLS('ov-who', '') });
   let ovForm = null; ovForm = ovBlank();
   const ovDays = d => d ? Math.max(0, Math.round((Date.parse(ovToday) - Date.parse(d)) / 864e5)) : 0;
@@ -3892,7 +3933,7 @@ header.hd{padding-bottom:4px}
       el('option', { value:'', text:'고르세요' }), ...OV_WHO.map(n => el('option', { value:n, text:n })));
     const mailIn = el('input', { id:'ov-mail', class:'ret-in ov-mono', type:'date', oninput: e => { ovForm.mail = e.target.value; ovFillForm(); } });
     const mailToday = el('button', { type:'button', class:'ov-today', id:'ov-mail-today', onclick: () => { ovForm.mail = ovForm.mail === ovToday ? '' : ovToday; ovFillForm(); } }, '오늘 보냄');
-    const form = el('form', { class:'ret-sec ret-form', id:'ov-form', autocomplete:'off' },
+    const form = el('form', { class:'ret-sec ret-form', id:'ov-form', autocomplete:'off', hidden:true },
       el('div', { class:'ret-sec-head' }, el('h3', { id:'ov-form-title', text:'과매입 건 입력' }),
         el('p', { class:'ret-help', text:'Tab으로 다음 칸 · Enter로 추가 · * 필수' })),
       el('div', { class:'ret-grid ov-grid' },
@@ -3920,12 +3961,21 @@ header.hd{padding-bottom:4px}
       el('section', { class:'ret-sec ov-sec s3', id:'ov-s3' }));
   }
 
+  // 입력 칸은 평소에 접어 두고, 위의 버튼을 누를 때만 열어요 (회송과 같아요)
+  function ovOpenForm(open){
+    ovUi.formOpen = open;
+    if (!open && ovUi.editId) return ovEndEdit();
+    ovFillForm(); ovRenderTop();
+    if (open){ $('#ov-sku').focus({ preventScroll:true }); $('#ov-form').scrollIntoView({ behavior:'smooth', block:'nearest' }); }
+  }
+
   function ovFillForm(){
     for (const k of OV_FIELDS){ const n = $('#ov-' + k); if (n && document.activeElement !== n) n.value = ovForm[k] ?? ''; }
     const mt = $('#ov-mail-today'); mt.setAttribute('aria-pressed', ovForm.mail && ovForm.mail === ovToday ? 'true' : 'false');
     const vendors = [...new Set([...(ovItems || []).map(t => t.vendor), ...OV_PAST.map(p => p[3])].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
     $('#ov-vendors').replaceChildren(...vendors.map(v => el('option', { value: v })));
     const editing = !!ovUi.editId, it = editing && (ovItems || []).find(x => x.id === ovUi.editId);
+    $('#ov-form').hidden = !ovUi.formOpen && !editing;
     $('#ov-form').classList.toggle('editing', editing);
     $('#ov-form-title').textContent = editing ? '과매입 건 수정' : '과매입 건 입력';
     $('#ov-submit').textContent = editing ? '수정 저장' : '추가';
@@ -3991,7 +4041,7 @@ header.hd{padding-bottom:4px}
 
   function ovStartEdit(t){
     ovUi.editId = t.id; ovDelArm = 0;
-    ovForm = { sku:t.sku || '', barcode:t.barcode || '', qty: retNum(t.qty), name:t.name, vendor:t.vendor, comm:t.comm || '', mail:t.mail || '', date:t.date || ovToday, who:t.who || '' };
+    ovForm = { sku:t.sku || '', barcode:t.barcode || '', qty: retRaw(t.qty), name:t.name, vendor:t.vendor, comm:t.comm || '', mail:t.mail || '', date:t.date || ovToday, who:t.who || '' };
     ovUi.auto = false; $('#ov-found').hidden = true;
     renderOvers();
     $('#ov-form').scrollIntoView({ behavior:'smooth', block:'start' });
@@ -4354,7 +4404,7 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
   function ovQuick(e, t){
     const host = e.target.closest('.ov-rn .nm, .ov-rq, td.ov-c-nm, td.ov-c-q, td.ov-c-v, td.ov-c-sku'); if (!host) return;
     const k = host.matches('.ov-rq, td.ov-c-q') ? 'qty' : host.matches('td.ov-c-v') ? 'vendor' : host.matches('td.ov-c-sku') ? 'sku' : 'name';
-    qEdit(host, k === 'qty' ? retNum(t.qty) : t[k], { im: k === 'qty' ? 'decimal' : undefined, max: 150, label: k },
+    qEdit(host, k === 'qty' ? retRaw(t.qty) : t[k], { im: k === 'qty' ? 'decimal' : undefined, max: 150, label: k },
       v => {
         let val = v;
         if (k === 'qty'){ val = Number(v.replace(/,/g, '')); if (!(val > 0)){ toast('수량은 0보다 큰 숫자로 적어 주세요.'); return ovRerender(); } }
@@ -4369,7 +4419,7 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
   const OB_FIELDS = ['grp', 'ext', 'cdate', 'due', 'vendor', 'addr', 'phone', 'name', 'barcode', 'qty', 'box', 'tote', 'note'];
   const OB_KEEP = ['grp', 'ext', 'cdate', 'due', 'vendor', 'addr', 'phone'];   // 같은 그룹 상품을 이어 넣을 때 남겨 두는 칸
   let obItems = null, obRev = -1, obLoading = false, obBuilt = false, obToday = todayIso, obDelArm = 0;
-  const obUi = { editId:null, open:new Set(), doneAll:false, draft:null, delArm:0 };
+  const obUi = { formOpen:false, editId:null, open:new Set(), doneAll:false, draft:null, delArm:0 };
   const obBlank = () => Object.fromEntries(OB_FIELDS.map(k => [k, k === 'cdate' ? obToday : '']));
   let obForm = obBlank();
   const obDue = d => d ? Math.round((Date.parse(d) - Date.parse(obToday)) / 864e5) : null;
@@ -4409,10 +4459,9 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
       return el('div', { class:'ret-f ' + (o.cls || 'span2') }, el('label', { for:'ob-' + key, text: label }, o.note ? el('small', { text: o.note }) : null), inp);
     };
     const grp = (title, note, cls, ...kids) => el('fieldset', { class:'ob-grp' }, el('legend', {}, title, note ? el('small', { text: ' · ' + note }) : null), el('div', { class:'ret-grid ov-grid ' + cls }, ...kids));
-    const form = el('form', { class:'ret-sec ret-form', id:'ob-form', autocomplete:'off' },
+    const form = el('form', { class:'ret-sec ret-form', id:'ob-form', autocomplete:'off', hidden:true },
       el('div', { class:'ret-sec-head' }, el('h3', { id:'ob-form-title', text:'반출 건 입력' }),
-        el('p', { class:'ret-help', text:'빈 칸이 있어도 추가돼요 · 나중에 줄을 눌러 채울 수 있어요 · Tab으로 다음 칸' }),
-        el('button', { type:'button', class:'ret-btn sm', id:'ob-wms-btn', text:'WMS 붙여넣기', title:'WMS 화면에서 복사한 내용으로 칸 채우기', onclick: () => obWmsOpen() })),
+        el('p', { class:'ret-help', text:'빈 칸이 있어도 추가돼요 · 나중에 줄을 눌러 채울 수 있어요 · Tab으로 다음 칸' })),
       el('div', { class:'ob-wms', id:'ob-wms', hidden:true }),
       grp('반출 정보', '', 'ob-g4',
         f('grp', '반출그룹번호', { mono:true, max:40, im:'numeric', cls:'s1' }), f('ext', '외부반출번호', { mono:true, max:40, im:'numeric', cls:'s1' }),
@@ -4433,9 +4482,21 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     box.append(el('section', { class:'ret-sec ret-top', id:'ob-top' }), form, el('div', { class:'ob-list', id:'ob-list' }));
   }
 
+  // 입력 칸은 평소에 접어 두고, 위의 버튼을 누를 때만 열어요. mode 'wms' = WMS 붙여넣기까지 같이 열기
+  function obOpenForm(open, mode){
+    obUi.formOpen = open;
+    if (!open){ $('#ob-wms').hidden = true; if (obUi.editId) return obEndEdit(); }
+    obFillForm(); obRenderTop();
+    if (!open) return;
+    if (mode === 'wms'){ if ($('#ob-wms').hidden) obWmsOpen(); else $('#ob-wms-in')?.focus(); }
+    else $('#ob-grp').focus({ preventScroll:true });
+    $('#ob-form').scrollIntoView({ behavior:'smooth', block: mode === 'wms' ? 'start' : 'nearest' });
+  }
+
   function obFillForm(force){
     for (const k of OB_FIELDS){ const n = $('#ob-' + k); if (n && (force || document.activeElement !== n)) n.value = obForm[k] ?? ''; }
     const editing = !!obUi.editId;
+    $('#ob-form').hidden = !obUi.formOpen && !editing;
     $('#ob-form').classList.toggle('editing', editing);
     $('#ob-form-title').textContent = editing ? '반출 건 수정' : '반출 건 입력';
     $('#ob-submit').textContent = editing ? '수정 저장' : '추가';
@@ -4602,6 +4663,7 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
   function obWmsFill(){
     const i = obw.pick.size ? [...obw.pick][0] : 0, o = obw.items[i]; if (!o) return;
     if (obUi.editId) obUi.editId = null;
+    obUi.formOpen = true;
     obForm = { ...obBlank(), ...o };
     $('#ob-wms').hidden = true; renderOuts();
     $('#ob-form-msg').textContent = 'WMS 내용으로 채웠어요 · 확인하고 추가를 눌러 주세요';
@@ -5591,8 +5653,8 @@ td{padding:1.2mm;border-bottom:.2mm solid #ccc;vertical-align:middle}tr{break-in
     const G = bfGroups(), dup = G.filter(g => g.locs > 1);
     const free = dup.reduce((s, g) => s + g.locs - 1, 0);
     const stat = (label, val, on) => el('div', { class:'bf-st' + (on ? ' on' : '') }, el('small', { text: label }), el('b', { text: val }));
-    const sum = el('div', { class:'bf-sum' }, stat('합칠 묶음 (같은 상품 · 같은 유통기한)', `${dup.length}건`, true),
-      stat('옮길 로케이션', `${free}곳`), stat('전체', `${bfData.total}줄 · ${new Set(bfData.rows.map(r => r.bc || r.name)).size}종`));
+    const sum = el('div', { class:'bf-sum' }, stat('합칠 묶음 (같은 상품 · 같은 유통기한)', `${retNum(dup.length)}건`, true),
+      stat('옮길 로케이션', `${retNum(free)}곳`), stat('전체', `${retNum(bfData.total)}줄 · ${retNum(new Set(bfData.rows.map(r => r.bc || r.name)).size)}종`));
     const V = bfVisible(G);
     const search = el('input', { type:'search', class:'bf-find', placeholder:'바코드 · 상품명 · 로케이션 찾기', 'aria-label':'찾기', autocomplete:'off' });
     search.value = bfUi.q;
@@ -5621,7 +5683,7 @@ td{padding:1.2mm;border-bottom:.2mm solid #ccc;vertical-align:middle}tr{break-in
       el('button', { type:'button', class:'ret-btn sm', onclick: bfScan }, '다음 찍기'),
       el('button', { type:'button', class:'ret-btn sm ghost', 'aria-label':'찾기 지우기', onclick: clearScan }, '✕')) : null;
     if (bfUi.scan && hitG && hitG.locs > 1 && bfUi.pick !== hitG.key) bfUi.pick = hitG.key;
-    sec.append(sum, bar, ...(scanBox ? [scanBox] : []), el('div', { class:'bf-split' }, fpView(), el('div', { class:'bf-side' }, el('div', { class:'bf-side-h', text: `목록 · ${V.length}종` }), list)));
+    sec.append(sum, bar, ...(scanBox ? [scanBox] : []), el('div', { class:'bf-split' }, fpView(), el('div', { class:'bf-side' }, el('div', { class:'bf-side-h', text: `목록 · ${retNum(V.length)}종` }), list)));
     // 고른 상품 카드가 목록에 보이게
     requestAnimationFrame(() => { const on = box.querySelector('.bf-list .bf-g.on'), L = box.querySelector('.bf-list'); if (on && L){ const a = L.getBoundingClientRect(), b = on.getBoundingClientRect(); if (b.top < a.top || b.bottom > a.bottom) L.scrollTop += b.top - a.top - 8; } });
     box.replaceChildren(sec);
@@ -5999,10 +6061,10 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     const total = segs.reduce((a, x) => a + x.n, 0);
     const on = segs.filter(x => x.n);
     return el('div', { class:'ist-chart' },
-      el('div', { class:'ist-chart-h' }, el('span', { text: title }), el('span', { text: `${total}건` })),
+      el('div', { class:'ist-chart-h' }, el('span', { text: title }), el('span', { text: `${retNum(total)}건` })),
       el('div', { class:'ist-bar', role:'img', 'aria-label': title + ' ' + segs.map(x => `${x.label} ${x.n}건`).join(', ') },
         ...(on.length ? on.map(x => el('i', { style:`flex-grow:${x.n};background:${x.c}`, title:`${x.label} ${x.n}건` })) : [])),
-      el('div', { class:'ist-leg' }, ...segs.map(x => el('span', { style:`--c:${x.c}` }, x.label + ' ', el('b', { text: String(x.n) })))));
+      el('div', { class:'ist-leg' }, ...segs.map(x => el('span', { style:`--c:${x.c}` }, x.label + ' ', el('b', { text: retNum(x.n) })))));
   }
   // 대기 기간: 0~2일 · 3~6일 · 7~13일 · 14일 이상
   const istAge = days => [
@@ -6017,15 +6079,17 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     const late = wait.filter(t => istDays(t.date) >= 7);
     const by = m => wait.filter(t => (t.method || '') === m);
     const vr = by('vr'), ded = by('ded'), etc = wait.filter(t => !['vr', 'ded'].includes(t.method || ''));
-    const sum = list => `${Math.round(list.reduce((a, t) => a + (+t.qty || 0), 0) * 100) / 100}개`;
+    const sum = list => `${retNum(list.reduce((a, t) => a + (+t.qty || 0), 0))}개`;
     sec.replaceChildren(
-      istStat('가상반출 대기', `${vr.length}건`, sum(vr)),
-      istStat('차감매입 대기', `${ded.length}건`, sum(ded)),
-      ...(etc.length ? [istStat('과매입 처리전', `${etc.length}건`, sum(etc))] : []),
-      istStat('7일 넘게 대기', `${late.length}건`, '', late.length ? 'late' : ''),
+      istStat('가상반출 대기', `${retNum(vr.length)}건`, sum(vr)),
+      istStat('차감매입 대기', `${retNum(ded.length)}건`, sum(ded)),
+      ...(etc.length ? [istStat('과매입 처리전', `${retNum(etc.length)}건`, sum(etc))] : []),
+      istStat('7일 넘게 대기', `${retNum(late.length)}건`, '', late.length ? 'late' : ''),
       el('div', { class:'ist-charts' },
         istBar('처리 방법별 대기', [{ label:'가상반출', n: vr.length, c: IST_C[1] }, { label:'차감매입', n: ded.length, c: IST_C[0] }, { label:'과매입 처리전', n: etc.length, c: 'var(--muted)' }]),
-        istBar('대기 기간 (생성일부터)', istAge(wait.map(t => istDays(t.date))))));
+        istBar('대기 기간 (생성일부터)', istAge(wait.map(t => istDays(t.date))))),
+      el('div', { class:'ret-top-btns' },
+        el('button', { type:'button', class:'ret-btn solid ret-add', 'aria-expanded': ovUi.formOpen ? 'true' : 'false', 'aria-controls':'ov-form', onclick: () => ovOpenForm(!ovUi.formOpen) }, ovUi.formOpen ? '입력 닫기' : '+ 과매입 입력')));
   }
   function obRenderTop(){
     const sec = $('#ob-top'); if (!sec || !obItems) return;
@@ -6034,25 +6098,28 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     const open = [...groups.values()].filter(g => g.stage < 4);
     const over = open.filter(g => g.due && g.due < todayIso), dueToday = open.filter(g => g.due === todayIso);
     sec.replaceChildren(
-      istStat('반출 진행 중', `${open.length}건`, `상품 ${open.reduce((a, g) => a + g.n, 0)}개`),
-      istStat('기한 지남', `${over.length}건`, '', over.length ? 'late' : ''),
-      istStat('오늘 기한', `${dueToday.length}건`, '', dueToday.length ? 'late' : ''),
+      istStat('반출 진행 중', `${retNum(open.length)}건`, `상품 ${retNum(open.reduce((a, g) => a + g.n, 0))}개`),
+      istStat('기한 지남', `${retNum(over.length)}건`, '', over.length ? 'late' : ''),
+      istStat('오늘 기한', `${retNum(dueToday.length)}건`, '', dueToday.length ? 'late' : ''),
       istStat('오늘 생성', `${[...groups.values()].filter(g => g.cdate === todayIso).length}건`, ''),
       el('div', { class:'ist-charts' },
         istBar('진행 단계', [{ label:'생성', n: open.filter(g => g.stage === 1).length, c: IST_C[0] }, { label:'포장', n: open.filter(g => g.stage === 2).length, c: IST_C[1] }, { label:'택배접수', n: open.filter(g => g.stage === 3).length, c: '#1B3F7A' }]),
         istBar('반출 기한', [
           { label:'지남', n: over.length, c: IST_C[3] }, { label:'오늘', n: dueToday.length, c: IST_C[2] },
           { label:'3일 안', n: open.filter(g => g.due > todayIso && (Date.parse(g.due) - Date.parse(todayIso)) / 864e5 <= 3).length, c: IST_C[1] },
-          { label:'여유 · 기한 없음', n: open.filter(g => !g.due || (Date.parse(g.due) - Date.parse(todayIso)) / 864e5 > 3).length, c: IST_C[0] }])));
+          { label:'여유 · 기한 없음', n: open.filter(g => !g.due || (Date.parse(g.due) - Date.parse(todayIso)) / 864e5 > 3).length, c: IST_C[0] }])),
+      el('div', { class:'ret-top-btns' },
+        el('button', { type:'button', class:'ret-btn', title:'WMS 화면에서 복사한 내용으로 칸 채우기', onclick: () => obOpenForm(true, 'wms') }, ic('clip'), 'WMS 붙여넣기'),
+        el('button', { type:'button', class:'ret-btn solid ret-add', 'aria-expanded': obUi.formOpen ? 'true' : 'false', 'aria-controls':'ob-form', onclick: () => obOpenForm(!obUi.formOpen) }, obUi.formOpen ? '입력 닫기' : '+ 반출 입력')));
   }
   function istCounts(){
     ovRenderTop(); obRenderTop();
     const r = retItems ? retItems.filter(t => t.status !== 'done').length : null;
     const o = ovItems ? ovItems.filter(t => t.status !== 'done').length : null;
-    $('#istCntRet').textContent = r == null ? '' : '대기 ' + r;
-    $('#istCntOver').textContent = o == null ? '' : '대기 ' + o;
+    $('#istCntRet').textContent = r == null ? '' : retNum(r); $('#istCntRet').parentNode.hidden = r == null;
+    $('#istCntOver').textContent = o == null ? '' : retNum(o); $('#istCntOver').parentNode.hidden = o == null;
     const g = obItems ? new Set(obItems.filter(t => (t.stage || 1) < 4).map(t => obKey(t))).size : null;
-    $('#istCntOut').textContent = g == null ? '' : '진행 ' + g;
+    $('#istCntOut').textContent = g == null ? '' : retNum(g); $('#istCntOut').parentNode.hidden = g == null;
     istAlert();
   }
   // 알림 배지: 회송 7일 넘게 대기 + 반출 기한 지남 (IST 화면 맨 위 숫자 칸과 같은 기준)
@@ -6071,8 +6138,8 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     b.closest('button').title = n ? '확인할 IST 건: ' + parts.join(', ') : '';
     b.setAttribute('aria-label', n ? parts.join(', ') : '');
     const lr = $('#istLateRet'), lo = $('#istLateOut');
-    lr.hidden = !retLate; lr.textContent = `${IST_LATE_DAYS}일+ ${retLate}`; lr.title = `${IST_LATE_DAYS}일 넘게 대기 ${retLate}건`;
-    lo.hidden = !obOver; lo.textContent = `지남 ${obOver}`; lo.title = `반출 기한 지남 ${obOver}건`;
+    lr.hidden = !retLate; lr.replaceChildren(el('span', { class:'w', text:`${IST_LATE_DAYS}일+ ` }), retNum(retLate)); lr.setAttribute('aria-label', `${IST_LATE_DAYS}일 넘게 대기 ${retLate}건`); lr.title = `${IST_LATE_DAYS}일 넘게 대기 ${retLate}건`;
+    lo.hidden = !obOver; lo.replaceChildren(el('span', { class:'w', text:'지남 ' }), retNum(obOver)); lo.setAttribute('aria-label', `반출 기한 지남 ${obOver}건`); lo.title = `반출 기한 지남 ${obOver}건`;
   }
   function enterEdit(){ askEdit = false; editMode = true; render(); const el = $('#add-day'); if (el) el.focus(); }
   $('#editToggle').onclick = () => {
