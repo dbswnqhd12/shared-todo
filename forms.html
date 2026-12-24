@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>표준화양식 · GWJ3 IB</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style id="pageStyle"></style>
+<style>
+/* 사이트와 같은 색 (주색 #2563EB) — SOP 페이지와 같은 틀 */
+:root{--bg:#F1F4F9;--paper:#fff;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:#E8EDF3;--tone:#F6F8FB;--tone-2:#EDF1F6;--accent:#2563EB;--accent-soft:#EFF4FF;
+  --ok:#16A34A;--warn:#D97706;--bad:#DC2626;--ok-soft:#ECFDF3;--warn-soft:#FFF7E8;--bad-soft:#FEF0F0;
+  --sh-1:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.05);--sh-2:0 4px 8px rgba(16,24,40,.06),0 16px 40px rgba(16,24,40,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1120;--paper:#111A2C;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:#1E293B;--tone:#151F33;--tone-2:#1B263C;--accent:#60A5FA;--accent-soft:#16233F;
+  --ok:#4ADE80;--warn:#FBBF24;--bad:#F87171;--ok-soft:#0E2A1B;--warn-soft:#2D2210;--bad-soft:#2E1517;--sh-1:0 1px 2px rgba(0,0,0,.4);--sh-2:0 16px 40px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}
+.top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.top .sp{flex:1}
+.who{font-size:13px;color:var(--muted);margin-right:6px}
+.link{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:10px;padding:8px 10px;font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none}
+.link:hover{background:var(--tone-2);color:var(--ink)}
+.link svg{width:16px;height:16px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--accent);color:#fff;border-radius:10px;padding:9px 16px;font-size:14px;font-weight:600}
+.btn:hover{filter:brightness(.94)}
+.btn.ghost{background:var(--tone-2);color:var(--ink)}
+.btn.danger{background:var(--bad-soft);color:var(--bad)}
+.btn svg{width:16px;height:16px}
+.ro{font-size:13px;color:var(--muted);margin:-8px 0 14px}
+.card{background:var(--paper);border-radius:16px;box-shadow:var(--sh-1);overflow:hidden}
+.tabs{display:flex;gap:24px;padding:0 22px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:16px 0 14px;font-size:15px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:8px}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.cnt{font-size:12px;font-weight:600;background:var(--tone-2);color:var(--muted);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.pill b{margin-left:4px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pill:hover{background:var(--tone)}
+.pill[aria-pressed=true],.pill[aria-pressed=true] b{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.search{margin-left:auto;flex:0 1 280px;min-width:180px;display:flex;align-items:center;gap:8px;background:var(--tone);border:1px solid transparent;border-radius:10px;padding:0 12px}
+.search:focus-within{border-color:var(--accent);background:var(--paper)}
+.search input{flex:1;border:0;background:none;padding:8px 0;outline:none;min-width:0;font-size:14px}
+.search svg{width:16px;height:16px;color:var(--muted)}
+.empty{padding:48px 16px;text-align:center;color:var(--muted);font-size:14px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.err{color:var(--bad);font-size:13px;min-height:1.2em;margin:-6px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;box-shadow:var(--sh-2);z-index:20}
+.gate{max-width:380px;margin:12vh auto 0;background:var(--paper);border-radius:16px;box-shadow:var(--sh-1);padding:26px;display:flex;flex-direction:column;gap:10px}
+.gate h2{margin:0;font-size:21px}.gate p{margin:0;color:var(--muted);font-size:14px}
+.gate input{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+/* 표지 한 장 — PPT 크기(pt)를 그대로 써요. --s = 글자 크기(pt), --k = 칸을 넘칠 때 줄이는 비율, 1pt = 표지 너비의 1/714 */
+.sg{container-type:inline-size;aspect-ratio:281/193;width:100%;background:#fff;color:#000;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","IBM Plex Sans KR",sans-serif;font-weight:700;line-height:1.2;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;display:flex;overflow:hidden}
+.sg .fr{flex:1;min-width:0;display:flex;flex-direction:column;border:.28cqw solid #000;outline:.14cqw solid #000;outline-offset:-1cqw;padding:.86cqw}
+.sg.nf .fr{border-color:transparent;outline:0}
+.sg .hc{height:30%;flex:none;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.sg .bc{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.sg.nf .hc,.sg.nf .bc{border:0}
+.sg .arw{flex:none;height:34%;margin:1cqw 3cqw 0;display:block;width:auto;stroke:none;fill:#FF0000}
+.sg .pic{flex:1;min-height:0;width:100%;object-fit:contain;padding:1cqw}
+.sg .tw{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.sg .pic+.tw{flex:0 0 30%}
+.sg .tx{padding:0 1cqw;text-align:center;white-space:pre-wrap;word-break:keep-all;outline:0;min-height:1em;flex:none}
+.sg .hc .tx{white-space:pre}
+.sg .tx.l{text-align:left;padding-left:4cqw}
+.sg .tx,.sg .tx span,.sg .tx font{font-size:calc(var(--s)*var(--k,1)*.14cqw)}
+.sg .tx div{min-height:1.2em}
+/* 목록 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;padding:20px 22px 26px}
+.fm{position:relative}
+.fm>a{display:block;color:inherit;text-decoration:none;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--line),var(--sh-1);transition:box-shadow .15s}
+.fm>a:hover{box-shadow:0 0 0 2px var(--accent)}
+.fm.on>a{box-shadow:0 0 0 3px var(--accent)}
+.fm .sg{pointer-events:none}
+.fm label{display:flex;align-items:center;gap:8px;padding:8px 2px 0;font-size:13.5px;color:var(--ink-2);cursor:pointer}
+.fm label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:none;margin:0}
+.pbar{position:sticky;bottom:14px;z-index:5;margin:16px auto 0;width:fit-content;max-width:100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--paper);box-shadow:var(--sh-2);border-radius:14px;padding:10px 14px;font-size:14px}
+.sel{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--ink)}
+/* 고치기 */
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.stage{padding:20px}
+.stage .sg{box-shadow:0 0 0 1px var(--line);cursor:text}
+.stage .hc,.stage .tw{cursor:text}
+.stage .sg.p1 .fr:nth-child(2){opacity:.45;pointer-events:none}
+.stage .tx:focus{box-shadow:0 0 0 2px var(--accent)}
+.tip{margin:12px 2px 0;font-size:13.5px;color:var(--muted)}
+.side{padding:18px;display:flex;flex-direction:column;gap:18px}
+.side h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--muted)}
+.rowx{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sw{width:32px;height:32px;border-radius:8px;border:1px solid rgba(100,116,139,.45);padding:0}
+.sw[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
+.tb{border:1px solid var(--line);background:var(--paper);border-radius:8px;min-width:40px;height:36px;padding:0 12px;font-size:14px;font-weight:500}
+.tb:hover{background:var(--tone-2)}
+.tb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.acts{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.back{margin-bottom:14px}
+/* 불러오기 창 */
+dialog{border:0;border-radius:18px;padding:22px 24px;background:var(--paper);color:var(--ink);box-shadow:var(--sh-2);width:min(440px,calc(100vw - 24px))}
+dialog::backdrop{background:rgba(15,23,42,.45)}
+dialog h2{margin:0 0 8px;font-size:18px}dialog p{margin:0 0 8px;font-size:14.5px;color:var(--ink-2)}
+dialog .rowx{justify-content:flex-end;margin-top:18px}
+/* 인쇄할 종이: 화면 밖에 그려 두고 글자 크기를 맞춘 뒤 인쇄해요 */
+#sheet{position:absolute;left:-9999px;top:0;width:800px;visibility:hidden}
+@media (max-width:860px){main{padding:18px 12px 48px}.ed{grid-template-columns:minmax(0,1fr)}.stage{padding:10px}.search{margin-left:0;flex:1 1 100%}.tools{padding:12px 14px}.grid{grid-template-columns:1fr 1fr;gap:12px;padding:14px}.top h1{font-size:21px}}
+@media print{
+  html,body{background:#fff;margin:0;padding:0}
+  #app,#gate,.toast,dialog{display:none!important}
+  #sheet{position:static;visibility:visible;width:auto}
+  #sheet .pg{break-after:page;break-inside:avoid;display:flex;flex-wrap:wrap;gap:4mm;align-content:flex-start}
+  #sheet .pg:last-child{break-after:auto}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+
+<section class="gate" id="gate" hidden aria-label="로그인">
+  <h2>표준화양식</h2>
+  <p>사이트와 같은 아이디로 로그인하세요.</p>
+  <form id="gateForm" style="display:contents" autocomplete="off">
+    <input id="gateId" placeholder="아이디 (없으면 비우고 공용 비밀번호)" autocapitalize="off" spellcheck="false" aria-label="아이디">
+    <input id="gatePw" type="password" placeholder="비밀번호" aria-label="비밀번호">
+    <button class="btn" type="submit">로그인</button>
+  </form>
+  <p class="err" id="gateErr" role="alert"></p>
+</section>
+
+<main id="app" hidden>
+  <div class="top">
+    <h1>표준화양식</h1>
+    <span class="sp"></span>
+    <span class="who" id="who"></span>
+    <a class="link" href="/" title="메인으로"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span>메인으로</span></a>
+    <button class="btn ghost" id="impBtn" type="button" hidden>PPT 불러오기</button>
+    <button class="btn" id="addBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>새 양식</button>
+    <input type="file" id="ppt" hidden accept=".pptx">
+  </div>
+  <p class="ro" id="ro" hidden>보기 전용이에요. 글자를 고쳐서 인쇄할 수는 있지만 저장은 되지 않아요.</p>
+
+  <div id="listWrap">
+    <section class="card">
+      <div class="tools">
+        <div class="pills" id="cats" role="group" aria-label="제목으로 골라 보기"></div>
+        <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="q" type="search" placeholder="글자로 찾기 (예: 회송)" aria-label="글자로 찾기"></label>
+      </div>
+      <div id="list"></div>
+    </section>
+    <div class="pbar" id="pbar" hidden>
+      <b id="pCnt"></b>
+      <button class="link" type="button" id="pNone">선택 풀기</button>
+      <select class="sel paper" aria-label="종이"></select>
+      <button class="btn" type="button" id="pGo">인쇄하기</button>
+    </div>
+  </div>
+
+  <div id="edWrap" hidden>
+    <button class="link back" type="button" id="back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>목록으로</button>
+    <div class="ed">
+      <section class="card stage"><div id="stage"></div><p class="tip">표지의 글자를 눌러 바로 고치세요. 일부만 바꾸려면 그 글자를 끌어서 선택한 뒤 색이나 크기를 누르세요.</p></section>
+      <aside class="card side">
+        <div><h3>글자 색</h3><div class="rowx" id="tCol"></div></div>
+        <div><h3>글자 크기 · 모양</h3><div class="rowx"><button class="tb" type="button" data-sz="0.9" aria-label="글자 작게">가 −</button><button class="tb" type="button" data-sz="1.1" aria-label="글자 크게">가 +</button><button class="tb" type="button" id="bold">굵게</button><button class="tb" type="button" id="left">왼쪽 맞춤</button></div></div>
+        <div><h3>제목 칸 바탕</h3><div class="rowx" id="hCol"></div></div>
+        <div><h3>아래 칸 바탕</h3><div class="rowx" id="bCol"></div></div>
+        <div><h3>화살표</h3><div class="rowx" id="arw"><button class="tb" type="button" data-ar="">없음</button><button class="tb" type="button" data-ar="l">← 왼쪽</button><button class="tb" type="button" data-ar="r">오른쪽 →</button></div></div>
+        <div><h3>사진 · 틀</h3><div class="rowx"><button class="tb" type="button" id="picBtn"></button><button class="tb" type="button" id="nf">테두리</button><button class="tb" type="button" id="dup">좌우 2장</button><input type="file" id="pic" accept="image/*" hidden></div></div>
+        <div class="acts">
+          <button class="btn" type="button" id="save">저장</button>
+          <button class="btn ghost" type="button" id="saveAs">새 양식으로 저장</button>
+          <div class="rowx"><select class="sel paper" aria-label="종이" style="flex:1"></select><button class="btn ghost" type="button" id="print">인쇄하기</button></div>
+          <button class="btn danger" type="button" id="del">삭제</button>
+          <p class="err" id="eErr" role="alert"></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<dialog id="dImp" aria-labelledby="iT"><h2 id="iT">PPT 불러오기</h2><p id="iMsg"></p><p class="err" id="iErr" role="alert"></p>
+  <div class="rowx"><button class="btn ghost" type="button" id="iNo">취소</button><button class="btn ghost" type="button" id="iAll"></button><button class="btn" type="button" id="iGo"></button></div></dialog>
+<div id="sheet" aria-hidden="true"></div>
+
+<script src="/forms-pptx.js"></script>
+<script src="/forms.js"></script>
+</body></html>
