@@ -1,0 +1,121 @@
+/* 시안 비교용 (임시) — 토스(t) · Linear(l) · Notion(n). 무신사(m)는 기본 모양 그대로 */
+.look-pick{display:none}
+@media screen{
+  .look-pick{position:fixed;left:14px;bottom:14px;z-index:90;display:flex;gap:2px;background:#222;border-radius:10px;padding:4px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .look-pick button{border:0;background:transparent;color:#ccc;border-radius:7px;padding:6px 9px;font:600 12px/1.3 "Pretendard Variable",sans-serif;cursor:pointer;min-height:0}
+  .look-pick button[aria-pressed=true]{background:#fff;color:#111}
+
+  /* ---------- 색 ---------- */
+  html.look-t:root:root:root{--bg:#F2F4F6;--paper:#FFFFFF;--card:#FFFFFF;--ink:#191F28;--ink-2:#333D4B;--muted:#6B7684;--mute:#6B7684;--line:#E5E8EB;--line-2:#D1D6DB;--tone:#F2F4F6;--tone-2:#E5E8EB;
+    --accent:#1B64DA;--accent-soft:#E8F3FF;--on-accent:#FFFFFF;--focus:#3182F6;--high:#E42939;--high-soft:#FFEEEE;--r:10px;--r-card:20px;--r-ctl:12px;--bar:#FFFFFF;--bar-ink:#191F28;--bar-mute:#4E5968}
+  html.look-l:root:root:root{--bg:#FFFFFF;--paper:#FFFFFF;--card:#FFFFFF;--ink:#23252A;--ink-2:#3C4149;--muted:#62666D;--mute:#62666D;--line:#E9E8EA;--line-2:#D9D9DE;--tone:#F6F6F8;--tone-2:#ECECF0;
+    --accent:#5E6AD2;--accent-soft:#EEEFFB;--on-accent:#FFFFFF;--focus:#5E6AD2;--high:#D03A3A;--high-soft:#FCEBEB;--r:6px;--r-card:8px;--r-ctl:6px;--bar:#FFFFFF;--bar-ink:#23252A;--bar-mute:#62666D;--rail:#F4F4F6}
+  html.look-n:root:root:root{--bg:#FFFFFF;--paper:#FFFFFF;--card:#FFFFFF;--ink:#37352F;--ink-2:#4A4843;--muted:#73726E;--mute:#73726E;--line:#E9E9E7;--line-2:#DDDDDA;--tone:#F7F7F5;--tone-2:#EFEFED;
+    --accent:#1F73C9;--accent-soft:#E7F1FA;--on-accent:#FFFFFF;--focus:#2383E2;--high:#C4392F;--high-soft:#FBE9E7;--r:4px;--r-card:4px;--r-ctl:5px;--bar:#FFFFFF;--bar-ink:#37352F;--bar-mute:#73726E;--rail:#F7F7F5}
+}
+@media screen and (prefers-color-scheme:dark){
+  html.look-t.dk:root:root:root{--bg:#101013;--paper:#1C1C20;--card:#1C1C20;--ink:#F2F4F6;--ink-2:#D1D6DB;--muted:#9EA7B3;--mute:#9EA7B3;--line:#2C2C35;--line-2:#3C3C47;--tone:#26262C;--tone-2:#32323B;
+    --accent:#64A8FF;--accent-soft:#202C4D;--on-accent:#0B1526;--high:#FF6B76;--high-soft:#3C2020;--bar:#1C1C20;--bar-ink:#F2F4F6;--bar-mute:#B0B8C1}
+  html.look-l.dk:root:root:root{--bg:#121316;--paper:#121316;--card:#121316;--ink:#F0F1F3;--ink-2:#D0D3D8;--muted:#979BA3;--mute:#979BA3;--line:#25272C;--line-2:#363942;--tone:#1B1D21;--tone-2:#26282E;
+    --accent:#8E97F0;--accent-soft:#23264A;--on-accent:#0E0F1C;--high:#F47C7C;--high-soft:#3A2020;--bar:#121316;--bar-ink:#F0F1F3;--bar-mute:#979BA3;--rail:#090A0B}
+  html.look-n.dk:root:root:root{--bg:#191919;--paper:#191919;--card:#191919;--ink:#EDEDEC;--ink-2:#CFCFCD;--muted:#9B9B99;--mute:#9B9B99;--line:#2E2E2E;--line-2:#404040;--tone:#222222;--tone-2:#2C2C2C;
+    --accent:#5AA7EC;--accent-soft:#1D2F40;--on-accent:#0C1722;--high:#EB7D74;--high-soft:#3B2422;--bar:#191919;--bar-ink:#EDEDEC;--bar-mute:#9B9B99;--rail:#202020}
+}
+@media screen{
+  /* ---------- 셋 모두: 흰 상단바 ---------- */
+  html:is(.look-t,.look-l,.look-n) .acct-btn .av{background:var(--accent);color:var(--on-accent)}
+  html:is(.look-t,.look-l,.look-n) header.hd :focus-visible{outline-color:var(--focus)!important}
+  html:is(.look-t,.look-l,.look-n) header.hd .sync:not(.err){color:var(--muted)}
+  html:is(.look-t,.look-l,.look-n) header.hd .sync:not(.err):not(.busy) i{background:#1FA463}
+  html:is(.look-t,.look-l,.look-n) header.hd .sync.err{color:var(--high)}
+  html:is(.look-t,.look-l,.look-n) .hd-tools-list{border-top-color:var(--line)}
+  html:is(.look-t,.look-l,.look-n) .hd-tools-list .hd-tool svg{color:var(--muted)}
+  html:is(.look-l,.look-n) .hd h1{font-weight:700}
+
+  /* ---------- 토스: 회색 바탕 위 흰 카드, 큰 숫자, 파란 버튼 ---------- */
+  html.look-t :is(.cal,.shift,form.add,ul.todos,.lock,.edit-lock,.ho-sec,.ret-sec,.ov-g,.ov-today,.ov-f,.ob-grp,.pp-card,.pr-tt,.pr-ct,.card){background:var(--paper);border-color:transparent!important;box-shadow:none}
+  html.look-t :is(.ret-groups,.ob-items,.pp-scroll,.bf-g,.ret-map){border-color:var(--line)!important}
+  html.look-t .cal{padding:26px;border-radius:var(--r-card)}
+  html.look-t :is(.ho-sec,.ret-sec){padding:26px}
+  html.look-t .card{border-radius:20px}
+  html.look-t .day{border-radius:12px}
+  html.look-t .day.sel{background:var(--accent-soft);border-color:var(--accent)}
+  html.look-t :is(.cal-title,.dayhead h2){font-size:26px}
+  html.look-t :is(.ghost,.ho-chip,.ret-chip,.ov-fchip,.ov-more,.cal-nav button,.ob-chips button):not(.on):not([aria-pressed=true]){background:var(--tone);border-color:transparent!important;color:var(--ink-2);font-weight:600}
+  html.look-t .dayhead .ghost:not([aria-pressed=true]){background:var(--tone-2)!important}
+  html.look-t :is(.ret-chip.on,.ho-chip.on){background:var(--accent-soft);color:var(--accent);border-color:transparent!important}
+  html.look-t :is(.ret-stat,.bf-st,.pr-kpi){border-radius:16px;padding:16px 18px}
+  html.look-t .ret-stat b{font-size:24px;letter-spacing:-.03em}
+  html.look-t :is(.btn,.ret-btn.solid){border-radius:12px}
+  html.look-t .seg-badge{border-radius:999px}
+
+  /* ---------- Linear: 촘촘한 목록, 가는 선 ---------- */
+  html.look-l body{font-size:14px}
+  html.look-l :is(.cal-title,.dayhead h2){font-size:18px;font-weight:600;letter-spacing:-.015em}
+  html.look-l :is(.section-label,.shift-toggle .shift-name){font-size:14px;font-weight:600}
+  html.look-l h1{font-weight:600!important}
+  html.look-l :is(.cal-nav button,.ghost,.btn,.ret-btn,.ret-chip){font-size:13px;font-weight:500}
+  html.look-l :is(.ret-chip.on,.ho-chip.on){background:var(--accent-soft);color:var(--accent);border-color:transparent!important}
+  html.look-l .cal-grid{gap:0}
+  html.look-l .day{background:transparent;border-radius:0;border:0;box-shadow:0 0 0 .5px var(--line-2)}
+  html.look-l .day:hover{background:var(--tone)}
+  html.look-l .day.sel{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  html.look-l :is(.shift,.ret-sec,.ho-sec){box-shadow:0 1px 1px rgba(0,0,0,.02)}
+  html.look-l :is(.ret-stat,.bf-st,.pr-kpi):not(.late):not(.on){background:var(--paper);border:1px solid var(--line)!important}
+
+  /* ---------- Notion: 카드 없이 문서처럼 ---------- */
+  html.look-n :is(.cal-title,.dayhead h2){font-size:30px;font-weight:700;letter-spacing:-.02em}
+  html.look-n :is(.ho-sec,.ret-sec,.shift,.pr-tt,.pr-ct,ul.todos){border-width:1px 0 0!important;border-radius:0;padding-left:0;padding-right:0}
+  html.look-n .shift-toggle{padding-left:0;padding-right:0}
+  html.look-n :is(.ghost,.cal-nav button,.ret-btn.ghost):not([aria-pressed=true]){border-color:transparent!important;font-weight:500}
+  html.look-n :is(.ghost,.cal-nav button):not([aria-pressed=true]):hover{background:var(--tone-2)}
+  html.look-n :is(.btn,.ret-btn.solid){font-weight:600}
+  html.look-n :is(.ret-chip.on,.ho-chip.on){background:var(--accent-soft);color:var(--accent);border-color:transparent!important}
+  html.look-n .cal-grid{gap:0}
+  html.look-n .day{background:transparent;border-radius:0;border:0;box-shadow:0 0 0 .5px var(--line-2)}
+  html.look-n .day:hover{background:var(--tone)}
+  html.look-n .day.sel{background:var(--tone);box-shadow:0 0 0 .5px var(--line-2)}
+  html.look-n .day.today .num{background:#D44C47;color:#fff;border-radius:999px}
+  html.look-n :is(.ret-stat,.bf-st,.pr-kpi):not(.late):not(.on){background:var(--tone)}
+  html.look-n .card{border-radius:6px}
+}
+@media screen and (min-width:761px){
+  html.look-t body .seg{gap:4px;background:var(--bar);border-image:linear-gradient(var(--bar) calc(100% - 1px),var(--line) 0) fill 0/0/0 100vw!important}
+  html.look-t body .seg button{padding:0 14px!important;min-height:40px!important;margin:4px 0 12px;border-radius:10px!important;font-size:16px!important}
+  html.look-t body .seg button:first-of-type{margin-left:-14px}
+  html.look-t body .seg button:hover{background:var(--tone)!important}
+  html.look-t body .seg button[aria-pressed=true]{background:var(--accent-soft)!important;color:var(--accent)!important}
+  html.look-t body .seg button[aria-pressed=true]::after{display:none}
+  html:is(.look-l,.look-n) .hd-tools-list .hd-tool{font-size:13px;font-weight:500}
+}
+/* Linear · Notion: 1100px 이상에서는 왼쪽 메뉴 */
+@media screen and (min-width:1100px){
+  html.side body:has(.seg){padding-left:244px}
+  html.side body .seg{position:fixed;left:0;top:0;bottom:0;width:220px;height:100dvh;box-sizing:border-box;flex-direction:column;align-items:stretch;gap:2px;margin:0;padding:18px 10px 70px;background:var(--rail);border-image:none!important;overflow-y:auto}
+  html.side body .seg::before{content:"GWJ3 IB";font-weight:700;font-size:17px;letter-spacing:-.02em;color:var(--ink);padding:0 10px 16px}
+  html.side body .seg button,html.side body .seg button:hover,html.side body .seg button[aria-pressed=true]{min-height:34px;padding:0 10px;gap:10px;border-radius:var(--r);font-size:14px;font-weight:500;color:var(--ink-2)}
+  html.side body .seg button:hover{background:var(--tone-2)}
+  html.side body .seg button[aria-pressed=true]{background:var(--tone-2);color:var(--ink);font-weight:600}
+  html.side body .seg button[aria-pressed=true]::after{display:none}
+  html.side body .seg .seg-ic{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;color:var(--muted)}
+  html.side body .seg button[aria-pressed=true] .seg-ic{color:var(--accent)}
+  html.side body .seg .seg-badge{margin-left:auto}
+  html.side header.hd{border-image:none;min-height:48px;border-bottom:1px solid var(--line)}
+  html.side .hd h1,html.side .hd-day{display:none}
+  html.side .hd .date{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+  html.side :is(.pr-list,.pr-detail){top:10px}
+  html.side .offbar{top:8px}
+  html.side,html.side body{scroll-padding-top:12px}
+  html.side #sop iframe{height:calc(100dvh - 90px)}
+  /* Linear: 회색 틀 안에 흰 화면 한 장 */
+  html.look-l body:has(.seg){background:var(--rail);padding:8px 8px 8px 220px}
+  html.look-l #app:has(> .seg){max-width:none;min-height:calc(100dvh - 16px);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:0 28px 64px;gap:22px}
+  /* Notion: 가운데 넓은 여백, 위쪽 줄 선 없음 */
+  html.look-n #app:has(> .seg){max-width:1080px;gap:32px}
+  html.look-n header.hd{border-bottom:0}
+}
+@media screen and (max-width:760px){
+  body:has(.seg) .look-pick{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  html.look-n :is(.cal-title,.dayhead h2){font-size:24px}
+  html.look-t :is(.cal,.ho-sec,.ret-sec){padding:18px 14px}
+}

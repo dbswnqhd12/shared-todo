@@ -10,7 +10,7 @@
   body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em}
   h1{font-weight:800!important}
   .card{border:1px solid var(--line)}
-  .gw-bar{display:flex;align-items:center;min-height:52px;padding:0 24px;background:#000;border-image:conic-gradient(#000 0 0) fill 0/0/0 100vw;color:#fff;font-size:22px;font-weight:900;letter-spacing:-.04em;text-decoration:none}
+  .gw-bar{display:flex;align-items:center;min-height:52px;padding:0 24px;background:var(--bar,#000);border-image:conic-gradient(var(--bar,#000) 0 0) fill 0/0/0 100vw;color:var(--bar-ink,#fff);font-size:22px;font-weight:900;letter-spacing:-.04em;text-decoration:none}
   .in .gw-bar{display:none}
 }
 @media screen and (prefers-color-scheme:dark){

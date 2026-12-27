@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="dk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1496,7 +1496,7 @@ header.hd{padding-bottom:4px}
   .hd-day{color:var(--bar-ink);font-size:13px;font-weight:600;white-space:nowrap}
 
   html body .seg{align-self:stretch;position:sticky;top:0;z-index:40;display:flex;gap:30px;max-width:none;margin-top:-28px;padding:0;overflow:visible;
-    border:0!important;border-radius:0;box-shadow:none;background:var(--bg);border-image:linear-gradient(var(--bg) calc(100% - 1px),var(--line) 0) fill 0/0/0 100vw}
+    border:0!important;border-radius:0;box-shadow:none;background:var(--bg);border-image:linear-gradient(var(--bg) calc(100% - 1px),var(--line) 0) fill 0/0/0 100vw!important}
   html body .seg button,html body .seg button:hover,html body .seg button[aria-pressed=true]{position:relative;z-index:1;display:flex;align-items:center;gap:6px;min-height:56px;padding:0;border-radius:0;background:transparent;box-shadow:none;font-size:17px;font-weight:600;color:var(--muted);white-space:nowrap}
   html body .seg button:hover{color:var(--ink)}
   html body .seg button[aria-pressed=true]{color:var(--ink);font-weight:800}
@@ -1528,6 +1528,8 @@ header.hd{padding-bottom:4px}
   .seg button[aria-pressed=true]{font-weight:700}
 }
 </style>
+<link rel="stylesheet" href="/look.css">
+<script src="/look.js"></script>
 </head>
 <body>
 <section class="lock" id="lock" hidden aria-label="잠금">
