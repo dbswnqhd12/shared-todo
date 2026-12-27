@@ -9,14 +9,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,
 main{max-width:1180px;margin:0 auto;padding:24px 16px 48px}
 h1{font-size:24px;margin:0 0 2px}.sub{color:var(--mute);margin:0 0 18px}
 .top a{color:var(--accent);text-decoration:none;font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
-.tabs button{flex:0 0 auto;background:#fff;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs button{flex:0 0 auto;background:#fff;border:1px solid var(--line);color:var(--mute);border-radius:var(--r);padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 14px}
 .grid.wide{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 label{display:block;font-size:13px;color:var(--mute);font-weight:600}
-input,select,textarea{display:block;width:100%;margin-top:3px;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 9px}
+input,select,textarea{display:block;width:100%;margin-top:3px;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:7px 9px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
 .rng{display:flex;align-items:center;gap:6px}.rng input{min-width:0}.rng span{margin-top:3px;color:var(--mute)}
 textarea{height:130px;font:14px/1.5 ui-monospace,Consolas,monospace}
@@ -24,15 +24,15 @@ textarea{height:130px;font:14px/1.5 ui-monospace,Consolas,monospace}
 .hint{color:var(--mute);font-size:13px;margin:8px 0 0}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .count{font-weight:700}.count small{color:var(--mute);font-weight:400}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
+.btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--r);padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
 .btn:disabled{opacity:.45;cursor:default}
 .warn{color:#B42318;font-size:13.5px}
-.ghostbtn{background:#fff;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.ghostbtn{background:#fff;color:var(--accent);border:1px solid var(--accent);border-radius:var(--r);padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
 .ghostbtn:disabled{opacity:.45;cursor:default}
 .zbox{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .pg{display:contents}
 .kinds{display:flex;gap:6px;margin:0 0 14px}
-.kinds button{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}
+.kinds button{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:var(--r);padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}
 .kinds button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .a4pg{display:contents}
 
@@ -93,20 +93,23 @@ textarea{height:130px;font:14px/1.5 ui-monospace,Consolas,monospace}
 
 /* UI UX Pro Max layer: 슬레이트 무채색 + 파란 주색, 선 구분, 둥근 정도 8px */
 @media screen{:root{--bg:#EEF2F8;--card:#fff;--ink:#0F172A;--mute:#475569;--line:#E2E8F0;--accent:#2563EB}
-.kinds button{border-radius:8px}.kinds button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+.kinds button{border-radius:var(--r)}.kinds button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--on-accent)!important}
 .btn:hover{background:#1D4ED8}
 :where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{cursor:not-allowed}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media (max-width:760px){input,select,textarea{font-size:16px}}}
 </style>
 <style id="pageStyle"></style>
 <style>
-.gate{max-width:360px;margin:12vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.gate{max-width:360px;margin:12vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px}
 .gate h2{margin:0;font-size:22px}.gate p{margin:0;color:var(--mute);font-size:14px}
 .gate .err{color:#C0392B;font-size:13px;min-height:1.2em}
 .who{float:right;font-size:13px;color:var(--mute)}.who button{margin-left:8px;background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0}
 @media print{.gate,.who{display:none!important}}
 </style>
+<link rel="stylesheet" href="/vendor/pretendard/pretendard.css">
+<link rel="stylesheet" href="/theme.css">
 </head><body>
+<a class="gw-bar" href="/">GWJ3 IB</a>
 <section class="gate" id="gate" hidden aria-label="로그인">
   <h2>로케이션 바코드 출력</h2>
   <p>아이디와 비밀번호로 로그인하세요.</p>
