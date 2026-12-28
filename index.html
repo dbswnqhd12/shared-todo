@@ -1596,13 +1596,19 @@ header.hd{padding-bottom:4px}
 .hm-bar i{display:block;height:100%;background:var(--accent)}
 .hm-line{height:1px;background:var(--line);margin:6px 10px}
 .hm-p{margin:0;padding:8px 10px 12px;color:var(--muted);font-size:13.5px}
-.hm-ist{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.hm-ist button{display:flex;align-items:baseline;gap:8px;padding:10px;flex-wrap:wrap}
-.hm-ist b{margin-left:auto;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.hm-ist button{display:flex;align-items:center;gap:8px;padding:6px 10px;min-height:40px}
+.hm-ist b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
 .hm-ist b.late{color:var(--high)}
 .hm-ist small{font-size:12.5px;color:var(--muted)}
-@media screen and (min-width:900px){#home{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-wide{grid-column:1/-1}}
-@media screen and (max-width:760px){.hm-r{min-height:44px}.hm-ist{grid-template-columns:1fr;gap:0}}
+.hm-edit{padding:0 10px 6px}
+.hm-un{display:flex;align-items:center;gap:6px;padding-right:10px}
+.hm-un .hm-r{flex:1}
+.hm-sec .hm-ok{flex:none;width:auto;min-height:32px;padding:0 10px;font-size:13px;font-weight:500;color:var(--accent);background:var(--accent-soft)}
+.hm-sec .hm-ok:hover{background:var(--accent);color:var(--on-accent)}
+@media screen and (min-width:900px){#home{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 한 줄로 쌓일 때는 IST가 맨 아래 */
+@media screen and (max-width:899px){.hm-col{display:contents}.hm-last{order:1}}
+@media screen and (max-width:760px){.hm-r,.hm-ist button{min-height:44px}.hm-sec .hm-ok{min-height:40px}}
 </style>
 </head>
 <body>
@@ -2646,12 +2652,20 @@ header.hd{padding-bottom:4px}
     } finally { hoLoading = false; }
   }
 
+  // 마지막으로 고친 사람 · 시각 (서버가 저장할 때마다 적어요. 이 기능 전에 고친 건 기록이 없어요)
+  const hoEditTxt = () => {
+    const e = hoData && hoData.day.edited, x = e && new Date(e.at);
+    if (!e || isNaN(x)) return '';
+    return `마지막 수정 ${isoOf(x) === todayIso ? '오늘' : `${x.getMonth() + 1}/${x.getDate()}`} ${pad(x.getHours())}:${pad(x.getMinutes())} · ${e.n}`;
+  };
+  function hoEdited(e){ if (!e || !hoData) return; hoData.day.edited = e; const n = $('#hoEdit'); if (n) n.textContent = hoEditTxt(); }
   async function hoSave(scope, field, value){
     if (!hoData) return;
     const bag = scope === 'global' ? hoData.global : hoData.day;
     if (value === null || value === '') delete bag[field]; else bag[field] = value;
     try {
       const r = await api('PUT', '/api/handover', { field, value });
+      hoEdited(r.edited);
       hoRev = r.rev;
       setSync('', '저장됨');
     } catch(e) {
@@ -2719,6 +2733,7 @@ header.hd{padding-bottom:4px}
     const d = hoData.day;
     // 날짜: 누구나 고쳐 쓰는 칸 하나
     const dateIn = el('input', { type:'date', id:'ho-date', class:'ho-date', value: hoDateOf(), 'aria-label':'인수인계 날짜' });
+    const editTxt = el('span', { class:'ho-date-txt', id:'hoEdit', text: hoEditTxt() });
     const dateTxt = el('span', { class:'ho-date-txt', text: longDate(hoDateOf()) });
     dateIn.onchange = () => {
       if (!dateIn.value){ dateIn.value = hoDateOf(); return; }
@@ -2726,7 +2741,7 @@ header.hd{padding-bottom:4px}
       hoSave('day', 'date', dateIn.value);
     };
     box.appendChild(el('div', { class:'ho-head' },
-      el('label', { for:'ho-date', class:'ho-date-label', text:'날짜' }), dateIn, dateTxt,
+      el('label', { for:'ho-date', class:'ho-date-label', text:'날짜' }), dateIn, dateTxt, editTxt,
       el('button', { type:'button', class:'ho-shot', text:'캡쳐', title:'PC 화면 크기 이미지로 저장', onclick: hoCapture })));
 
     // 챔버별 이관 현황 (이날)
@@ -3283,6 +3298,7 @@ header.hd{padding-bottom:4px}
       fields.rcCars = [...rcAll()].map(k => labels.get(k) || k).join(', ');
       fields.nySrc = { file: file.name.slice(0, 120), at: new Date().toISOString(), rows: String(prep.items.length) };
         const r = await api('PUT', '/api/handover', { fields });
+        hoEdited(r.edited);
         hoRev = r.rev;
         for (const [f, v] of Object.entries(fields)){ if (v === '' || v === null) delete d[f]; else d[f] = v; }
         close(); renderHandover(); setSync('', '저장됨'); toast('Backlog에 적용했어요.');
@@ -6368,9 +6384,14 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     if (view !== 'home') return;
     if (!loaded){ box.replaceChildren(homeP(homeErr || '불러오는 중…')); return; }
     box.replaceChildren(
-      el('div', { class:'hm-col' }, homeCheck(), homeToday()),
-      el('div', { class:'hm-col' }, homeRm(), homeHo()),
-      homeIst());
+      el('div', { class:'hm-col' }, homeCheck(), homeToday(), homeIst()),
+      el('div', { class:'hm-col' }, homeRm(), homeHo()));
+  }
+  // 공용 계정은 누가 확인했는지 이름을 먼저 적어야 해서 달력으로 가요
+  function homeSeen(t){
+    const ask = me && me.id === '_team' && !store.get('seen-name', '');
+    if (ask) homeGoDay(t.due); else toast(`'${t.text}' 확인했어요. 취소는 달력에서 할 수 있어요.`);
+    toggleSeen(t);
   }
   // ① 내가 확인할 것: 아직 '확인했어요'를 안 누른 일정 + 오늘 체크리스트
   function homeCheck(){
@@ -6380,10 +6401,14 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
       .sort((a, b) => (a.due < todayIso) - (b.due < todayIso) || (a.due < todayIso ? b.due.localeCompare(a.due) : a.due.localeCompare(b.due)) || byTime(a, b));
     const cl = dayChecklist(todayIso);
     return homeSec('내가 확인할 것', un.length ? '미확인 일정' : '일정 모두 확인함', () => un.length ? homeGoDay(un[0].due) : homeGoDay(todayIso), un.length,
-      ...un.slice(0, MAX).map(t => homeRow(() => homeGoDay(t.due),
-        el('span', { class:'k' + (t.due < todayIso ? ' late' : ''), text: t.due === todayIso ? '오늘' : mdOf(t.due) }),
-        el('span', { class:'m' }, t.text, t.note ? el('small', { text: t.note.length > 60 ? t.note.slice(0, 60) + '…' : t.note }) : null),
-        t.prio === 'high' ? el('span', { class:'hm-tag high', text:'중요' }) : null)),
+      ...un.slice(0, MAX).map(t => {
+        const sub = [t.note && (t.note.length > 60 ? t.note.slice(0, 60) + '…' : t.note), t.imgs && t.imgs.length && `사진 ${t.imgs.length}장`].filter(Boolean).join(' · ');
+        return el('div', { class:'hm-un' }, homeRow(() => homeGoDay(t.due),
+          el('span', { class:'k' + (t.due < todayIso ? ' late' : ''), text: t.due === todayIso ? '오늘' : mdOf(t.due) }),
+          el('span', { class:'m' }, t.text, sub ? el('small', { text: sub }) : null),
+          t.prio === 'high' ? el('span', { class:'hm-tag high', text:'중요' }) : null),
+          el('button', { type:'button', class:'hm-ok', text:'확인했어요', 'aria-label': `${t.text} 확인했어요`, onclick: () => homeSeen(t) }));
+      }),
       un.length > MAX ? homeP(`이 밖에 ${un.length - MAX}건은 달력에 빨간 점으로 표시돼 있어요.`) : null,
       un.length ? el('div', { class:'hm-line' }) : null,
       ...(cl.total ? SHIFTS.filter(s => cl.byShift[s.key].length).map(s => {
@@ -6433,7 +6458,8 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     }
     for (const [k, name] of HO_NOTE) if (d[`note:${k}`]) row(name, d[`note:${k}`]);
     for (const k of HO_FROZEN) if (d[`car:${k}`]) row(k.slice(1) + 'C 차량', String(d[`car:${k}`]).replace(/\s*\n\s*/g, ', '));
-    return homeSec('인수인계', d.date ? longDate(d.date) : '', go, 0, ...(rows.length ? rows : [homeP('적힌 인수인계가 없어요.')]));
+    return homeSec('인수인계', d.date ? longDate(d.date) : '', go, 0,
+      hoEditTxt() ? el('p', { class:'hm-p hm-edit', text: hoEditTxt() }) : null, ...(rows.length ? rows : [homeP('적힌 인수인계가 없어요.')]));
   }
   // ⑤ IST: 늦어진 건수만 한 줄로
   function homeIst(){
@@ -6444,7 +6470,7 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
       one('ret', '회송', `${IST_LATE_DAYS}일 넘게 대기`, retItems, retLate),
       one('over', '과매입', `${IST_LATE_DAYS}일 넘게 대기`, ovItems, ovLate),
       one('out', '반출', '기한 지남', obItems, obOver)));
-    sec.classList.add('hm-wide');
+    sec.classList.add('hm-last');
     return sec;
   }
 

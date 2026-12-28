@@ -3,7 +3,7 @@
 //   PUT /api/handover  { field, value }  (value 가 null 이나 '' 면 삭제)
 //   PUT /api/handover  { fields: { field: value, ... } }  (여러 칸을 한 번에 — 엑셀로 Backlog 채울 때)
 // 한 장짜리 인수인계 표를 모두가 이어서 고쳐 써요 (날짜도 칸 하나)
-// 칸: 날짜, 챔버별 이관 현황 (PLT 칸, 냉동 챔버 차량번호, 비고), 프리팩, Backlog(NYS·NYR, RC 차량 목록, 불러온 파일 정보)
+// 칸: 날짜, 챔버별 이관 현황 (PLT 칸, 냉동 챔버 차량번호, 비고), 프리팩, Backlog(NYS·NYR, RC 차량 목록, 불러온 파일 정보), 마지막 수정(edited)
 import { K, redis, pipeline, body, guard, fail, isDate, kstToday, UserError } from '../lib/store.js';
 
 const SHEET = 'ho:sheet';
@@ -16,6 +16,9 @@ const SLAQ_RE = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}=\d+(\.\d+)?(\|\d{4}-\d{2}-\d{2} 
 const COLS = 'pre|c1g|c1m|c2g|c2m|c3g|c3m|c5|c6|c7';
 const ROWS = 'ilban|rocket|wm|iwit|direct';
 const DAY_FIELD = new RegExp(`^(cell:(${ROWS}):(${COLS})|note:(pre|c1|c2|c3|c5|c6|c7)|car:(c5|c6|c7)|ppq:(sr|egg|bread|perilla)|ny:(xd|rc|rm):(nys|nyr)|sla:(xd|rc)|slaq:(xd|rc)|rcCars|nySrc|date)$`);
+
+// 마지막으로 고친 사람 · 시각 (화면에서 직접 저장할 수는 없고, 저장할 때마다 서버가 적어요)
+const editedBy = req => ({ n: req.user.name, at: new Date().toISOString() });
 
 function cleanValue(v, max = 2000) {
   if (v === null || v === undefined) return null;
@@ -80,9 +83,10 @@ export default async function handler(req, res) {
         if (field.startsWith('slaq:') && v && !SLAQ_RE.test(v)) throw new UserError('SLA 시간대별 수량이 올바르지 않아요.');
         cmds.push(v === null || v === '' ? ['HDEL', SHEET, field] : ['HSET', SHEET, field, JSON.stringify(v)]);
       }
-      cmds.push(['INCR', K.rev]);
+      const edited = editedBy(req);
+      cmds.push(['HSET', SHEET, 'edited', JSON.stringify(edited)], ['INCR', K.rev]);
       const out = await pipeline(cmds);
-      return res.status(200).json({ ok: true, rev: out[out.length - 1] });
+      return res.status(200).json({ ok: true, edited, rev: out[out.length - 1] });
     }
 
     if (req.method === 'PUT') {
@@ -97,11 +101,13 @@ export default async function handler(req, res) {
       if (!remove && (await redis('HLEN', SHEET)) >= MAX_FIELDS && !(await redis('HEXISTS', SHEET, field))) {
         throw new UserError('더 이상 추가할 수 없어요.');
       }
+      const edited = editedBy(req);
       const out = await pipeline([
         remove ? ['HDEL', SHEET, field] : ['HSET', SHEET, field, JSON.stringify(v)],
+        ['HSET', SHEET, 'edited', JSON.stringify(edited)],
         ['INCR', K.rev],
       ]);
-      return res.status(200).json({ ok: true, rev: out[out.length - 1] });
+      return res.status(200).json({ ok: true, edited, rev: out[out.length - 1] });
     }
 
     res.setHeader('Allow', 'GET, PUT');
