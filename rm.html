@@ -9,7 +9,8 @@
   --sh-1:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.05);--sh-2:0 4px 8px rgba(16,24,40,.06),0 16px 40px rgba(16,24,40,.12)}
 @media (prefers-color-scheme:dark){:root{--bg:#0B1120;--paper:#111A2C;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:#1E293B;--tone:#151F33;--tone-2:#1B263C;--accent:#60A5FA;--accent-soft:#16233F;
   --ok:#4ADE80;--warn:#FBBF24;--bad:#F87171;--ok-soft:#0E2A1B;--warn-soft:#2D2210;--bad-soft:#2E1517;--sh-1:0 1px 2px rgba(0,0,0,.4);--sh-2:0 16px 40px rgba(0,0,0,.5)}}
-@media (prefers-color-scheme:dark){input{color-scheme:dark}}
+:root{--done:#15803D;--on-done:#fff}
+@media (prefers-color-scheme:dark){input{color-scheme:dark}:root{--done:#4ADE80;--on-done:#06250F}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -36,7 +37,8 @@ main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
 .add label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--muted)}
 .add input{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:var(--r);padding:0 12px;height:38px;min-width:0;width:100%}
 .add input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.add .car{flex:1 1 200px;max-width:300px}
+.add .car{flex:1 1 180px;max-width:260px}.add .cen{flex:0 1 130px}
+.add .cen input,#eCenter{text-transform:uppercase}.add .cen input::placeholder,#eCenter::placeholder{text-transform:none}
 .add .btn{height:38px}
 .add .err{flex-basis:100%;margin:0;min-height:0}.add .err:empty{display:none}
 /* 날짜 + 상태 */
@@ -61,7 +63,9 @@ main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
 .rows li.sec{display:block;padding:8px 22px;background:var(--tone);font-size:12.5px;font-weight:500;color:var(--muted)}
 .rows li.next{background:var(--accent-soft)}
 .n{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center}
-.done .n,.done .car b{color:var(--muted)}
+.rows li.done{background:var(--ok-soft)}
+.done .n{width:34px;height:34px;display:grid;place-items:center;justify-self:center;border-radius:50%;background:var(--done);color:var(--on-done)}
+.ctr{display:inline-block;font-size:13px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:0 7px;margin-right:8px}
 .car{min-width:0}
 .car b{font-size:16px;font-weight:600;overflow-wrap:anywhere;margin-right:8px}
 .car .t{display:block;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -74,7 +78,9 @@ main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
 .seg button:not([aria-pressed=true]):hover{background:var(--tone)}
 .seg button:focus-visible{outline-offset:-2px}
 .seg [data-to=ing][aria-pressed=true]{background:var(--warn-soft);color:var(--warn);font-weight:700}
-.seg [data-to=done][aria-pressed=true]{background:var(--ok-soft);color:var(--ok);font-weight:700}
+.seg [data-to=done][aria-pressed=true]{background:var(--done);color:var(--on-done);font-weight:700}
+.seg [data-to=done][aria-pressed=true]::before,.st.ok::before{content:'✓ '}
+.st.ok{gap:2px;background:var(--done);color:var(--on-done);font-weight:700;border-radius:var(--r);padding:6px 12px;justify-self:start}
 .st{display:inline-flex;align-items:center;gap:7px;font-weight:500;white-space:nowrap}
 .pen{border:0;background:none;border-radius:var(--r);width:36px;height:38px;display:grid;place-items:center;color:var(--muted)}
 .pen:hover{background:var(--tone-2);color:var(--ink)}.pen svg{width:16px;height:16px}
@@ -109,12 +115,12 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
   input{font-size:16px!important}
   .btn{min-height:44px}
   .add{display:grid;grid-template-columns:1fr 1fr;padding:14px 16px}
-  .add .car,.add .btn,.add .err{grid-column:1/-1;max-width:none}
+  .add .btn,.add .err{grid-column:1/-1;max-width:none}
   .add input,.add .btn{height:46px}
   .tools{padding:12px 16px}
   .day{width:100%}.day input{flex:1;min-width:0;height:44px}.day button{min-width:44px;height:44px}
   .pill{min-height:38px}
-  .rows li{grid-template-columns:28px minmax(0,1fr) 44px;padding:14px 8px 14px 14px;gap:10px 10px}
+  .rows li{grid-template-columns:34px minmax(0,1fr) 44px;padding:14px 8px 14px 14px;gap:10px 10px}
   .rows li.sec{padding:8px 16px}
   .seg,.rows li>.st{grid-column:2 / -1;grid-row:2}.seg{margin-right:8px}
   .seg button{flex:1;height:46px;font-size:15px}
@@ -150,6 +156,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
   <section class="card">
     <form class="add" id="addForm" autocomplete="off" hidden>
       <label class="car">차량번호<input id="aCar" maxlength="20" placeholder="예: 광주85아1234"></label>
+      <label class="cen">센터<input id="aCenter" maxlength="20" list="centers" placeholder="예: YON3"></label>
       <label>입차 날짜<input id="aDate" type="date" required></label>
       <label>입차 시간<input id="aTime" type="time" required></label>
       <button class="btn" type="submit" id="aGo">등록</button>
@@ -169,11 +176,14 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
   </section>
 </main>
 
+<datalist id="centers"></datalist>
+
 <!-- 고치기 -->
 <dialog id="dEdit"><form class="dlg" id="editForm" method="dialog" autocomplete="off">
   <h2><span>차량 고치기</span><button class="x" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
   <div class="f">
-    <label class="w">차량번호<input id="eCar" maxlength="20" required></label>
+    <label>차량번호<input id="eCar" maxlength="20" required></label>
+    <label>센터<input id="eCenter" maxlength="20" list="centers" placeholder="예: YON3"></label>
     <label>입차 날짜<input id="eDate" type="date" required></label>
     <label>입차 시간<input id="eTime" type="time" required></label>
   </div>
@@ -208,7 +218,9 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
     if (my !== seq) return;   // 그 사이 날짜를 바꿨으면 늦게 온 답은 버려요
     // 화면을 켜 둔 채 자정이 지나면 오늘로 따라가요
     if (d.today !== today){ const was = day === today; today = d.today; if (was && day !== today){ day = today; return load(); } }
-    items = d.items || []; render();
+    items = d.items || [];
+    $('centers').innerHTML = (d.centers || []).map(c => `<option value="${esc(c)}">`).join('');
+    render();
   }
 
   function row(it, first){
@@ -218,8 +230,8 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
     const act = canEdit()
       ? `<div class="seg" role="group" aria-label="${esc(it.car)} 상태"><button type="button" data-to="ing" aria-pressed="${!done}">진열중</button><button type="button" data-to="done" aria-pressed="${done}">진열완료</button></div>
          <button type="button" class="pen" aria-label="${esc(it.car)} 고치기"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`
-      : `<span class="st"><i class="dot d-${it.state}"></i>${done ? '진열완료' : '진열중'}</span>`;
-    return `<li data-id="${esc(it.id)}" class="${done ? 'done' : ''}${it === first ? ' next' : ''}"><span class="n">${it.no}</span><div class="car"><b>${esc(it.car)}</b>${chip}<span class="t">${t}</span></div>${act}</li>`;
+      : `<span class="st${done ? ' ok' : ''}">${done ? '진열완료' : '<i class="dot d-ing"></i>진열중'}</span>`;
+    return `<li data-id="${esc(it.id)}" class="${done ? 'done' : ''}${it === first ? ' next' : ''}"><span class="n">${it.no}</span><div class="car"><b>${esc(it.car)}</b>${it.center ? `<span class="ctr">${esc(it.center)}</span>` : ''}${chip}<span class="t">${t}</span></div>${act}</li>`;
   }
   function render(){
     $('day').value = day; $('todayBtn').hidden = day === today;
@@ -245,8 +257,8 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
     btn.disabled = true; $('aErr').textContent = '';
     try {
       fillNow();
-      const { item } = await call('POST', '', { car: $('aCar').value, arrive: `${$('aDate').value}T${$('aTime').value.slice(0, 5)}` });
-      $('aCar').value = ''; touched = false; fillNow();
+      const { item } = await call('POST', '', { car: $('aCar').value, center: $('aCenter').value, arrive: `${$('aDate').value}T${$('aTime').value.slice(0, 5)}` });
+      $('aCar').value = ''; $('aCenter').value = ''; touched = false; fillNow();
       day = item.arrive.slice(0, 10); stf = '';
       toast(`${item.car} 등록했어요.`); $('aCar').focus();
       await load();
@@ -265,14 +277,14 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
     } catch (err) { toast(err.message); render(); }
   }
   function openEdit(it){
-    cur = it; $('eCar').value = it.car; $('eDate').value = it.arrive.slice(0, 10); $('eTime').value = it.arrive.slice(11);
+    cur = it; $('eCar').value = it.car; $('eCenter').value = it.center || ''; $('eDate').value = it.arrive.slice(0, 10); $('eTime').value = it.arrive.slice(11);
     $('eErr').textContent = ''; $('dEdit').showModal();
   }
   $('editForm').addEventListener('submit', async e => {
     e.preventDefault();
     const btn = $('eGo'); btn.disabled = true; $('eErr').textContent = '';
     try {
-      await call('PATCH', '&id=' + encodeURIComponent(cur.id), { car: $('eCar').value, arrive: `${$('eDate').value}T${$('eTime').value.slice(0, 5)}` });
+      await call('PATCH', '&id=' + encodeURIComponent(cur.id), { car: $('eCar').value, center: $('eCenter').value, arrive: `${$('eDate').value}T${$('eTime').value.slice(0, 5)}` });
       $('dEdit').close(); toast('저장했어요.'); await load();
     } catch (err) { $('eErr').textContent = err.message; }
     finally { btn.disabled = false; }
