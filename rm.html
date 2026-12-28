@@ -109,6 +109,8 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
 .gate{max-width:380px;margin:12vh auto 0;background:var(--paper);border-radius:var(--r);box-shadow:var(--sh-1);padding:26px;display:flex;flex-direction:column;gap:10px}
 .gate h2{margin:0;font-size:21px}.gate p{margin:0;color:var(--muted);font-size:14px}
 .gate input{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+/* 메인 화면 사이드바 안에 띄운 모습 (?in=1) */
+.in body{background:transparent}.in main{max-width:none;padding:2px 6px 24px}.in .who,.in .top .link{display:none}
 @media (max-width:760px){
   main{padding:18px 12px 64px}
   .top h1{font-size:21px}.top .who,.link span{display:none}
@@ -194,6 +196,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
 
 <script>
 (() => {
+  if (new URLSearchParams(location.search).has('in')) document.documentElement.classList.add('in');   // 메인 화면 사이드바 안에 띄운 모습
   const $ = id => document.getElementById(id);
   const ls = { get(k){ try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k,v){ try { localStorage.setItem(k, v); } catch {} }, del(k){ try { localStorage.removeItem(k); } catch {} } };
   const API = '/api/prepack?kind=rm', AUTH = '/api/state?auth=1';
@@ -348,9 +351,11 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
       open();
     } catch (err) { $('gateErr').textContent = err.message; }
   });
-  const refresh = () => { if (document.hidden || $('app').hidden) return; fillNow(); if (!document.querySelector('dialog[open]')) load().catch(() => {}); };
+  // 사이드바에서 다른 메뉴를 보는 동안에는 새로 받지 않아요
+  const refresh = () => { if (document.hidden || $('app').hidden || window.frameElement?.offsetParent === null) return; fillNow(); if (!document.querySelector('dialog[open]')) load().catch(() => {}); };
   setInterval(refresh, 60e3);
   document.addEventListener('visibilitychange', refresh);
+  addEventListener('rm-refresh', refresh);
   check();
 })();
 </script>
