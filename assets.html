@@ -1,9 +1,7 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ko" class="dk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><title>자산 관리 · GWJ3 IB</title>
 <link rel="icon" type="image/png" href="/icons/favicon-64.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
 /* 사이트와 같은 색 (주색 #2563EB) — 카드 하나에 탭 · 필터 · 표를 모아 깔끔하게 */
 :root{--bg:#F1F4F9;--paper:#fff;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:#E8EDF3;--tone:#F6F8FB;--tone-2:#EDF1F6;--accent:#2563EB;--accent-soft:#EFF4FF;
@@ -22,32 +20,32 @@ main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
 .top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em}
 .top .sp{flex:1}
 .who{font-size:13px;color:var(--muted);margin-right:6px}
-.link{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:10px;padding:8px 10px;font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none}
+.link{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:var(--r);padding:8px 10px;font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none}
 .link:hover{background:var(--tone-2);color:var(--ink)}
 .link svg{width:16px;height:16px;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--accent);color:#fff;border-radius:10px;padding:9px 16px;font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--accent);color:var(--on-accent);border-radius:var(--r);padding:9px 16px;font-size:14px;font-weight:600}
 .btn:hover{filter:brightness(.94)}
 .btn.ghost{background:var(--tone-2);color:var(--ink)}
 .btn.danger{background:var(--bad-soft);color:var(--bad)}
 .btn svg{width:16px;height:16px}
 .ro{font-size:13px;color:var(--muted);margin:-8px 0 14px}
-.card{background:var(--paper);border-radius:16px;box-shadow:var(--sh-1);overflow:hidden}
+.card{background:var(--paper);border-radius:var(--r);box-shadow:var(--sh-1);overflow:hidden}
 /* 종류 탭 (밑줄) */
 .tabs{display:flex;gap:24px;padding:0 22px;border-bottom:1px solid var(--line)}
 .tabs button{border:0;background:none;padding:16px 0 14px;font-size:15px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:8px}
 .tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
-.tabs .cnt{font-size:12px;font-weight:600;background:var(--tone-2);color:var(--muted);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.tabs .cnt{font-size:12px;font-weight:600;background:var(--tone-2);color:var(--muted);border-radius:var(--r);padding:1px 8px;font-variant-numeric:tabular-nums}
 /* 상태 필터 + 검색 */
 .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line)}
 .pills{display:flex;gap:6px;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:6px 12px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
 .pill b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
 .pill:hover{background:var(--tone)}
 .pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .pill[aria-pressed=true] b{color:var(--paper)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
-.d-use{background:var(--ok)}.d-repair{background:var(--accent)}.d-broken{background:var(--warn)}.d-damaged{background:var(--bad)}
-.search{margin-left:auto;flex:0 1 300px;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--tone);border:1px solid transparent;border-radius:10px;padding:0 12px}
+.d-use{background:var(--ok)}.d-repair{background:var(--info)}.d-broken{background:var(--warn)}.d-damaged{background:var(--bad)}
+.search{margin-left:auto;flex:0 1 300px;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--tone);border:1px solid transparent;border-radius:var(--r);padding:0 12px}
 .search:focus-within{border-color:var(--accent);background:var(--paper)}
 .search input{flex:1;border:0;background:none;padding:8px 0;outline:none;min-width:0;font-size:14px}
 .search svg{width:16px;height:16px;color:var(--muted)}
@@ -66,16 +64,16 @@ tbody tr:hover td.go svg{opacity:1}
 .empty{padding:48px 16px;text-align:center;color:var(--muted);font-size:14px}
 .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 /* 창 */
-dialog{border:0;border-radius:18px;padding:0;background:var(--paper);color:var(--ink);box-shadow:var(--sh-2);width:min(500px,calc(100vw - 24px));max-height:calc(100vh - 32px)}
+dialog{border:0;border-radius:var(--r);padding:0;background:var(--paper);color:var(--ink);box-shadow:var(--sh-2);width:min(500px,calc(100vw - 24px));max-height:calc(100vh - 32px)}
 dialog::backdrop{background:rgba(15,23,42,.4)}
 .dlg{padding:22px 24px;display:flex;flex-direction:column;gap:16px}
 .dlg h2{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}
-.dlg .x{margin-left:auto;border:0;background:none;border-radius:8px;width:32px;height:32px;display:grid;place-items:center;color:var(--muted)}
+.dlg .x{margin-left:auto;border:0;background:none;border-radius:var(--r);width:32px;height:32px;display:grid;place-items:center;color:var(--muted)}
 .dlg .x:hover{background:var(--tone-2)}
 .f{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
 .f label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:500}
 .f label.w{grid-column:1/-1}
-.f input,.f select,.f textarea,.dlg textarea{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;color:var(--ink);width:100%}
+.f input,.f select,.f textarea,.dlg textarea{border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:9px 12px;color:var(--ink);width:100%}
 .f input:focus,.f select:focus,.f textarea:focus,.dlg textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .f input:disabled,.f select:disabled,.f textarea:disabled{background:var(--tone);color:var(--ink-2)}
 .f textarea,.dlg textarea{resize:vertical;min-height:70px}
@@ -83,10 +81,10 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
 .dlg .row .sp{flex:1}
 .err{color:var(--bad);font-size:13px;min-height:1.2em;margin:-6px 0 0}
 .hint{font-size:12.5px;color:var(--muted);margin:0}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;box-shadow:var(--sh-2);z-index:20}
-.gate{max-width:380px;margin:12vh auto 0;background:var(--paper);border-radius:16px;box-shadow:var(--sh-1);padding:26px;display:flex;flex-direction:column;gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:var(--r);font-size:14px;box-shadow:var(--sh-2);z-index:20}
+.gate{max-width:380px;margin:12vh auto 0;background:var(--paper);border-radius:var(--r);box-shadow:var(--sh-1);padding:26px;display:flex;flex-direction:column;gap:10px}
 .gate h2{margin:0;font-size:21px}.gate p{margin:0;color:var(--muted);font-size:14px}
-.gate input{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.gate input{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
 @media (max-width:760px){
   main{padding:18px 12px 64px}
   .top h1{font-size:21px}.top .who,.link span{display:none}
@@ -109,7 +107,11 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
   .f{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="/vendor/pretendard/pretendard.css">
+<link rel="stylesheet" href="/theme.css">
+</head><body>
+<a class="gw-bar" href="/">GWJ3 IB</a>
 
 <section class="gate" id="gate" hidden aria-label="로그인">
   <h2>자산 관리</h2>

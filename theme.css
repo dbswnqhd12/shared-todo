@@ -1,0 +1,19 @@
+/* 바코드 출력 · 표준화양식 · SOP · 교육 · 자산 · 결산 페이지가 함께 쓰는 색 · 글꼴 · 상단바 (메인 화면과 같은 Linear 느낌)
+   인쇄물에는 적용하지 않아요 */
+.gw-bar{display:none}
+@media screen{
+  :root:root:root{
+    --bg:#FFFFFF;--paper:#FFFFFF;--card:#FFFFFF;--ink:#23252A;--ink-2:#3C4149;--muted:#62666D;--mute:#62666D;--line:#E9E8EA;--tone:#F6F6F8;--tone-2:#ECECF0;--accent:#5E6AD2;--accent-soft:#EEEFFB;--on-accent:#FFFFFF;--info:#2563EB;--r:6px;--sh-1:none;--slot:var(--tone);--sh-2:0 8px 24px rgba(0,0,0,.14);--bar:#FFFFFF;--bar-ink:#23252A;
+  }
+  body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em}
+  body{font-size:14px}
+  h1{font-weight:600!important}
+  .card{border:1px solid var(--line)}
+  .gw-bar{display:flex;align-items:center;min-height:52px;padding:0 24px;background:var(--bar);border-image:linear-gradient(var(--bar) calc(100% - 1px),var(--line) 0) fill 0/0/0 100vw;color:var(--bar-ink);font-size:17px;font-weight:700;letter-spacing:-.02em;text-decoration:none}
+  .in .gw-bar{display:none}
+}
+@media screen and (prefers-color-scheme:dark){
+  html.dk:root:root{
+    --bg:#121316;--paper:#121316;--ink:#F0F1F3;--ink-2:#D0D3D8;--muted:#979BA3;--mute:#979BA3;--line:#25272C;--tone:#1B1D21;--tone-2:#26282E;--accent:#8E97F0;--accent-soft:#23264A;--on-accent:#0E0F1C;--info:#60A5FA;--sh-2:0 8px 24px rgba(0,0,0,.6);--card:#121316;--bar:#121316;--bar-ink:#F0F1F3;
+  }
+}

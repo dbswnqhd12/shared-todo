@@ -34,7 +34,7 @@ async function pagesReachable(host){
   catch { return false; } finally { clearTimeout(t); }
 }
 
-const keepable = url => (url.origin === self.location.origin && (url.pathname.startsWith('/icons/') || url.pathname === '/manifest.webmanifest'))
+const keepable = url => (url.origin === self.location.origin && (url.pathname.startsWith('/icons/') || url.pathname.startsWith('/vendor/pretendard/') || url.pathname === '/manifest.webmanifest'))
   || url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
 
 self.addEventListener('fetch', e => {
