@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ko" class="dk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>RM 진열 · GWJ3 IB</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png?v=2">
+<style>
+/* 사이트와 같은 색 (주색 #2563EB) — 자산 관리 페이지와 같은 모양 */
+:root{--bg:#F1F4F9;--paper:#fff;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:#E8EDF3;--tone:#F6F8FB;--tone-2:#EDF1F6;--accent:#2563EB;--accent-soft:#EFF4FF;
+  --ok:#16A34A;--warn:#D97706;--bad:#DC2626;--ok-soft:#ECFDF3;--warn-soft:#FFF7E8;--bad-soft:#FEF0F0;
+  --sh-1:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.05);--sh-2:0 4px 8px rgba(16,24,40,.06),0 16px 40px rgba(16,24,40,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1120;--paper:#111A2C;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:#1E293B;--tone:#151F33;--tone-2:#1B263C;--accent:#60A5FA;--accent-soft:#16233F;
+  --ok:#4ADE80;--warn:#FBBF24;--bad:#F87171;--ok-soft:#0E2A1B;--warn-soft:#2D2210;--bad-soft:#2E1517;--sh-1:0 1px 2px rgba(0,0,0,.4);--sh-2:0 16px 40px rgba(0,0,0,.5)}}
+:root{--done:#5F6368;--on-done:#fff;--done-bg:#D3D5DA;--done-ink:#4A4E55}
+@media (prefers-color-scheme:dark){input{color-scheme:dark}:root{--done:#8A8F98;--on-done:#101113;--done-bg:#34373D;--done-ink:#B4B8C0}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
+.top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.top .sp{flex:1}
+.who{font-size:13px;color:var(--muted);margin-right:6px}
+.link{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:var(--r);padding:8px 10px;font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none}
+.link:hover{background:var(--tone-2);color:var(--ink)}
+.link svg{width:16px;height:16px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--accent);color:var(--on-accent);border-radius:var(--r);padding:9px 16px;font-size:14px;font-weight:600}
+.btn:hover{filter:brightness(.94)}
+.btn.ghost{background:var(--tone-2);color:var(--ink)}
+.btn.danger{background:var(--bad-soft);color:var(--bad)}
+.btn svg{width:16px;height:16px}
+.ro{font-size:13px;color:var(--muted);margin:-8px 0 14px}
+.card{background:var(--paper);border-radius:var(--r);box-shadow:var(--sh-1);overflow:hidden}
+/* 차량 등록 */
+.add{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid var(--line)}
+.add label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--muted)}
+.add input{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:var(--r);padding:0 12px;height:38px;min-width:0;width:100%}
+.add input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.add .car{flex:1 1 180px;max-width:260px}.add .cen{flex:0 1 130px}
+.add .cen input,#eCenter{text-transform:uppercase}.add .cen input::placeholder,#eCenter::placeholder{text-transform:none}
+.add .btn{height:38px}
+.add .err{flex-basis:100%;margin:0;min-height:0}.add .err:empty{display:none}
+/* 주차 + 상태 */
+.tools{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 22px;border-bottom:1px solid var(--line)}
+.day{display:flex;align-items:center;gap:4px}
+.day button{border:0;background:none;border-radius:var(--r);min-width:36px;height:36px;display:grid;place-items:center;color:var(--ink-2)}
+.day button:hover{background:var(--tone-2)}
+#week{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 4px}
+#week b{font-size:16px;color:var(--ink);margin-right:4px}
+.day #todayBtn{padding:0 10px;font-size:13.5px;font-weight:500;color:var(--accent)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:6px 12px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.pill b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pill:hover{background:var(--tone)}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pill[aria-pressed=true] b{color:var(--paper)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
+.d-ing{background:var(--warn)}.d-done{background:var(--done)}
+/* 차량 한 줄 */
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:40px minmax(0,1fr) auto 36px;align-items:center;gap:4px 14px;padding:12px 14px 12px 22px;border-top:1px solid var(--line)}
+.rows li:first-child{border-top:0}
+.rows li.sec{display:flex;justify-content:space-between;gap:10px;padding:8px 22px;background:var(--tone);font-size:12.5px;font-weight:500;color:var(--muted)}
+.rows li.next{background:var(--accent-soft)}
+.n{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center}
+.rows li.done{background:var(--done-bg);border-top-color:var(--paper)}
+.done .car b,.done .car .t,.done .pen{color:var(--done-ink)}
+.done .ctr,.done .seg{background:transparent;border-color:var(--done);color:var(--done-ink)}
+.done .seg [data-to=ing]{color:var(--done-ink)}
+.done .n{width:34px;height:34px;display:grid;place-items:center;justify-self:center;border-radius:50%;background:var(--done);color:var(--on-done)}
+.ctr{display:inline-block;font-size:13px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:0 7px;margin-right:8px}
+.car{min-width:0}
+.car b{font-size:16px;font-weight:600;overflow-wrap:anywhere;margin-right:8px}
+.car .t{display:block;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:var(--r);padding:1px 7px;white-space:nowrap}
+.chip.go{background:var(--accent);color:var(--on-accent)}
+.chip.early{background:var(--warn-soft);color:var(--warn)}
+.seg{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:none;height:38px;padding:0 14px;font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:not([aria-pressed=true]):hover{background:var(--tone)}
+.seg button:focus-visible{outline-offset:-2px}
+.seg [data-to=ing][aria-pressed=true]{background:var(--warn-soft);color:var(--warn);font-weight:700}
+.seg [data-to=done][aria-pressed=true]{background:var(--done);color:var(--on-done);font-weight:700}
+.seg [data-to=done][aria-pressed=true]::before,.st.ok::before{content:'✓ '}
+.st.ok{gap:2px;background:var(--done);color:var(--on-done);font-weight:700;border-radius:var(--r);padding:6px 12px;justify-self:start}
+.st{display:inline-flex;align-items:center;gap:7px;font-weight:500;white-space:nowrap}
+.pen{border:0;background:none;border-radius:var(--r);width:36px;height:38px;display:grid;place-items:center;color:var(--muted)}
+.pen:hover{background:var(--tone-2);color:var(--ink)}.pen svg{width:16px;height:16px}
+.empty{padding:48px 16px;text-align:center;color:var(--muted);font-size:14px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+/* 창 */
+dialog{border:0;border-radius:var(--r);padding:0;background:var(--paper);color:var(--ink);box-shadow:var(--sh-2);width:min(500px,calc(100vw - 24px));max-height:calc(100vh - 32px)}
+dialog::backdrop{background:rgba(15,23,42,.4)}
+.dlg{padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+.dlg h2{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}
+.dlg .x{margin-left:auto;border:0;background:none;border-radius:var(--r);width:32px;height:32px;display:grid;place-items:center;color:var(--muted)}
+.dlg .x:hover{background:var(--tone-2)}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:500}
+.f label.w{grid-column:1/-1}
+.f input,.f select,.f textarea,.dlg textarea{border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:9px 12px;color:var(--ink);width:100%}
+.f input:focus,.f select:focus,.f textarea:focus,.dlg textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.f input:disabled,.f select:disabled,.f textarea:disabled{background:var(--tone);color:var(--ink-2)}
+.f textarea,.dlg textarea{resize:vertical;min-height:70px}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.dlg .row .sp{flex:1}
+.err{color:var(--bad);font-size:13px;min-height:1.2em;margin:-6px 0 0}
+.hint{font-size:12.5px;color:var(--muted);margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:var(--r);font-size:14px;box-shadow:var(--sh-2);z-index:20}
+.gate{max-width:380px;margin:12vh auto 0;background:var(--paper);border-radius:var(--r);box-shadow:var(--sh-1);padding:26px;display:flex;flex-direction:column;gap:10px}
+.gate h2{margin:0;font-size:21px}.gate p{margin:0;color:var(--muted);font-size:14px}
+.gate input{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+/* 메인 화면 사이드바 안에 띄운 모습 (?in=1) */
+.in body{background:transparent}.in main{max-width:none;padding:2px 6px 24px}.in .who,.in .top .link{display:none}
+@media (max-width:760px){
+  main{padding:18px 12px 64px}
+  .top h1{font-size:21px}.top .who,.link span{display:none}
+  .link{padding:10px}
+  input{font-size:16px!important}
+  .btn{min-height:44px}
+  .add{display:grid;grid-template-columns:1fr 1fr;padding:14px 16px}
+  .add .btn,.add .err{grid-column:1/-1;max-width:none}
+  .add input,.add .btn{height:46px}
+  .tools{padding:12px 16px}
+  .day{width:100%}.day button{min-width:44px;height:44px}
+  .pill{min-height:38px}
+  .rows li{grid-template-columns:34px minmax(0,1fr) 44px;padding:14px 8px 14px 14px;gap:10px 10px}
+  .rows li.sec{padding:8px 16px}
+  .seg,.rows li>.st{grid-column:2 / -1;grid-row:2}.seg{margin-right:8px}
+  .seg button{flex:1;height:46px;font-size:15px}
+  .pen{grid-column:3;grid-row:1;width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<link rel="stylesheet" href="/vendor/pretendard/pretendard.css">
+<link rel="stylesheet" href="/theme.css">
+</head><body>
+<a class="gw-bar" href="/">GWJ3 IB</a>
+
+<section class="gate" id="gate" hidden aria-label="로그인">
+  <h2>RM 진열</h2>
+  <p>사이트와 같은 아이디로 로그인하세요.</p>
+  <form id="gateForm" style="display:contents" autocomplete="off">
+    <input id="gateId" placeholder="아이디 (없으면 비우고 공용 비밀번호)" autocapitalize="off" spellcheck="false" aria-label="아이디">
+    <input id="gatePw" type="password" placeholder="비밀번호" aria-label="비밀번호">
+    <button class="btn" type="submit">로그인</button>
+  </form>
+  <p class="err" id="gateErr" role="alert"></p>
+</section>
+
+<main id="app" hidden>
+  <div class="top">
+    <h1>RM 진열</h1>
+    <span class="sp"></span>
+    <span class="who" id="who"></span>
+    <a class="link" href="/" title="메인으로"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span>메인으로</span></a>
+  </div>
+  <p class="ro" id="roNote" hidden>보기 전용 계정이에요. 등록과 상태 변경은 관리자나 'RM 진열' 권한이 있는 사람만 할 수 있어요.</p>
+
+  <section class="card">
+    <form class="add" id="addForm" autocomplete="off" hidden>
+      <label class="car">차량번호<input id="aCar" maxlength="20" placeholder="예: 광주85아1234"></label>
+      <label class="cen">센터<input id="aCenter" maxlength="20" list="centers" placeholder="예: YON3"></label>
+      <label>입차 날짜<input id="aDate" type="date" required></label>
+      <label>입차 시간<input id="aTime" type="time" required></label>
+      <button class="btn" type="submit" id="aGo">등록</button>
+      <p class="err" id="aErr" role="alert"></p>
+    </form>
+    <div class="tools">
+      <div class="day" role="group" aria-label="입차한 주">
+        <button type="button" data-d="-7" aria-label="지난주"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <span id="week" aria-live="polite"></span>
+        <button type="button" data-d="7" aria-label="다음 주"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" id="todayBtn">이번 주</button>
+      </div>
+      <div class="pills" id="stats" role="group" aria-label="상태"></div>
+    </div>
+    <ol class="rows" id="list"></ol>
+    <div class="empty" id="empty"></div>
+  </section>
+</main>
+
+<datalist id="centers"></datalist>
+
+<!-- 고치기 -->
+<dialog id="dEdit"><form class="dlg" id="editForm" method="dialog" autocomplete="off">
+  <h2><span>차량 고치기</span><button class="x" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
+  <div class="f">
+    <label>차량번호<input id="eCar" maxlength="20" required></label>
+    <label>센터<input id="eCenter" maxlength="20" list="centers" placeholder="예: YON3"></label>
+    <label>입차 날짜<input id="eDate" type="date" required></label>
+    <label>입차 시간<input id="eTime" type="time" required></label>
+  </div>
+  <p class="err" id="eErr" role="alert"></p>
+  <div class="row"><button class="btn danger" type="button" id="eDel">삭제</button><span class="sp"></span><button class="btn ghost" type="button" data-close>취소</button><button class="btn" type="submit" id="eGo">저장</button></div>
+</form></dialog>
+
+<script>
+(() => {
+  if (new URLSearchParams(location.search).has('in')) document.documentElement.classList.add('in');   // 메인 화면 사이드바 안에 띄운 모습
+  const $ = id => document.getElementById(id);
+  const ls = { get(k){ try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k,v){ try { localStorage.setItem(k, v); } catch {} }, del(k){ try { localStorage.removeItem(k); } catch {} } };
+  const API = '/api/prepack?kind=rm', AUTH = '/api/state?auth=1';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const kstNow = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16);   // 기기 시간대와 상관없이 한국 시간
+  const md = s => `${+s.slice(5, 7)}/${+s.slice(8, 10)}`;
+  const stamp = (s, base) => (s.slice(0, 10) === base ? '' : md(s) + ' ') + s.slice(11, 16);
+  const addDays = (d, n) => new Date(Date.parse(d + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  const monday = d => addDays(d, -((new Date(d + 'T00:00Z').getUTCDay() + 6) % 7));   // 한 주 = 월요일 ~ 일요일
+  // 몇 주차인지: 그 주 목요일이 든 해의 몇 번째 주 (ISO, 달력 앱과 같은 방식)
+  const weekNo = m => { const th = addDays(m, 3); return Math.floor((Date.parse(th) - Date.parse(th.slice(0, 4) + '-01-01')) / 6048e5) + 1; };
+  let me = null, items = [], today = kstNow().slice(0, 10), week = monday(today), stf = '', cur = null, touched = false, seq = 0;
+  const isAdmin = () => me && me.role === 'admin';
+  const canEdit = () => isAdmin() || (me?.role === 'member' && (me.perms || []).includes('rm'));   // 관리자 또는 'RM 진열' 권한
+  const hdr = j => Object.assign({ 'x-auth': ls.get('auth-token') }, j ? { 'Content-Type':'application/json' } : {});
+  const toast = msg => { document.querySelector('.toast')?.remove(); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2600); };
+
+  async function call(method, qs, data){
+    const r = await fetch(API + (qs || ''), { method, headers: hdr(!!data), body: data ? JSON.stringify(data) : undefined, cache:'no-store' });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401){ ls.del('auth-token'); ls.del('auth-me'); lock(d.error); throw new Error(d.error || '로그인하세요.'); }
+    if (!r.ok) throw new Error(d.error || '저장하지 못했어요.');
+    return d;
+  }
+  async function load(){
+    const my = ++seq, d = await call('GET', '&week=' + week);
+    if (my !== seq) return;   // 그 사이 주를 바꿨으면 늦게 온 답은 버려요
+    // 화면을 켜 둔 채 주가 바뀌면 이번 주로 따라가요
+    if (d.today !== today){ const was = week === monday(today); today = d.today; if (was && week !== monday(today)){ week = monday(today); return load(); } }
+    items = d.items || [];
+    $('centers').innerHTML = (d.centers || []).map(c => `<option value="${esc(c)}">`).join('');
+    render();
+  }
+
+  function row(it, first){
+    const done = it.state === 'done', d = it.arrive.slice(0, 10);
+    const chip = it === first ? '<span class="chip go">먼저 진열</span>' : it.early ? '<span class="chip early" title="먼저 입차한 차량보다 먼저 진열완료했어요">순서 바뀜</span>' : '';
+    const t = `입차 ${stamp(it.arrive, d < week ? '' : d)}` + (done ? ` · 완료 ${stamp(it.doneAt, d)} ${esc(it.doneBy)}` : '');
+    const act = canEdit()
+      ? `<div class="seg" role="group" aria-label="${esc(it.car)} 상태"><button type="button" data-to="ing" aria-pressed="${!done}">진열중</button><button type="button" data-to="done" aria-pressed="${done}">진열완료</button></div>
+         <button type="button" class="pen" aria-label="${esc(it.car)} 고치기"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`
+      : `<span class="st${done ? ' ok' : ''}">${done ? '진열완료' : '<i class="dot d-ing"></i>진열중'}</span>`;
+    return `<li data-id="${esc(it.id)}" class="${done ? 'done' : ''}${it === first ? ' next' : ''}"><span class="n">${it.no}</span><div class="car"><b>${esc(it.car)}</b>${it.center ? `<span class="ctr">${esc(it.center)}</span>` : ''}${chip}<span class="t">${t}</span></div>${act}</li>`;
+  }
+  function render(){
+    const now = week === monday(today);
+    $('week').innerHTML = `<b>${weekNo(week)}주차</b> ${md(week)}(월) ~ ${md(addDays(week, 6))}(일)`; $('todayBtn').hidden = now;
+    const n = s => items.filter(it => it.state === s).length;
+    $('stats').innerHTML = [['', '전체', items.length], ['ing', '진열중', n('ing')], ['done', '진열완료', n('done')]]
+      .map(([k, t, v]) => `<button type="button" class="pill" data-s="${k}" aria-pressed="${stf === k}">${k ? `<i class="dot d-${k}"></i>` : ''}${t} <b>${v}</b></button>`).join('');
+    const first = now ? items.find(it => it.state === 'ing') : null;   // 서버가 입차 순으로 보내요
+    const rows = items.filter(it => !stf || it.state === stf);
+    const byDay = new Map();   // 지난주 이전에 입차한 차량은 '' 묶음으로 맨 위에
+    for (const it of rows){ const d = it.arrive.slice(0, 10), k = d < week ? '' : d; byDay.set(k, [...(byDay.get(k) || []), it]); }
+    const head = d => {
+      const all = items.filter(it => (d ? it.arrive.slice(0, 10) === d : it.arrive.slice(0, 10) < week));
+      return `<li class="sec"><b>${d ? `${md(d)} (${'일월화수목금토'[new Date(d + 'T00:00Z').getUTCDay()]})${d === today ? ' · 오늘' : ''}` : '지난주까지 입차'}</b><span>진열완료 ${all.filter(it => it.state === 'done').length} / ${all.length}대</span></li>`;
+    };
+    $('list').innerHTML = [...byDay].map(([d, l]) => head(d) + l.map(it => row(it, first)).join('')).join('');
+    $('empty').hidden = rows.length > 0;
+    $('empty').innerHTML = items.length ? `<b>${stf === 'ing' ? '진열중인' : '진열완료한'} 차량이 없어요</b>`
+      : `<b>${now ? '이번 주' : weekNo(week) + '주차'}에 입차한 RM 차량이 없어요</b>${canEdit() ? '위에서 차량번호와 입차 시간을 넣고 등록해 주세요.' : '등록하면 여기에 입차 순서대로 보여요.'}`;
+  }
+  // 입차 날짜 · 시간은 지금으로 채워 두고, 직접 고치면 그대로 둬요
+  function fillNow(){ if (touched) return; const s = kstNow(); $('aDate').value = s.slice(0, 10); $('aTime').value = s.slice(11); }
+  for (const k of ['aDate', 'aTime']) $(k).addEventListener('input', () => { touched = true; });
+
+  $('addForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('aGo'); if (btn.disabled) return;
+    btn.disabled = true; $('aErr').textContent = '';
+    try {
+      fillNow();
+      const { item } = await call('POST', '', { car: $('aCar').value, center: $('aCenter').value, arrive: `${$('aDate').value}T${$('aTime').value.slice(0, 5)}` });
+      $('aCar').value = ''; $('aCenter').value = ''; touched = false; fillNow();
+      week = monday(item.arrive.slice(0, 10)); stf = '';
+      toast(`${item.car} 등록했어요.`); $('aCar').focus();
+      await load();
+    } catch (err) { $('aErr').textContent = err.message; }
+    finally { btn.disabled = false; }
+  });
+
+  async function setState(it, to, box){
+    if (it.state === to) return;
+    box.querySelectorAll('button').forEach(b => { b.disabled = true; });
+    try {
+      await call('PATCH', '&id=' + encodeURIComponent(it.id), { state: to });
+      await load();
+      const left = to === 'done' ? items.filter(x => x.state === 'ing' && x.arrive < it.arrive).length : 0;
+      toast(to === 'done' ? `${it.car} 진열완료` + (left ? ` · 먼저 입차한 ${left}대가 아직 진열중이에요` : '') : `${it.car} 진열중으로 바꿨어요.`);
+    } catch (err) { toast(err.message); render(); }
+  }
+  function openEdit(it){
+    cur = it; $('eCar').value = it.car; $('eCenter').value = it.center || ''; $('eDate').value = it.arrive.slice(0, 10); $('eTime').value = it.arrive.slice(11);
+    $('eErr').textContent = ''; $('dEdit').showModal();
+  }
+  $('editForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('eGo'); btn.disabled = true; $('eErr').textContent = '';
+    try {
+      await call('PATCH', '&id=' + encodeURIComponent(cur.id), { car: $('eCar').value, center: $('eCenter').value, arrive: `${$('eDate').value}T${$('eTime').value.slice(0, 5)}` });
+      $('dEdit').close(); toast('저장했어요.'); await load();
+    } catch (err) { $('eErr').textContent = err.message; }
+    finally { btn.disabled = false; }
+  });
+  $('eDel').onclick = async () => {
+    if (!confirm(`${cur.car} (입차 ${md(cur.arrive)} ${cur.arrive.slice(11)})를 지울까요?`)) return;
+    try { await call('DELETE', '&id=' + encodeURIComponent(cur.id)); $('dEdit').close(); toast('지웠어요.'); await load(); }
+    catch (err) { $('eErr').textContent = err.message; }
+  };
+
+  function go(d){ if (d === week) return; week = d; stf = ''; items = []; $('list').innerHTML = ''; load().catch(err => toast(err.message)); }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.matches('[data-close]')) return t.closest('dialog').close();
+    if (t.classList.contains('pill')){ stf = stf === t.dataset.s ? '' : t.dataset.s; return render(); }
+    if (t.dataset.d) return go(addDays(week, +t.dataset.d));
+    const it = items.find(x => x.id === t.closest('li')?.dataset.id); if (!it) return;
+    if (t.dataset.to) setState(it, t.dataset.to, t.parentElement);
+    else if (t.classList.contains('pen')) openEdit(it);
+  });
+  $('dEdit').addEventListener('click', e => { if (e.target === $('dEdit')) $('dEdit').close(); });
+  $('todayBtn').onclick = () => go(monday(today));
+
+  function open(){
+    $('gate').hidden = true; $('app').hidden = false;
+    $('who').textContent = me ? `${me.name}${isAdmin() ? ' · 관리자' : canEdit() ? ' · RM 진열' : ''}` : '';
+    $('addForm').hidden = !canEdit(); $('roNote').hidden = canEdit();
+    fillNow(); render(); load().catch(err => toast(err.message));
+  }
+  function lock(msg){ $('app').hidden = true; $('gate').hidden = false; $('gateErr').textContent = msg || ''; $('gateId').focus(); }
+  async function check(){
+    if (!ls.get('auth-token')) return lock('');
+    try { me = JSON.parse(ls.get('auth-me') || 'null'); } catch {}
+    try {
+      const r = await fetch(AUTH, { headers: hdr(), cache:'no-store' });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 401){ ls.del('auth-token'); ls.del('auth-me'); return lock(d.error || ''); }
+      if (r.ok && d.me){ ls.set('auth-me', JSON.stringify(d.me)); me = d.me; }
+    } catch {}
+    if (me?.role === 'labels') { location.replace('/labels.html'); return; }
+    open();
+  }
+  $('gateForm').addEventListener('submit', async e => {
+    e.preventDefault(); $('gateErr').textContent = '';
+    try {
+      const r = await fetch(AUTH + '&login=1', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ id: $('gateId').value.trim(), pw: $('gatePw').value }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || '로그인하지 못했어요.');
+      ls.set('auth-token', d.token); ls.set('auth-me', JSON.stringify(d.me)); me = d.me; $('gatePw').value = '';
+      if (me?.role === 'labels') { location.replace('/labels.html'); return; }
+      open();
+    } catch (err) { $('gateErr').textContent = err.message; }
+  });
+  // 사이드바에서 다른 메뉴를 보는 동안에는 새로 받지 않아요
+  const refresh = () => { if (document.hidden || $('app').hidden || window.frameElement?.offsetParent === null) return; fillNow(); if (!document.querySelector('dialog[open]')) load().catch(() => {}); };
+  setInterval(refresh, 60e3);
+  document.addEventListener('visibilitychange', refresh);
+  addEventListener('rm-refresh', refresh);
+  check();
+})();
+</script>
+</body></html>
