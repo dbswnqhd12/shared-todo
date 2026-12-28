@@ -1582,14 +1582,12 @@ header.hd{padding-bottom:4px}
 .hm-h h2{font-size:15px;font-weight:600;letter-spacing:-.015em;margin:0;white-space:nowrap}
 .hm-h .s{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm-h .go{width:16px;height:16px;flex:none;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.hm-n{font-size:12px;font-weight:600;line-height:20px;min-width:20px;padding:0 6px;box-sizing:border-box;text-align:center;border-radius:999px;background:var(--high);color:var(--paper)}
 .hm-r{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 10px}
 .hm-r .k{flex:none;width:58px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 .hm-r .m{flex:1;min-width:0;overflow-wrap:anywhere}
 .hm-r .m small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
 .hm-r .e{flex:none;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .hm-r .e.late,.hm-r .k.late{color:var(--high);font-weight:600}
-.hm-r.done .m{color:var(--muted);text-decoration:line-through}
 .hm-tag{flex:none;font-size:12px;font-weight:600;padding:2px 8px;border-radius:var(--r);background:var(--accent-soft);color:var(--accent)}
 .hm-tag.high{background:var(--high-soft);color:var(--high)}
 .hm-bar{flex:1;height:6px;border-radius:3px;background:var(--tone-2);overflow:hidden}
@@ -1601,6 +1599,28 @@ header.hd{padding-bottom:4px}
 .hm-ist b.late{color:var(--high)}
 .hm-ist small{font-size:12.5px;color:var(--muted)}
 .hm-edit{padding:0 10px 6px}
+.hm-day{margin:0;padding:10px 10px 2px;font-size:13px;font-weight:600;color:var(--muted)}
+.hm-day.now{color:var(--accent)}
+.hm-part{padding:10px;border-top:1px solid var(--line)}
+.hm-part h3{display:flex;align-items:baseline;margin:0 0 8px;font-size:14px;font-weight:600;color:var(--ink)}
+.hm-part h3 span{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.hm-notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hm-notes li{display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:1.5}
+.hm-notes b{flex:none;min-width:40px;box-sizing:border-box;text-align:center;font-size:13px;font-weight:600;line-height:22px;padding:0 6px;border-radius:var(--r);background:var(--tone-2)}
+.hm-notes span{white-space:pre-line;overflow-wrap:anywhere;min-width:0}
+.hm-t{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;border:1px solid var(--line-2)}
+.hm-t :is(th,td){border:1px solid var(--line-2);padding:6px 4px;text-align:center}
+.hm-t th{font-size:13px;font-weight:600;background:var(--tone);color:var(--ink-2)}
+.hm-t td{font-size:17px;font-weight:600}
+.hm-t td.zero{color:var(--muted);font-weight:400}
+.hm-t td.sla{font-size:14px;word-break:keep-all}
+.hm-back :is(th,td):first-child{width:17%}
+.hm-back :is(th,td):last-child{width:37%}
+.hm-t td.sla small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.hm-t td.late{color:var(--high);background:var(--high-soft)}
+.hm-t td.soon{color:var(--soon)}
+#home{--soon:#A15C00}
+@media (prefers-color-scheme: dark){#home{--soon:#F0B45A}}
 .hm-un{display:flex;align-items:center;gap:6px;padding-right:10px}
 .hm-un .hm-r{flex:1}
 .hm-sec .hm-ok{flex:none;width:auto;min-height:32px;padding:0 10px;font-size:13px;font-weight:500;color:var(--accent);background:var(--accent-soft)}
@@ -6372,8 +6392,8 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
   const homeGoIst = s => { store.set('ist-sub', s); homeGo('ist'); };
   const homeGoRm = () => { matchMedia('(min-width:1100px)').matches ? homeGo('rm') : window.open('/rm.html', '_blank', 'noopener'); };
   const mdOf = iso => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`;
-  function homeSec(title, sub, go, n, ...kids){
-    const head = el('button', { type:'button', class:'hm-h', onclick: go }, el('h2', { text: title }), n ? el('span', { class:'hm-n', text: retNum(n) }) : null, el('span', { class:'s', text: sub }));
+  function homeSec(title, sub, go, ...kids){
+    const head = el('button', { type:'button', class:'hm-h', onclick: go }, el('h2', { text: title }), el('span', { class:'s', text: sub }));
     head.insertAdjacentHTML('beforeend', '<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>');
     return el('section', { class:'hm-sec' }, head, ...kids);
   }
@@ -6384,7 +6404,7 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     if (view !== 'home') return;
     if (!loaded){ box.replaceChildren(homeP(homeErr || '불러오는 중…')); return; }
     box.replaceChildren(
-      el('div', { class:'hm-col' }, homeCheck(), homeToday(), homeIst()),
+      el('div', { class:'hm-col' }, homeCheck(), homeChecklist(), homeIst()),
       el('div', { class:'hm-col' }, homeRm(), homeHo()));
   }
   // 공용 계정은 누가 확인했는지 이름을 먼저 적어야 해서 달력으로 가요
@@ -6393,24 +6413,35 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
     if (ask) homeGoDay(t.due); else toast(`'${t.text}' 확인했어요. 취소는 달력에서 할 수 있어요.`);
     toggleSeen(t);
   }
-  // ① 내가 확인할 것: 아직 '확인했어요'를 안 누른 일정 + 오늘 체크리스트
+  // ① 내가 확인할 것: 아직 안 끝난 일정을 오늘부터 앞으로 전부, 날짜별로 (지난 건 접어 둬요)
+  let homePast = false;
   function homeCheck(){
-    const MAX = 4;
-    // 오늘 이후를 가까운 날부터, 지난 건 그 뒤에 최근 것부터
-    const un = items.filter(t => t.due && !t.done && !iSaw(t) && !String(t.id).startsWith('temp-'))
-      .sort((a, b) => (a.due < todayIso) - (b.due < todayIso) || (a.due < todayIso ? b.due.localeCompare(a.due) : a.due.localeCompare(b.due)) || byTime(a, b));
+    const open = items.filter(t => !t.done).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || byTime(a, b));
+    const past = open.filter(t => t.due && t.due < todayIso).reverse(), ahead = open.filter(t => !t.due || t.due >= todayIso);
+    const isNew = t => !iSaw(t) && !String(t.id).startsWith('temp-'), un = open.filter(isNew).length;
+    const row = (t, k) => {
+      const sub = [t.note && (t.note.length > 60 ? t.note.slice(0, 60) + '…' : t.note), t.imgs && t.imgs.length && `사진 ${t.imgs.length}장`].filter(Boolean).join(' · ');
+      return el('div', { class:'hm-un' }, homeRow(() => t.due && homeGoDay(t.due),
+        el('span', { class:'k', text: k }),
+        el('span', { class:'m' }, t.text, sub ? el('small', { text: sub }) : null),
+        t.prio === 'high' ? el('span', { class:'hm-tag high', text:'중요' }) : null),
+        isNew(t) ? el('button', { type:'button', class:'hm-ok', text:'확인했어요', 'aria-label': `${t.text} 확인했어요`, onclick: () => homeSeen(t) }) : null);
+    };
+    const days = new Map([[todayIso, []]]);
+    for (const t of ahead){ const d = t.due || ''; if (!days.has(d)) days.set(d, []); days.get(d).push(t); }
+    const dayName = d => { const n = d && Math.round((Date.parse(d) - Date.parse(todayIso)) / 864e5); return !d ? '날짜 없음' : n === 0 ? '오늘' : (n === 1 ? '내일 · ' : '') + longDate(d); };
+    return homeSec('내가 확인할 것', `남은 일정 ${ahead.length}건` + (un ? ` · 미확인 ${un}건` : ''), () => homeGoDay(todayIso),
+      ...[...days].flatMap(([d, ts]) => [
+        el('h3', { class:'hm-day' + (d === todayIso ? ' now' : ''), text: dayName(d) }),
+        ...(ts.length ? ts.map(t => row(t, t.time || (d ? '종일' : ''))) : [homeP('오늘 남은 일정이 없어요.')])]),
+      past.length ? el('div', { class:'hm-line' }) : null,
+      past.length ? homeRow(() => { homePast = !homePast; renderHome(); }, el('span', { class:'m', text:`지났는데 안 끝난 일정 ${past.length}건` }), el('span', { class:'e', text: homePast ? '접기' : '펼치기' })) : null,
+      ...(homePast ? past.map(t => row(t, mdOf(t.due))) : []));
+  }
+  // ② 오늘 체크리스트: 조별로 남은 개수
+  function homeChecklist(){
     const cl = dayChecklist(todayIso);
-    return homeSec('내가 확인할 것', un.length ? '미확인 일정' : '일정 모두 확인함', () => un.length ? homeGoDay(un[0].due) : homeGoDay(todayIso), un.length,
-      ...un.slice(0, MAX).map(t => {
-        const sub = [t.note && (t.note.length > 60 ? t.note.slice(0, 60) + '…' : t.note), t.imgs && t.imgs.length && `사진 ${t.imgs.length}장`].filter(Boolean).join(' · ');
-        return el('div', { class:'hm-un' }, homeRow(() => homeGoDay(t.due),
-          el('span', { class:'k' + (t.due < todayIso ? ' late' : ''), text: t.due === todayIso ? '오늘' : mdOf(t.due) }),
-          el('span', { class:'m' }, t.text, sub ? el('small', { text: sub }) : null),
-          t.prio === 'high' ? el('span', { class:'hm-tag high', text:'중요' }) : null),
-          el('button', { type:'button', class:'hm-ok', text:'확인했어요', 'aria-label': `${t.text} 확인했어요`, onclick: () => homeSeen(t) }));
-      }),
-      un.length > MAX ? homeP(`이 밖에 ${un.length - MAX}건은 달력에 빨간 점으로 표시돼 있어요.`) : null,
-      un.length ? el('div', { class:'hm-line' }) : null,
+    return homeSec('오늘 체크리스트', cl.total ? `${cl.doneN} / ${cl.total} 완료` : '', () => homeGoDay(todayIso),
       ...(cl.total ? SHIFTS.filter(s => cl.byShift[s.key].length).map(s => {
         const n = cl.byShift[s.key].length, d = cl.byShift[s.key].filter(t => cl.done[t.id]).length;
         return homeRow(() => homeGoDay(todayIso, s.key),
@@ -6419,24 +6450,12 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
           el('span', { class:'e', text: d === n ? '완료' : `${n - d}개 남음` }));
       }) : [homeP('오늘 체크리스트 항목이 없어요.')]));
   }
-  // ② 오늘 일정
-  function homeToday(){
-    const MAX = 6;
-    const day = items.filter(t => t.due === todayIso).sort(byTime), left = day.filter(t => !t.done).length;
-    const next = day.length ? null : items.filter(t => t.due > todayIso && !t.done).sort((a, b) => a.due.localeCompare(b.due) || byTime(a, b))[0];
-    return homeSec('오늘 일정', day.length ? (left ? `${left}건 남음` : '모두 끝남') : '', () => homeGoDay(todayIso), 0,
-      ...day.slice(0, MAX).map(t => { const b = homeRow(() => homeGoDay(todayIso), el('span', { class:'k', text: t.time || '종일' }), el('span', { class:'m', text: t.text }),
-        t.done ? el('span', { class:'e', text:'완료' }) : null); if (t.done) b.classList.add('done'); return b; }),
-      day.length > MAX ? homeP(`이 밖에 ${day.length - MAX}건이 더 있어요.`) : null,
-      day.length ? null : homeP('오늘 일정이 없어요.'),
-      next ? homeRow(() => homeGoDay(next.due), el('span', { class:'k', text:'다음' }), el('span', { class:'m', text: next.text }), el('span', { class:'e', text: longDate(next.due) })) : null);
-  }
   // ③ RM 진열: 진열중 차량을 입차 순서대로
   function homeRm(){
-    if (!rmItems) return homeSec('RM 진열', '', homeGoRm, 0, homeP(rmErr ? '불러오지 못했어요. ' + rmErr : '불러오는 중…'));
+    if (!rmItems) return homeSec('RM 진열', '', homeGoRm, homeP(rmErr ? '불러오지 못했어요. ' + rmErr : '불러오는 중…'));
     const MAX = 4, today = kstDay(), ing = rmItems.filter(x => x.state === 'ing').sort((a, b) => a.arrive.localeCompare(b.arrive) || a.id.localeCompare(b.id));
     const done = rmItems.filter(x => x.state === 'done' && String(x.doneAt).slice(0, 10) === today).length;
-    return homeSec('RM 진열', `진열중 ${ing.length}대 · 오늘 완료 ${done}대`, homeGoRm, 0,
+    return homeSec('RM 진열', `진열중 ${ing.length}대 · 오늘 완료 ${done}대`, homeGoRm,
       ...ing.slice(0, MAX).map((x, i) => homeRow(homeGoRm,
         el('span', { class:'k', text: i ? `${i + 1}번째` : '먼저' }),
         el('span', { class:'m' }, x.car, x.center ? el('small', { text: x.center }) : null),
@@ -6444,29 +6463,38 @@ tr.gh td{background:#eef1f5;font-weight:800;font-size:10.5pt;border-bottom:.3mm 
       ing.length > MAX ? homeP(`이 밖에 ${ing.length - MAX}대가 더 있어요.`) : null,
       ing.length ? null : homeP('진열을 기다리는 차량이 없어요.'));
   }
-  // ④ 인수인계: 이관 합계 · Backlog SLA · 챔버별 비고 · 냉동 차량
+  // ④ 인수인계: 비고 → 챔버별 이관 → Backlog · SLA → 냉동 차량 (글자는 크게, 숫자는 표로)
   function homeHo(){
     const go = () => homeGo('ho');
-    if (!hoData) return homeSec('인수인계', '', go, 0, homeP('불러오는 중…'));
-    const d = hoData.day, rows = [], sum = keys => { let t = 0, any = false; for (const k of keys){ const v = parseFloat(d[k]); if (!isNaN(v)){ t += v; any = true; } } return any ? t : null; };
-    const row = (k, m, e, late) => rows.push(homeRow(go, el('span', { class:'k', text: k }), el('span', { class:'m', text: m }), e ? el('span', { class:'e' + (late ? ' late' : ''), text: e }) : null));
-    const plt = sum(HO_ROWS.flatMap(([r]) => HO_COLS.map(([c]) => `cell:${r}:${c}`)));
-    if (plt !== null) row('이관', `${hoNum(plt)} PLT`);
-    for (const [r, name] of HO_NY_ROWS){
-      const n = sum(HO_NY_COLS.map(([c]) => `ny:${r}:${c}`)), l = HO_SLA_HOURS[r] ? slaLeft(d[`sla:${r}`]) : null;
-      if (n || l) row(name, n === null ? 'Backlog' : `Backlog ${hoNum(n)}`, l ? 'SLA ' + l.text : '', l && l.late);
-    }
-    for (const [k, name] of HO_NOTE) if (d[`note:${k}`]) row(name, d[`note:${k}`]);
-    for (const k of HO_FROZEN) if (d[`car:${k}`]) row(k.slice(1) + 'C 차량', String(d[`car:${k}`]).replace(/\s*\n\s*/g, ', '));
-    return homeSec('인수인계', d.date ? longDate(d.date) : '', go, 0,
-      hoEditTxt() ? el('p', { class:'hm-p hm-edit', text: hoEditTxt() }) : null, ...(rows.length ? rows : [homeP('적힌 인수인계가 없어요.')]));
+    if (!hoData) return homeSec('인수인계', '', go, homeP('불러오는 중…'));
+    const d = hoData.day, sum = keys => { let t = 0, any = false; for (const k of keys){ const v = parseFloat(d[k]); if (!isNaN(v)){ t += v; any = true; } } return any ? t : null; };
+    const val = v => v === null ? '–' : hoNum(v), part = (title, sub, ...kids) => el('div', { class:'hm-part' }, el('h3', {}, title, sub ? el('span', { text: sub }) : null), ...kids);
+    const out = [];
+    const notes = HO_NOTE.filter(([k]) => d[`note:${k}`]);
+    if (notes.length) out.push(part('비고', '', el('ul', { class:'hm-notes' }, ...notes.map(([k, name]) => el('li', {}, el('b', { text: name }), el('span', { text: d[`note:${k}`] }))))));
+    // 1C~3C는 G·M을 합쳐서 챔버 하나로
+    const chs = HO_NOTE.map(([k, name]) => [name, sum(HO_COLS.filter(([c]) => c.replace(/[gm]$/, '') === k).flatMap(([c]) => HO_ROWS.map(([r]) => `cell:${r}:${c}`)))]);
+    if (chs.some(([, v]) => v !== null)) out.push(part('이관 현황', `합계 ${hoNum(chs.reduce((t, [, v]) => t + (v || 0), 0))} PLT`,
+      el('table', { class:'hm-t' }, el('thead', {}, el('tr', {}, ...chs.map(([name]) => el('th', { scope:'col', text: name })))), el('tbody', {}, el('tr', {}, ...chs.map(([, v]) => el('td', { class: v ? '' : 'zero', text: val(v) })))))));
+    const back = HO_NY_ROWS.map(([r, name]) => [name, sum([`ny:${r}:nys`]), sum([`ny:${r}:nyr`]), HO_SLA_HOURS[r] ? d[`sla:${r}`] : '']);
+    if (back.some(([, a, b, sla]) => a !== null || b !== null || sla)) out.push(part('Backlog', '',
+      el('table', { class:'hm-t hm-back' }, el('thead', {}, el('tr', {}, ...['', 'NYS', 'NYR', 'SLA'].map(t => el('th', { scope:'col', text: t })))),
+        el('tbody', {}, ...back.map(([name, a, b, sla]) => {
+          const l = sla && slaLeft(sla), soon = l && !l.late && slaDate(sla) - Date.now() <= 3 * 3600e3;
+          return el('tr', {}, el('th', { scope:'row', text: name }), el('td', { class: a ? '' : 'zero', text: val(a) }), el('td', { class: b ? '' : 'zero', text: val(b) }),
+            el('td', { class:'sla' + (l ? l.late ? ' late' : soon ? ' soon' : '' : ' zero') }, l ? l.text : '–', l ? el('small', { text: slaText(sla) }) : null));
+        })))));
+    const cars = HO_FROZEN.filter(k => d[`car:${k}`]);
+    if (cars.length) out.push(part('냉동 차량번호', '', el('ul', { class:'hm-notes' }, ...cars.map(k => el('li', {}, el('b', { text: k.slice(1) + 'C' }), el('span', { text: d[`car:${k}`] }))))));
+    return homeSec('인수인계', d.date ? longDate(d.date) : '', go,
+      hoEditTxt() ? el('p', { class:'hm-p hm-edit', text: hoEditTxt() }) : null, ...(out.length ? out : [homeP('적힌 인수인계가 없어요.')]));
   }
   // ⑤ IST: 늦어진 건수만 한 줄로
   function homeIst(){
     const { retLate, obOver } = istLate(), ovLate = (ovItems || []).filter(t => t.status !== 'done' && istDays(t.date) >= IST_LATE_DAYS).length;
     const one = (s, name, why, ready, n) => el('button', { type:'button', onclick: () => homeGoIst(s) }, el('span', { text: name }), el('small', { text: why }),
       el('b', { class: ready && n ? 'late' : '', text: ready ? `${retNum(n)}건` : '…' }));
-    const sec = homeSec('IST 지연', '', () => homeGo('ist'), 0, el('div', { class:'hm-ist' },
+    const sec = homeSec('IST 지연', '', () => homeGo('ist'), el('div', { class:'hm-ist' },
       one('ret', '회송', `${IST_LATE_DAYS}일 넘게 대기`, retItems, retLate),
       one('over', '과매입', `${IST_LATE_DAYS}일 넘게 대기`, ovItems, ovLate),
       one('out', '반출', '기한 지남', obItems, obOver)));
