@@ -9,6 +9,7 @@ import assetsHandler from '../lib/assets-api.js';
 import sopHandler from '../lib/sop-api.js';
 import formsHandler from '../lib/forms-api.js';
 import rmHandler from '../lib/rm-api.js';
+import shrinkHandler from '../lib/shrink-api.js';
 
 const KEYS = { prepack: 'prepack-snapshot', buffer: 'buffer-snapshot' };
 const TG_KEY = 'buffer-targets', TG_MAX = 3000;
@@ -29,6 +30,8 @@ export default async function handler(req, res) {
   if (req.query?.kind === 'forms') return formsHandler(req, res);
   // kind=rm = RM 진열 순서, lib/rm-api.js
   if (req.query?.kind === 'rm') return rmHandler(req, res);
+  // kind=shrink = 쉬링크 입고 수량, lib/shrink-api.js
+  if (req.query?.kind === 'shrink') return shrinkHandler(req, res);
   if (!(await guard(req, res, { perm: 'stock' }))) return;
   try {
     const kind = String(req.query?.kind || 'prepack');

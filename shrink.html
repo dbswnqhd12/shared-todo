@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ko" class="dk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>쉬링크 입고 · GWJ3 IB</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png?v=2">
+<style>
+/* 사이트와 같은 색 (주색 #2563EB) — 자산 관리 페이지와 같은 모양 */
+:root{--bg:#F1F4F9;--paper:#fff;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:#E8EDF3;--tone:#F6F8FB;--tone-2:#EDF1F6;--accent:#2563EB;--accent-soft:#EFF4FF;
+  --ok:#16A34A;--warn:#D97706;--bad:#DC2626;--ok-soft:#ECFDF3;--warn-soft:#FFF7E8;--bad-soft:#FEF0F0;
+  --sh-1:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.05);--sh-2:0 4px 8px rgba(16,24,40,.06),0 16px 40px rgba(16,24,40,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1120;--paper:#111A2C;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:#1E293B;--tone:#151F33;--tone-2:#1B263C;--accent:#60A5FA;--accent-soft:#16233F;
+  --ok:#4ADE80;--warn:#FBBF24;--bad:#F87171;--ok-soft:#0E2A1B;--warn-soft:#2D2210;--bad-soft:#2E1517;--sh-1:0 1px 2px rgba(0,0,0,.4);--sh-2:0 16px 40px rgba(0,0,0,.5)}}
+@media (prefers-color-scheme:dark){input{color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}
+.top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.top .sp{flex:1}
+.who{font-size:13px;color:var(--muted);margin-right:6px}
+.link{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:var(--r);padding:8px 10px;font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none}
+.link:hover{background:var(--tone-2);color:var(--ink)}
+.link svg{width:16px;height:16px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--accent);color:var(--on-accent);border-radius:var(--r);padding:9px 16px;font-size:14px;font-weight:600}
+.btn:hover{filter:brightness(.94)}
+.btn.ghost{background:var(--tone-2);color:var(--ink)}
+.btn.danger{background:var(--bad-soft);color:var(--bad)}
+.btn svg{width:16px;height:16px}
+.ro{font-size:13px;color:var(--muted);margin:-8px 0 14px}
+.card{background:var(--paper);border-radius:var(--r);box-shadow:var(--sh-1);overflow:hidden}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:6px 12px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.pill b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pill:hover{background:var(--tone)}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pill[aria-pressed=true] b{color:var(--paper)}
+/* 올린 자료 */
+.src{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.src div{padding:12px 22px;min-width:0;display:flex;align-items:center;gap:12px}.src p{margin:0;flex:1;min-width:0}.src .btn{white-space:nowrap}.src div+div{border-left:1px solid var(--line)}
+.src b{font-weight:600}.src span{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.src .old{color:var(--warn);font-weight:600}
+.tools{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 22px;border-bottom:1px solid var(--line)}
+.find{border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:0 12px;height:36px;width:min(280px,100%)}
+.find:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-size:12.5px;font-weight:500;color:var(--muted);text-align:left;padding:8px 10px;background:var(--tone);white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line)}
+th:first-child,td:first-child{padding-left:22px}
+.q{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;width:96px}
+td.q{color:var(--ink-2)}td.sum{font-weight:700;font-size:15px;color:var(--ink)}
+.zero td.q,.zero td.sum{color:var(--muted);font-weight:400}
+.no{width:64px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mk{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;border:1px solid rgba(0,0,0,.15);vertical-align:-1px}
+.cat,.sku{white-space:nowrap;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.nm{overflow-wrap:anywhere}.nm small{display:none}
+.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:var(--r);padding:1px 7px;margin-left:6px;white-space:nowrap;background:var(--warn-soft);color:var(--warn)}
+.tot td{background:var(--tone);font-weight:700}
+.act{width:48px;text-align:right}
+.xb{border:0;background:none;border-radius:var(--r);width:32px;height:32px;display:inline-grid;place-items:center;color:var(--muted)}
+.xb:hover{background:var(--tone-2);color:var(--bad)}.xb svg{width:15px;height:15px}
+.empty{padding:48px 16px;text-align:center;color:var(--muted);font-size:14px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.out{margin-top:20px}.out h2{margin:0;font-size:16px;font-weight:600}.out .tools p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.out .btn{padding:6px 12px;font-size:13px;white-space:nowrap}
+.view .act{display:none}.view #tbl .q.sum,.view #tbl th.q:nth-last-child(2){padding-right:22px}
+.drop{outline:2px dashed var(--accent);outline-offset:-6px}
+/* 창 */
+dialog{border:0;border-radius:var(--r);padding:0;background:var(--paper);color:var(--ink);box-shadow:var(--sh-2);width:min(500px,calc(100vw - 24px));max-height:calc(100vh - 32px)}
+dialog::backdrop{background:rgba(15,23,42,.4)}
+.dlg{padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+.dlg h2{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}
+.dlg .x{margin-left:auto;border:0;background:none;border-radius:var(--r);width:32px;height:32px;display:grid;place-items:center;color:var(--muted)}
+.dlg .x:hover{background:var(--tone-2)}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:500}
+.f label.w{grid-column:1/-1}
+.f input,.f select,.f textarea,.dlg textarea{border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:9px 12px;color:var(--ink);width:100%}
+.f input:focus,.f select:focus,.f textarea:focus,.dlg textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.f input:disabled,.f select:disabled,.f textarea:disabled{background:var(--tone);color:var(--ink-2)}
+.f textarea,.dlg textarea{resize:vertical;min-height:70px}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.dlg .row .sp{flex:1}
+.err{color:var(--bad);font-size:13px;min-height:1.2em;margin:-6px 0 0}
+.hint{font-size:12.5px;color:var(--muted);margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:var(--r);font-size:14px;box-shadow:var(--sh-2);z-index:20}
+.gate{max-width:380px;margin:12vh auto 0;background:var(--paper);border-radius:var(--r);box-shadow:var(--sh-1);padding:26px;display:flex;flex-direction:column;gap:10px}
+.gate h2{margin:0;font-size:21px}.gate p{margin:0;color:var(--muted);font-size:14px}
+.gate input{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+/* 메인 화면 사이드바 안에 띄운 모습 (?in=1) */
+.in body{background:transparent}.in main{max-width:none;padding:2px 6px 24px}.in .who,.in .top .link{display:none}
+@media (max-width:760px){
+  main{padding:18px 12px 64px}
+  .top h1{font-size:21px}.top .who,.top .link span{display:none}
+  .link{padding:10px}
+  input{font-size:16px!important}
+  .btn{min-height:44px}.top .btn{padding:9px 12px}
+  .src{grid-template-columns:1fr}.src div{padding:10px 16px}.src div+div{border-left:0;border-top:1px solid var(--line)}
+  .tools{padding:12px 16px}.pill{min-height:38px}.find{width:100%;height:44px}
+  th:first-child,td:first-child{padding-left:14px}
+  .cat,.sku,th.d,td.d{display:none}
+  .nm small{display:block;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+  .no{width:auto;padding-right:0}.q{width:auto}.act{width:44px;padding-left:0}.xb{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<link rel="stylesheet" href="/vendor/pretendard/pretendard.css">
+<link rel="stylesheet" href="/theme.css">
+</head><body>
+<a class="gw-bar" href="/#home">GWJ3 IB</a>
+
+<section class="gate" id="gate" hidden aria-label="로그인">
+  <h2>쉬링크 입고</h2>
+  <p>사이트와 같은 아이디로 로그인하세요.</p>
+  <form id="gateForm" style="display:contents" autocomplete="off">
+    <input id="gateId" placeholder="아이디 (없으면 비우고 공용 비밀번호)" autocapitalize="off" spellcheck="false" aria-label="아이디">
+    <input id="gatePw" type="password" placeholder="비밀번호" aria-label="비밀번호">
+    <button class="btn" type="submit">로그인</button>
+  </form>
+  <p class="err" id="gateErr" role="alert"></p>
+</section>
+
+<main id="app" hidden>
+  <div class="top">
+    <h1>쉬링크 입고</h1>
+    <span class="sp"></span>
+    <span class="who" id="who"></span>
+    <button class="btn ghost" type="button" id="ed" aria-pressed="false" hidden>목록 고치기</button>
+    <button class="btn ghost" type="button" id="dl">엑셀 받기</button>
+    <a class="link" href="/" title="메인으로"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span>메인으로</span></a>
+  </div>
+  <p class="ro" id="roNote" hidden>보기 전용 계정이에요. 엑셀 올리기는 관리자나 '쉬링크 입고' 권한이 있는 사람만 할 수 있어요.</p>
+  <input type="file" id="file" accept=".xlsx,.csv" hidden>
+
+  <section class="card" id="main">
+    <div class="src" id="src"></div>
+    <div class="tools">
+      <div class="pills" id="stats" role="group" aria-label="입고 여부"></div>
+      <input class="find" id="find" type="search" placeholder="상품명 · 외부 SKU ID 찾기" aria-label="목록에서 찾기">
+    </div>
+    <table id="tbl"><thead><tr><th class="no">no.</th><th class="cat">분류</th><th class="sku">외부 SKU ID</th><th>상품명</th><th class="q d">직납</th><th class="q d">이관(XD)</th><th class="q">입고 합계</th><th class="act" id="actH"></th></tr></thead><tbody id="list"></tbody></table>
+    <div class="empty" id="empty"></div>
+  </section>
+
+  <section class="card out" id="outBox" hidden>
+    <div class="tools">
+      <div><h2>목록에 없는 입고 상품</h2><p id="outNote"></p></div>
+      <input class="find" id="find2" type="search" placeholder="예: 우유, 요거트, SKU ID" aria-label="목록에 없는 상품 찾기">
+    </div>
+    <table id="outTbl"><tbody id="outList"></tbody></table>
+    <div class="empty" id="outEmpty"></div>
+  </section>
+</main>
+
+<dialog id="dAdd"><form class="dlg" id="addForm" method="dialog" autocomplete="off">
+  <h2><span>쉬링크 목록에 추가</span><button class="x" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
+  <div class="f">
+    <label class="w">상품명<input id="aName" maxlength="200" required></label>
+    <label>외부 SKU ID<input id="aSku" inputmode="numeric" pattern="[0-9]+" maxlength="20" required></label>
+    <label>분류<input id="aCat" maxlength="40" list="cats" placeholder="예: 냉장 흰우유"></label>
+  </div>
+  <p class="err" id="aErr" role="alert"></p>
+  <div class="row"><button class="btn ghost" type="button" data-close>취소</button><button class="btn" type="submit" id="aGo">추가</button></div>
+</form></dialog>
+<datalist id="cats"></datalist>
+
+<script>
+(() => {
+  if (new URLSearchParams(location.search).has('in')) document.documentElement.classList.add('in');   // 메인 화면 사이드바 안에 띄운 모습
+  const $ = id => document.getElementById(id);
+  const ls = { get(k){ try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k,v){ try { localStorage.setItem(k, v); } catch {} }, del(k){ try { localStorage.removeItem(k); } catch {} } };
+  const API = '/api/prepack?kind=shrink', AUTH = '/api/state?auth=1';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const num = n => Number(n || 0).toLocaleString('ko-KR');
+  const kst = ms => new Date(ms + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');   // 기기 시간대와 상관없이 한국 시간
+  const md = s => `${+s.slice(5, 7)}/${+s.slice(8, 10)}`;
+  const NAME = { direct: '직납', xd: '이관(XD)', list: '쉬링크 목록' };
+  let me = null, data = { ver: 0, list: [], direct: null, xd: null }, stf = '', loaded = false, busy = '', editing = false;
+  const isAdmin = () => me && me.role === 'admin';
+  const canEdit = () => isAdmin() || (me?.role === 'member' && (me.perms || []).includes('shrink'));
+  const hdr = j => Object.assign({ 'x-auth': ls.get('auth-token') }, j ? { 'Content-Type':'application/json' } : {});
+  const toast = msg => { document.querySelector('.toast')?.remove(); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 3600); };
+
+  async function call(method, qs, body){
+    const r = await fetch(API + (qs || ''), { method, headers: hdr(!!body), body: body ? JSON.stringify(body) : undefined, cache:'no-store' });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401){ ls.del('auth-token'); ls.del('auth-me'); lock(d.error); throw new Error(d.error || '로그인하세요.'); }
+    if (!r.ok) throw new Error(d.error || '저장하지 못했어요.');
+    return d;
+  }
+  async function load(){
+    const d = await call('GET', data.ver ? '&ver=' + data.ver : '');
+    if (!d.same) data = d;
+    loaded = true; render();
+  }
+
+  // ---------- 엑셀 · CSV 읽기 (이 브라우저 안에서만 읽고, 서버에는 SKU별 합계만 보내요) ----------
+  async function readXlsx(file){
+    const buf = new Uint8Array(await file.arrayBuffer()), dv = new DataView(buf.buffer), dec = new TextDecoder();
+    let e = buf.length - 22;
+    while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw new Error('엑셀(.xlsx) 파일이 아니에요. 엑셀에서 .xlsx로 다시 저장해 주세요.');
+    const files = {};
+    for (let i = dv.getUint16(e + 10, true), p = dv.getUint32(e + 16, true); i > 0 && dv.getUint32(p, true) === 0x02014b50; i--){
+      const nl = dv.getUint16(p + 28, true);
+      files[dec.decode(buf.subarray(p + 46, p + 46 + nl))] = { method: dv.getUint16(p + 10, true), size: dv.getUint32(p + 20, true), off: dv.getUint32(p + 42, true) };
+      p += 46 + nl + dv.getUint16(p + 30, true) + dv.getUint16(p + 32, true);
+    }
+    const xml = async name => {
+      const f = files[name]; if (!f) return null;
+      const st = f.off + 30 + dv.getUint16(f.off + 26, true) + dv.getUint16(f.off + 28, true), raw = buf.subarray(st, st + f.size);
+      if (f.method && typeof DecompressionStream === 'undefined') throw new Error('이 브라우저에서는 엑셀을 읽을 수 없어요. 크롬이나 최신 사파리로 열어 주세요.');
+      const s = f.method ? await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : dec.decode(raw);
+      return new DOMParser().parseFromString(s, 'application/xml');
+    };
+    const tag = (n, t) => [...n.getElementsByTagNameNS('*', t)];
+    const text = n => tag(n, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('');
+    const sst = await xml('xl/sharedStrings.xml'), ss = sst ? tag(sst, 'si').map(text) : [];
+    // 줄 색: 칸 모양 번호 → 바탕색 (흰색 · 테마색은 색 없음으로 봐요)
+    const sty = await xml('xl/styles.xml');
+    const fills = sty ? tag(sty, 'fill').map(f => (tag(f, 'patternFill')[0]?.getAttribute('patternType') === 'solid' && /^FF[0-9A-F]{6}$/i.exec(tag(f, 'fgColor')[0]?.getAttribute('rgb') || '')?.[0].slice(2).toUpperCase().replace('FFFFFF', '')) || '') : [];
+    const xfs = sty && tag(sty, 'cellXfs')[0] ? tag(tag(sty, 'cellXfs')[0], 'xf').map(x => fills[+x.getAttribute('fillId')] || '') : [];
+    const wb = await xml('xl/workbook.xml'), rel = await xml('xl/_rels/workbook.xml.rels');
+    if (!wb || !rel) throw new Error('엑셀 안에서 시트를 찾지 못했어요.');
+    const to = Object.fromEntries(tag(rel, 'Relationship').map(r => [r.getAttribute('Id'), r.getAttribute('Target')]));
+    const out = [];
+    for (const s of tag(wb, 'sheet')){
+      const t = to[[...s.attributes].find(a => a.localName === 'id')?.value] || '', doc = await xml(t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, ''));
+      if (!doc) continue;
+      const rows = tag(doc, 'row').map(r => {
+        const a = []; let n = 0; a.color = [];
+        for (const c of tag(r, 'c')){
+          const ref = (c.getAttribute('r') || '').replace(/\d+/g, '');
+          const i = ref ? [...ref].reduce((k, ch) => k * 26 + ch.charCodeAt(0) - 64, 0) - 1 : n, ty = c.getAttribute('t'), v = tag(c, 'v')[0]?.textContent ?? '';
+          a[i] = ty === 's' ? ss[+v] ?? '' : ty === 'inlineStr' ? text(c) : ty === 'e' ? '' : v;
+          a.color[i] = xfs[+c.getAttribute('s')] || ''; n = i + 1;
+        }
+        return a;
+      });
+      out.push(rows);
+    }
+    return out;
+  }
+  async function readCsv(file){
+    const b = await file.arrayBuffer(); let s;
+    try { s = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { s = new TextDecoder('euc-kr').decode(b); }
+    const rows = [[]]; let cur = '', q = false;
+    const sep = /^[^\n]*\t/.test(s) && !/^[^\n]*,/.test(s) ? '\t' : ',';
+    for (let i = 0; i < s.length; i++){
+      const ch = s[i];
+      if (q){ if (ch !== '"') cur += ch; else if (s[i + 1] === '"'){ cur += '"'; i++; } else q = false; }
+      else if (ch === '"') q = true;
+      else if (ch === sep){ rows.at(-1).push(cur); cur = ''; }
+      else if (ch === '\n'){ rows.at(-1).push(cur.replace(/\r$/, '')); cur = ''; rows.push([]); }
+      else cur += ch;
+    }
+    rows.at(-1).push(cur);
+    return [rows];
+  }
+
+  const norm = s => String(s ?? '').replace(/\s/g, '').toLowerCase();
+  const skuStr = v => { const s = String(v ?? '').trim().replace(/\.0+$/, ''); return /^\d{1,20}$/.test(s) ? s : ''; };
+  // 시간 칸: 글자('2026-12-29 18:52:11')나 엑셀 날짜 숫자 모두 'YYYY-MM-DD HH:MM'으로
+  const time = v => {
+    const s = String(v ?? '').trim();
+    if (/^\d{5}(\.\d+)?$/.test(s)) return new Date(Math.round((+s - 25569) * 1440) * 6e4).toISOString().slice(0, 16).replace('T', ' ');
+    const m = /^(\d{4})[-./](\d{1,2})[-./](\d{1,2})[ T](\d{1,2}):(\d{2})/.exec(s);
+    return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')} ${m[4].padStart(2, '0')}:${m[5]}` : '';
+  };
+  // 시트 하나가 무엇인지 머리줄로 알아봐요: 직납(외부 SKU ID + 입고 수량) · 이관(externalid + quantity) · 쉬링크 목록(외부 SKU ID + SKU Name)
+  function readSheet(rows, file){
+    for (let h = 0; h < Math.min(rows.length, 20); h++){
+      const H = Array.from(rows[h], norm), at = n => H.indexOf(n), body = rows.slice(h + 1);
+      const src = (kind, sku, qty, name, t) => {
+        const sum = new Map(); let from = '', to = '', bad = 0;
+        for (const r of body){
+          if (!r.some(v => String(v ?? '').trim())) continue;
+          const id = skuStr(r[sku]), raw = String(r[qty] ?? '').replace(/,/g, '').trim(), n = Number(raw);
+          if (!id || !raw || !Number.isFinite(n)){ bad++; continue; }
+          const c = sum.get(id); if (c) c[1] += n; else sum.set(id, [id, n, String(r[name] ?? '').trim()]);
+          const w = time(r[t]); if (w){ if (!from || w < from) from = w; if (w > to) to = w; }
+        }
+        return { kind, bad, value: { file, from, to, rows: [...sum.values()] } };
+      };
+      if (at('외부skuid') >= 0 && at('입고수량') >= 0) return src('direct', at('외부skuid'), at('입고수량'), at('업체명'), at('입고일시'));
+      if (at('externalid') >= 0 && at('quantity') >= 0) return src('xd', at('externalid'), at('quantity'), at('name'), at('createdat'));
+      const nm = Math.max(at('skuname'), at('상품명')), id = at('외부skuid');
+      if (id >= 0 && nm >= 0){
+        const no = at('no.'), cat = Math.max(H.lastIndexOf('cate5'), at('분류'));
+        return { kind: 'list', bad: 0, value: body.filter(r => skuStr(r[id])).map(r => ({ no: +r[no] || 0, cat: String(r[cat] ?? '').trim(), sku: skuStr(r[id]), name: String(r[nm] ?? '').replace(/[\s\u00a0]+/g, ' ').trim(), c: r.color?.[nm] || '' })) };
+      }
+    }
+    return null;
+  }
+
+  // want = 어느 칸에 올렸는지 (direct 직납 · xd 이관 · list 쉬링크 목록). 파일 안의 다른 시트는 건드리지 않아요
+  async function importFile(want, f){
+    if (!canEdit() || !f || busy) return;
+    busy = want; note(); render();
+    try {
+      const found = (/\.csv$/i.test(f.name) ? await readCsv(f) : await readXlsx(f)).map(rows => readSheet(rows, f.name)).filter(x => x && (x.kind === 'list' ? x.value : x.value.rows).length);
+      const hits = found.filter(x => x.kind === want), other = found.find(x => x.kind !== 'list');
+      if (hits.length > 1) throw new Error(`${f.name}: ${NAME[want]} 시트가 두 개 들어 있어요. 하나만 남기고 올려 주세요.`);
+      if (!hits.length) throw new Error(want === 'list' ? `${f.name}: 쉬링크 목록(외부 SKU ID, SKU Name)을 찾지 못했어요.`
+        : other ? `${f.name}: ${NAME[other.kind]} 파일이에요. ${NAME[other.kind]} 쪽에 올려 주세요.`
+        : `${f.name}: ${NAME[want]} 자료(${want === 'direct' ? '외부 SKU ID, 입고 수량' : 'externalid, quantity'})를 찾지 못했어요.`);
+      await call('PUT', '', { [want]: hits[0].value }); await load();
+      toast(want === 'list' ? `쉬링크 목록 ${hits[0].value.length}개를 등록했어요.` : `${NAME[want]} 입고 수량을 바꿨어요.` + (hits[0].bad ? ` 읽지 못한 ${hits[0].bad}줄은 뺐어요.` : ''));
+    } catch (err) { alertBox(err.message); }
+    finally { busy = ''; render(); }
+  }
+  const alertBox = msg => { $('roNote').hidden = false; $('roNote').scrollIntoView({ block: 'nearest' }); $('roNote').style.color = 'var(--bad)'; $('roNote').textContent = msg; toast('올리지 못했어요. 위 안내를 확인해 주세요.'); };
+
+  // ---------- 화면 ----------
+  function render(){
+    const m = s => new Map((s?.rows || []).map(r => [r[0], r[1]])), d = m(data.direct), x = m(data.xd), list = data.list;
+    const today = kst(Date.now()).slice(0, 10), edit = canEdit() && editing;
+    $('ed').hidden = !canEdit() || !list.length; $('ed').setAttribute('aria-pressed', editing); $('ed').textContent = editing ? '고치기 끝' : '목록 고치기';
+    document.body.classList.toggle('view', !edit); $('src').hidden = !list.length;
+    $('src').innerHTML = ['direct', 'xd'].map(k => {
+      const s = data[k]; const btn = canEdit() ? `<button type="button" class="btn" data-up="${k}"${busy ? ' disabled' : ''}>${busy === k ? '올리는 중…' : `${k === 'xd' ? '이관' : '직납'} 엑셀 올리기`}</button>` : '';
+      if (!s) return `<div data-slot="${k}"><p><b>${NAME[k]}</b><span>아직 올린 자료가 없어요</span></p>${btn}</div>`;
+      const day = s.to.slice(0, 10), per = s.from ? `${md(s.from)} ${s.from.slice(11)} ~ ${day === s.from.slice(0, 10) ? '' : md(s.to) + ' '}${s.to.slice(11)} 입고분` : '입고 시간 없음';
+      return `<div data-slot="${k}"><p><b>${NAME[k]}</b> ${day && day !== today ? `<span class="old">오늘 자료가 아니에요</span>` : ''}<span>${per}</span><span>${esc(s.file)} · ${md(kst(s.at))} ${kst(s.at).slice(11)} ${esc(s.by)} 올림</span></p>${btn}</div>`;
+    }).join('');
+    const rows = list.map(it => { const a = d.get(it.sku) || 0, b = x.get(it.sku) || 0; return { ...it, a, b, t: a + b }; });
+    const first = new Map(); for (const r of rows) if (!first.has(r.sku)) first.set(r.sku, r);   // 같은 SKU가 두 줄이면 합계는 한 번만
+    const twice = new Set(rows.filter(r => first.get(r.sku) !== r).map(r => r.sku));
+    const n = { '': rows.length, in: rows.filter(r => r.t).length, no: rows.filter(r => !r.t).length };
+    $('stats').innerHTML = [['', '전체'], ['in', '입고됨'], ['no', '입고 없음']].map(([k, t]) => `<button type="button" class="pill" data-s="${k}" aria-pressed="${stf === k}">${t} <b>${num(n[k])}</b></button>`).join('');
+    const hit = (s, r) => norm(r).includes(norm(s));
+    const show = rows.filter(r => (!stf || (stf === 'in') === !!r.t) && hit($('find').value, r.name + r.sku + r.cat));
+    const uniq = [...new Map(show.map(r => [r.sku, r])).values()], sum = k => uniq.reduce((s, r) => s + r[k], 0), v = q => (q ? num(q) : '-');
+    $('list').innerHTML = (show.length ? `<tr class="tot"><td></td><td class="cat"></td><td class="sku"></td><td>합계</td><td class="q d">${num(sum('a'))}</td><td class="q d">${num(sum('b'))}</td><td class="q sum">${num(sum('t'))}</td><td class="act"></td></tr>` : '')
+      + show.map(r => `<tr class="${r.t ? '' : 'zero'}"><td class="no">${/^[0-9A-F]{6}$/.test(r.c) ? `<i class="mk" style="background:#${r.c}" title="엑셀에서 칠한 색"></i>` : ''}${r.no}</td><td class="cat">${esc(r.cat)}</td><td class="sku">${esc(r.sku)}</td><td class="nm">${esc(r.name)}${twice.has(r.sku) ? '<span class="chip" title="같은 SKU가 목록에 두 번 있어요. 합계에는 한 번만 들어가요">중복</span>' : ''}<small>${esc(r.sku)}${r.a && r.b ? ` · 직납 ${num(r.a)} · 이관 ${num(r.b)}` : r.a ? ' · 직납' : r.b ? ' · 이관' : ''}</small></td><td class="q d">${v(r.a)}</td><td class="q d">${v(r.b)}</td><td class="q sum">${v(r.t)}</td><td class="act">${edit ? `<button type="button" class="xb" data-del="${r.no}" aria-label="${esc(r.name)} 목록에서 빼기" title="목록에서 빼기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` : ''}</td></tr>`).join('');
+    $('tbl').hidden = !show.length; $('empty').hidden = !!show.length; $('dl').hidden = !list.length;
+    $('empty').innerHTML = !loaded ? '불러오는 중…' : list.length ? '<b>맞는 상품이 없어요</b>'
+      : `<b>아직 쉬링크 목록이 없어요</b>${canEdit() ? `처음 한 번만 '쉬링크 기입' 엑셀(Sheet2)로 등록하면 그 뒤로 고정돼요.<br><br><button type="button" class="btn" data-up="list"${busy ? ' disabled' : ''}>${busy ? '등록하는 중…' : '쉬링크 목록 등록'}</button>` : '관리자가 목록을 등록하면 여기에 보여요.'}`;
+    $('cats').innerHTML = [...new Set(list.map(r => r.cat).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join('');
+
+    // 목록에 없는 입고 상품 (직납 자료에는 상품명이 없어서 업체명으로 보여줘요)
+    const have = new Set(list.map(r => r.sku)), other = [];
+    for (const k of ['xd', 'direct']) for (const r of data[k]?.rows || []) if (!have.has(r[0]) && r[1]) other.push({ k, sku: r[0], q: r[1], n: r[2] });
+    $('outBox').hidden = !edit || !other.length;
+    $('outNote').textContent = `${num(other.length)}개 상품. 빠진 쉬링크 상품이 있으면 찾아서 목록에 추가하세요. 직납은 상품명이 없는 자료라 업체명이 보여요.`;
+    const f2 = $('find2').value, found = f2.trim() ? other.filter(r => hit(f2, r.n + r.sku)) : [], cut = found.slice(0, 60);
+    $('outList').innerHTML = cut.map(r => `<tr><td class="nm">${esc(r.n)}<small>${esc(r.sku)} · ${NAME[r.k]}</small></td><td class="sku">${esc(r.sku)}</td><td class="cat">${NAME[r.k]}</td><td class="q">${num(r.q)}</td>${edit ? `<td class="act"><button type="button" class="btn ghost" data-add="${esc(r.sku)}" data-k="${r.k}">추가</button></td>` : ''}</tr>`).join('');
+    $('outTbl').hidden = !cut.length; $('outEmpty').hidden = !!cut.length && found.length <= cut.length;
+    $('outEmpty').textContent = !f2.trim() ? '상품명이나 SKU ID로 찾아보세요.' : !found.length ? '맞는 상품이 없어요.' : `${num(found.length)}개 가운데 60개만 보여요. 더 자세히 적어 주세요.`;
+  }
+
+  let want = '';
+  const pick = k => { want = k; $('file').click(); };
+  $('file').onchange = () => { const f = $('file').files[0]; $('file').value = ''; importFile(want, f); };
+  // 끌어다 놓기: 놓은 칸(직납 · 이관)에 올려요
+  const slot = e => (canEdit() && e.target.closest?.('[data-slot]')) || null;
+  const mark = el => document.querySelectorAll('[data-slot]').forEach(x => x.classList.toggle('drop', x === el));
+  document.addEventListener('dragover', e => { e.preventDefault(); mark(slot(e)); });
+  document.addEventListener('dragleave', e => { if (!e.relatedTarget) mark(null); });
+  document.addEventListener('drop', e => { e.preventDefault(); mark(null); const s = slot(e); if (s) importFile(s.dataset.slot, e.dataTransfer.files[0]); });
+  $('find').oninput = $('find2').oninput = render;
+  $('dl').onclick = async () => {
+    try {
+      const r = await fetch(API + '&xlsx=1', { headers: hdr(), cache:'no-store' });
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || '엑셀을 만들지 못했어요.');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = `쉬링크입고_${kst(Date.now()).slice(0, 10).replace(/-/g, '')}.xlsx`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10e3);
+    } catch (err) { toast(err.message); }
+  };
+  $('addForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('aGo'); if (btn.disabled) return;
+    btn.disabled = true; $('aErr').textContent = '';
+    try { await call('POST', '', { sku: $('aSku').value, name: $('aName').value, cat: $('aCat').value }); $('dAdd').close(); await load(); toast('목록에 추가했어요.'); }
+    catch (err) { $('aErr').textContent = err.message; }
+    finally { btn.disabled = false; }
+  });
+  document.addEventListener('click', async e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.matches('[data-close]')) return t.closest('dialog').close();
+    if (t.classList.contains('pill')){ stf = t.dataset.s; return render(); }
+    if (t.dataset.up) return pick(t.dataset.up);
+    if (t.id === 'ed'){ editing = !editing; if (!editing) $('find2').value = ''; return render(); }
+    if (t.dataset.add){
+      const r = (data[t.dataset.k]?.rows || []).find(x => x[0] === t.dataset.add); if (!r) return;
+      $('aSku').value = r[0]; $('aName').value = t.dataset.k === 'xd' ? r[2] : ''; $('aCat').value = ''; $('aErr').textContent = '';
+      $('aName').placeholder = t.dataset.k === 'xd' ? '' : `상품명을 적어 주세요 (${r[2]})`;
+      $('dAdd').showModal(); return;
+    }
+    if (t.dataset.del){
+      const it = data.list.find(x => x.no === +t.dataset.del);
+      if (!it || !confirm(`${it.no}번 ${it.name}\n쉬링크 목록에서 뺄까요?`)) return;
+      try { await call('DELETE', '&no=' + it.no); await load(); toast('목록에서 뺐어요.'); } catch (err) { toast(err.message); }
+    }
+  });
+  $('dAdd').addEventListener('click', e => { if (e.target === $('dAdd')) $('dAdd').close(); });
+
+  const RO = $('roNote').textContent;
+  function note(){ $('roNote').style.color = ''; $('roNote').textContent = RO; $('roNote').hidden = canEdit(); }
+  function open(){
+    $('gate').hidden = true; $('app').hidden = false;
+    $('who').textContent = me ? `${me.name}${isAdmin() ? ' · 관리자' : canEdit() ? ' · 쉬링크 입고' : ''}` : '';
+    editing = false; note();
+    render(); load().catch(err => { if (!loaded) $('empty').textContent = '불러오지 못했어요. ' + err.message; toast(err.message); });
+  }
+  function lock(msg){ $('app').hidden = true; $('gate').hidden = false; $('gateErr').textContent = msg || ''; $('gateId').focus(); }
+  async function check(){
+    if (!ls.get('auth-token')) return lock('');
+    try { me = JSON.parse(ls.get('auth-me') || 'null'); } catch {}
+    try {
+      const r = await fetch(AUTH, { headers: hdr(), cache:'no-store' });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 401){ ls.del('auth-token'); ls.del('auth-me'); return lock(d.error || ''); }
+      if (r.ok && d.me){ ls.set('auth-me', JSON.stringify(d.me)); me = d.me; }
+    } catch {}
+    if (me?.role === 'labels') { location.replace('/labels.html'); return; }
+    open();
+  }
+  $('gateForm').addEventListener('submit', async e => {
+    e.preventDefault(); $('gateErr').textContent = '';
+    try {
+      const r = await fetch(AUTH + '&login=1', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ id: $('gateId').value.trim(), pw: $('gatePw').value }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || '로그인하지 못했어요.');
+      ls.set('auth-token', d.token); ls.set('auth-me', JSON.stringify(d.me)); me = d.me; $('gatePw').value = '';
+      if (me?.role === 'labels') { location.replace('/labels.html'); return; }
+      open();
+    } catch (err) { $('gateErr').textContent = err.message; }
+  });
+  // 사이드바에서 다른 메뉴를 보는 동안에는 새로 받지 않아요
+  const refresh = () => { if (document.hidden || $('app').hidden || window.frameElement?.offsetParent === null || document.querySelector('dialog[open]')) return; load().catch(() => {}); };
+  setInterval(refresh, 60e3);
+  document.addEventListener('visibilitychange', refresh);
+  addEventListener('shrink-refresh', refresh);
+  check();
+})();
+</script>
+</body></html>
