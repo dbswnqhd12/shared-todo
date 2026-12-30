@@ -2808,10 +2808,10 @@ header.hd{padding-bottom:4px}
     s2.appendChild(el('div', { class:'ho-table-wrap' }, el('table', { class:'ho-table' },
       hoHead(), body)));
     updateTotals();
-    // 프리팩 (품목 고정) + NYS·NYR 표를 나란히
+    // Backlog(왼쪽) + 프리팩(오른쪽, 품목 고정)을 나란히
     const subs = el('div', { class:'ho-subs' });
     s2.appendChild(subs);
-    subs.appendChild(el('div', { class:'ho-sub' }, el('h4', { text:'프리팩' }),
+    const ppBox = el('div', { class:'ho-sub' }, el('h4', { text:'프리팩' }),
       el('div', { class:'ho-table-wrap' }, el('table', { class:'ho-table ho-pp' },
         el('thead', {}, el('tr', {}, el('th', { scope:'col', text:'품목' }), ...HO_PP.map(([, l]) => el('th', { scope:'col', text:l })))),
         el('tbody', {}, el('tr', {}, el('th', { scope:'row', text:'수량' }), ...HO_PP.map(([k, l]) => {
@@ -2819,7 +2819,7 @@ header.hd{padding-bottom:4px}
           const n = el('input', { class:'ho-num', 'aria-label': `프리팩 ${l} 수량`, maxlength: 20 });
           n.onchange = () => { n.value = n.value.trim(); if (/^[\d,]+(\.\d+)?$/.test(n.value)) n.value = n.value.replace(/,/g, ''); if (n.value) d[f] = n.value; else delete d[f]; hoSave('day', f, n.value); };
           return el('td', {}, hoNumIn(n, () => d[f]));
-        })))))));
+        }))))));
     // NYS·NYR (XD·RC·RM) — 합계와 Total은 자동 계산
     const nySum = {};
     const nyRowSum = rk => { let t = 0, any = false; for (const [ck] of HO_NY_COLS){ const v = parseFloat(d[`ny:${rk}:${ck}`]); if (!isNaN(v)){ t += v; any = true; } } return any ? Math.round(t * 10) / 10 : null; };
@@ -2878,7 +2878,7 @@ header.hd{padding-bottom:4px}
           el('tr', { class:'ho-total' }, el('th', { scope:'row', text:'Total' }), el('td', { colspan: HO_NY_COLS.length }), nyTotalCell, el('td'))))),
       hoSlaqBox(d),
       src && src.file ? el('div', { class:'ho-src', text:`엑셀에서 불러옴 · ${hoWhen(src.at)} · ${src.file}` }) : null);
-    subs.appendChild(nyBox);
+    subs.append(nyBox, ppBox);
     // PC: 엑셀 파일을 Backlog 위로 끌어다 놓기
     nyBox.addEventListener('dragover', e => { e.preventDefault(); nyBox.classList.add('drop-on'); });
     nyBox.addEventListener('dragleave', () => nyBox.classList.remove('drop-on'));
@@ -3072,23 +3072,23 @@ header.hd{padding-bottom:4px}
     });
     y += noteH + 24;
 
-    // 프리팩
-    text('프리팩', PAD, y + 10, { size:15, bold:true, align:'left' });
+    // 프리팩 (오른쪽)
+    const PW = 90, px = W - PAD - widths.label - PW * HO_PP.length;
+    text('프리팩', px, y + 10, { size:15, bold:true, align:'left' });
     y += 26;
-    const PW = 90;
-    cell(PAD, y, widths.label, ROW, C.head); text('품목', PAD + widths.label / 2, y + ROW / 2, { bold:true });
-    cell(PAD, y + ROW, widths.label, ROW, C.head); text('수량', PAD + 10, y + ROW * 1.5, { bold:true, align:'left' });
+    cell(px, y, widths.label, ROW, C.head); text('품목', px + widths.label / 2, y + ROW / 2, { bold:true });
+    cell(px, y + ROW, widths.label, ROW, C.head); text('수량', px + 10, y + ROW * 1.5, { bold:true, align:'left' });
     HO_PP.forEach(([k, l], i) => {
-      const x = PAD + widths.label + i * PW;
+      const x = px + widths.label + i * PW;
       cell(x, y, PW, ROW, C.head); text(l, x + PW / 2, y + ROW / 2, { bold:true });
       cell(x, y + ROW, PW, ROW);
       const v = d[`ppq:${k}`];
       if (v) text(hoComma(v), x + PW / 2, y + ROW * 1.5, { mono:true, size:14 });
     });
 
-    // NYS·NYR (프리팩 오른쪽)
+    // NYS·NYR (왼쪽)
     {
-      const NL = 80, NW = 90, SW = 110, nx = W - PAD - NL - NW * (HO_NY_COLS.length + 1) - SW, sx = W - PAD - SW;
+      const NL = 80, NW = 90, SW = 110, nx = PAD, sx = nx + NL + NW * (HO_NY_COLS.length + 1);
       text('Backlog', nx, y - 16, { size:15, bold:true, align:'left' });
       cell(nx, y, NL, ROW, C.head); text('구분', nx + NL / 2, y + ROW / 2, { bold:true });
       [...HO_NY_COLS.map(([, l]) => l), '합계'].forEach((l, i) => { const x = nx + NL + i * NW; cell(x, y, NW, ROW, C.head); text(l, x + NW / 2, y + ROW / 2, { bold:true }); });
